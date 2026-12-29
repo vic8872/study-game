@@ -3,64 +3,46 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>六上社會大冒險｜可愛糖果風闖關基地</title>
-  <!-- 載入圓潤可愛的字體 -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+  <title>六上學習大冒險｜四科闖關總部</title>
   <style>
     :root {
-      --bg-cream: #FFFDF7;
-      --bg-dot: #FFE8D6;
-      --pink: #FF8FAB;
-      --pink-dark: #E06A88;
-      --pink-soft: #FFF0F3;
-      --mint: #52D1A0;
-      --mint-dark: #33A87C;
-      --mint-soft: #E8FBF3;
-      --sky: #5BC0EB;
-      --sky-dark: #3899C4;
-      --sky-soft: #EDF8FD;
-      --yellow: #FFD166;
-      --yellow-dark: #D9A736;
-      --yellow-soft: #FFF8E1;
-      --purple: #B388EB;
-      --purple-dark: #8B5FC7;
-      --purple-soft: #F5EEFD;
-      --coral: #FF7B7B;
-      --coral-dark: #D95353;
-      --text-main: #4A3F55;
-      --text-muted: #8E8299;
-      --card-bg: #FFFFFF;
+      --primary: #FF7BAC;
+      --primary-dark: #E0568F;
+      --blue: #5B8CFF;
+      --blue-dark: #3B6CE6;
+      --green: #34D399;
+      --green-dark: #059669;
+      --purple: #A78BFA;
+      --purple-dark: #7C3AED;
+      --orange: #FBBF24;
+      --orange-dark: #D97706;
+      --danger: #FF6B6B;
+      --danger-dark: #E04F4F;
+      --bg: #FFF9F0;
+      --card: #FFFFFF;
+      --text: #3D314A;
+      --muted: #7C7088;
     }
 
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
-      font-family: 'Zen Maru Gothic', 'Fredoka', -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
     }
 
     body {
       margin: 0;
       padding: 0;
-      background-color: var(--bg-cream);
-      background-image: radial-gradient(var(--bg-dot) 2px, transparent 2px);
-      background-size: 26px 26px;
-      color: var(--text-main);
+      background-color: var(--bg);
+      background-image: radial-gradient(#FFE1EC 2.5px, transparent 2.5px), radial-gradient(#DCEBFF 2.5px, transparent 2.5px);
+      background-size: 40px 40px;
+      background-position: 0 0, 20px 20px;
+      color: var(--text);
       min-height: 100vh;
       display: flex;
       justify-content: center;
+      align-items: flex-start;
       overflow-x: hidden;
-    }
-
-    /* 粒子動畫畫布 */
-    #confetti-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 999;
     }
 
     .app {
@@ -71,366 +53,299 @@
       display: flex;
       flex-direction: column;
       position: relative;
-      z-index: 1;
+      z-index: 2;
     }
 
-    /* 頂部狀態列 */
+    /* 漂浮慶祝彩帶畫布 */
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* 頂部列 */
     .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(8px);
-      padding: 12px 18px;
-      border-radius: 26px;
-      border: 3px solid #FFE5EC;
-      box-shadow: 0 6px 0 rgba(255, 143, 171, 0.16);
+      margin-bottom: 14px;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 10px 16px;
+      border-radius: 24px;
+      border: 3px solid #FFE4EE;
+      box-shadow: 0 6px 0 rgba(255, 123, 172, 0.12);
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
     }
 
     .brand {
       font-weight: 900;
-      font-size: 1.2rem;
-      color: #5E4B73;
+      font-size: 1.15rem;
+      color: #5B4370;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       cursor: pointer;
     }
 
     .stats {
       display: flex;
-      gap: 8px;
-      font-weight: 900;
-      font-size: 0.92rem;
-      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 0.85rem;
       flex-wrap: wrap;
+      align-items: center;
     }
 
     .badge {
-      padding: 6px 13px;
+      background: #FFF3C4;
+      color: #B45309;
+      padding: 6px 11px;
       border-radius: 99px;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      border: 2px solid transparent;
-    }
-    .badge.stars { background: var(--yellow-soft); color: #B88000; border-color: #FFE49E; }
-    .badge.mastered { background: var(--mint-soft); color: #208560; border-color: #A8ECD0; }
-    .badge.wrong { background: var(--pink-soft); color: #C94A6A; border-color: #FFC2D1; }
-
-    .sound-btn {
-      background: var(--sky-soft);
-      color: #2B7A9E;
-      border: 2px solid #B5E4F7;
-      border-radius: 99px;
-      padding: 6px 12px;
-      font-weight: 900;
-      font-size: 0.88rem;
-      cursor: pointer;
       display: flex;
       align-items: center;
       gap: 4px;
-      box-shadow: 0 3px 0 #9CD9F2;
-      transition: transform 0.1s, box-shadow 0.1s;
+      border: 2px solid #FDE68A;
     }
-    .sound-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #9CD9F2; }
-    .sound-btn.muted {
-      background: #F1F0F4;
-      color: #8E8299;
-      border-color: #DCD9E2;
-      box-shadow: 0 3px 0 #CCC8D4;
+    .badge.mastered { background: #DCFCE7; color: #166534; border-color: #BBF7D0; }
+    .badge.wrong { background: #FFE4E6; color: #BE123C; border-color: #FECDD3; cursor: pointer; }
+    .sound-btn {
+      background: #F3E8FF;
+      color: #6B21A8;
+      border: 2px solid #E9D5FF;
+      border-radius: 99px;
+      padding: 5px 10px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
     }
 
-    /* 畫面切換 */
-    .screen { display: none; animation: popIn 0.32s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .screen { display: none; animation: popIn 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
     .screen.active { display: block; }
 
     @keyframes popIn {
-      from { opacity: 0; transform: scale(0.95) translateY(10px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
+      from { opacity: 0; transform: translateY(12px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
-    @keyframes floatIdle {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-6px) rotate(1.5deg); }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
     }
-    @keyframes jumpHappy {
-      0%, 100% { transform: translateY(0) scale(1); }
-      30% { transform: translateY(-18px) scale(1.12) rotate(-5deg); }
-      60% { transform: translateY(-4px) scale(1.04) rotate(5deg); }
-      80% { transform: translateY(-10px) scale(1.08); }
+    @keyframes bounceHappy {
+      0%, 100% { transform: scale(1) translateY(0); }
+      30% { transform: scale(1.18) translateY(-12px) rotate(-6deg); }
+      60% { transform: scale(1.1) translateY(-6px) rotate(6deg); }
     }
-    @keyframes shakeGentle {
+    @keyframes shake {
       0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-7px) rotate(-2deg); }
-      40% { transform: translateX(7px) rotate(2deg); }
-      60% { transform: translateX(-5px) rotate(-1deg); }
-      80% { transform: translateX(5px) rotate(1deg); }
-    }
-    @keyframes comboPop {
-      0% { transform: scale(0.5); opacity: 0; }
-      60% { transform: scale(1.18); opacity: 1; }
-      100% { transform: scale(1); opacity: 1; }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
     }
 
-    /* 主卡片 */
+    .avatar-float { display: inline-block; animation: float 3s ease-in-out infinite; }
+    .avatar-happy { display: inline-block; animation: bounceHappy 0.65s ease; }
+
     .card {
-      background: var(--card-bg);
-      border-radius: 34px;
-      padding: 28px 24px;
-      border: 4px solid #FFE8EF;
-      box-shadow: 0 12px 0 rgba(255, 194, 209, 0.45), 0 18px 36px rgba(94, 75, 115, 0.08);
+      background: var(--card);
+      border-radius: 32px;
+      padding: 24px 20px;
+      border: 3px solid #F3E8FF;
+      box-shadow: 0 10px 0 rgba(167, 139, 250, 0.14);
       text-align: center;
-      position: relative;
     }
 
-    .demo-banner {
-      display: none;
-      background: #FFF4E5;
-      border: 2px dashed #FFB86B;
-      color: #B25B00;
-      padding: 10px 14px;
-      border-radius: 16px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      margin-bottom: 14px;
-    }
-
-    h1 {
-      margin: 4px 0 8px;
-      font-size: 1.85rem;
-      font-weight: 900;
-      color: #5E4B73;
-      letter-spacing: 0.5px;
-    }
-    p.subtitle {
-      margin: 0 0 20px;
-      color: var(--text-muted);
-      font-size: 1rem;
-      font-weight: 700;
-    }
+    h1 { margin: 4px 0 6px; font-size: 1.65rem; color: #4A3560; font-weight: 900; }
+    p.subtitle { margin: 0 0 18px; color: var(--muted); font-size: 0.96rem; font-weight: 600; }
 
     /* 角色選擇 */
     .avatars {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin: 14px 0 22px;
+      gap: 10px;
+      margin: 12px 0 20px;
     }
     .avatar-btn {
-      background: #FFF9FB;
-      border: 3px solid #F0E6EE;
-      border-radius: 26px;
-      padding: 14px 8px;
+      background: #FAF7FF;
+      border: 3px solid #EAE2F8;
+      border-radius: 22px;
+      padding: 12px 6px;
       cursor: pointer;
-      box-shadow: 0 6px 0 #EFE2EC;
-      transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: all 0.2s;
     }
-    .avatar-btn:hover { transform: translateY(-3px); }
     .avatar-btn.selected {
-      background: var(--yellow-soft);
-      border-color: var(--yellow);
-      box-shadow: 0 6px 0 var(--yellow-dark);
-      transform: translateY(-5px);
+      background: #FFF9DB;
+      border-color: #FBBF24;
+      transform: translateY(-4px);
+      box-shadow: 0 6px 0 #FDE68A;
     }
-    .avatar-btn.selected svg { animation: floatIdle 2.2s ease-in-out infinite; }
     .avatar-btn span {
       display: block;
-      margin-top: 8px;
+      margin-top: 6px;
       font-weight: 900;
-      font-size: 1rem;
-      color: var(--text-main);
+      font-size: 0.92rem;
+      color: var(--text);
     }
 
-    /* 每回合題數設定 */
+    /* 四科總部卡片 */
+    .subject-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 14px 0;
+    }
+    @media (max-width: 500px) {
+      .subject-grid { grid-template-columns: 1fr; }
+    }
+    .subject-card {
+      border: none;
+      border-radius: 24px;
+      padding: 20px 18px;
+      text-align: left;
+      color: white;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.1s;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .subject-card:active { transform: translateY(4px); }
+    .subject-card.social { background: linear-gradient(135deg, #60A5FA, #3B82F6); box-shadow: 0 6px 0 #2563EB; }
+    .subject-card.social:active { box-shadow: 0 2px 0 #2563EB; }
+    .subject-card.science { background: linear-gradient(135deg, #34D399, #10B981); box-shadow: 0 6px 0 #059669; }
+    .subject-card.science:active { box-shadow: 0 2px 0 #059669; }
+    .subject-card.chinese { background: linear-gradient(135deg, #FB7185, #F43F5E); box-shadow: 0 6px 0 #BE123C; }
+    .subject-card.chinese:active { box-shadow: 0 2px 0 #BE123C; }
+    .subject-card.math { background: linear-gradient(135deg, #A78BFA, #8B5CF6); box-shadow: 0 6px 0 #6D28D9; }
+    .subject-card.math:active { box-shadow: 0 2px 0 #6D28D9; }
+    .subject-card.disabled-look { opacity: 0.85; filter: saturate(0.8); }
+
+    .subj-title { font-size: 1.25rem; font-weight: 900; margin-bottom: 4px; }
+    .subj-desc { font-size: 0.84rem; opacity: 0.95; font-weight: 600; }
+    .subj-icon { font-size: 2.3rem; }
+
+    /* 弱點分析入口按鈕 */
+    .analytics-entry {
+      width: 100%;
+      margin-top: 10px;
+      background: linear-gradient(135deg, #FBBF24, #F59E0B);
+      color: #451A03;
+      border: none;
+      border-radius: 22px;
+      padding: 15px 18px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #B45309;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .analytics-entry:active { transform: translateY(3px); box-shadow: 0 2px 0 #B45309; }
+
+    /* 單元與模式按鈕 */
     .round-setting {
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 20px;
+      gap: 8px;
+      margin: 10px 0 16px;
       flex-wrap: wrap;
-      font-weight: 900;
-      font-size: 0.98rem;
-      color: #6E5D7E;
-      background: #FAF6FF;
-      padding: 10px 14px;
-      border-radius: 20px;
-      border: 2px solid #EFE4FC;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: #5B4B6B;
     }
     .pill-btn {
-      border: 2px solid #D9C8F0;
-      background: #FFFFFF;
-      color: #6E5D7E;
-      padding: 7px 16px;
+      border: 2px solid #DDD6FE;
+      background: #FAF5FF;
+      color: #6B21A8;
+      padding: 6px 14px;
       border-radius: 99px;
-      font-weight: 900;
+      font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 3px 0 #DFD2F2;
-      transition: all 0.12s;
     }
-    .pill-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #DFD2F2; }
     .pill-btn.active {
-      background: var(--purple);
-      border-color: var(--purple-dark);
+      background: var(--primary);
+      border-color: var(--primary);
       color: white;
-      box-shadow: 0 3px 0 var(--purple-dark);
+      box-shadow: 0 3px 0 var(--primary-dark);
     }
 
-    /* 立體 Q 彈單元按鈕 */
-    .unit-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-      margin-top: 10px;
-    }
+    .unit-grid { display: grid; grid-template-columns: 1fr; gap: 13px; margin-top: 10px; }
     .unit-btn {
-      background: linear-gradient(135deg, #67C6F0, #4AB0E2);
+      background: linear-gradient(135deg, #5B8CFF, #7FA6FF);
       color: white;
-      border: 3px solid #FFFFFF;
-      border-radius: 26px;
-      padding: 18px 22px;
+      border: none;
+      border-radius: 22px;
+      padding: 17px 18px;
       text-align: left;
       cursor: pointer;
-      box-shadow: 0 7px 0 var(--sky-dark), 0 10px 18px rgba(56, 153, 196, 0.25);
+      box-shadow: 0 6px 0 var(--blue-dark);
       transition: transform 0.1s, box-shadow 0.1s;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
     }
-    .unit-btn:active {
-      transform: translateY(5px);
-      box-shadow: 0 2px 0 var(--sky-dark);
-    }
-    .unit-btn.unit4 {
-      background: linear-gradient(135deg, #63D9AB, #3EC28F);
-      box-shadow: 0 7px 0 var(--mint-dark), 0 10px 18px rgba(51, 168, 124, 0.25);
-    }
-    .unit-btn.unit4:active { box-shadow: 0 2px 0 var(--mint-dark); }
-    .unit-btn.mixed {
-      background: linear-gradient(135deg, #C19BF0, #9D71E0);
-      box-shadow: 0 7px 0 var(--purple-dark), 0 10px 18px rgba(139, 95, 199, 0.25);
-    }
+    .unit-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--blue-dark); }
+    .unit-btn.unit4 { background: linear-gradient(135deg, #34D399, #10B981); box-shadow: 0 6px 0 var(--green-dark); }
+    .unit-btn.unit4:active { box-shadow: 0 2px 0 var(--green-dark); }
+    .unit-btn.mixed { background: linear-gradient(135deg, #A78BFA, #8B5CF6); box-shadow: 0 6px 0 var(--purple-dark); }
     .unit-btn.mixed:active { box-shadow: 0 2px 0 var(--purple-dark); }
-    .unit-btn.wrong-mode {
-      background: linear-gradient(135deg, #FFA3B8, #FF7D9A);
-      box-shadow: 0 7px 0 var(--pink-dark), 0 10px 18px rgba(224, 106, 136, 0.25);
-    }
-    .unit-btn.wrong-mode:active { box-shadow: 0 2px 0 var(--pink-dark); }
+    .unit-btn.wrong-mode { background: linear-gradient(135deg, #FF7B7B, #FF5C5C); box-shadow: 0 6px 0 var(--danger-dark); }
+    .unit-btn.wrong-mode:active { box-shadow: 0 2px 0 var(--danger-dark); }
 
-    .unit-title { font-size: 1.2rem; font-weight: 900; margin-bottom: 4px; text-shadow: 0 1px 0 rgba(0,0,0,0.1); }
-    .unit-desc { font-size: 0.9rem; font-weight: 700; opacity: 0.95; line-height: 1.4; }
+    .unit-title { font-size: 1.12rem; font-weight: 900; margin-bottom: 3px; }
+    .unit-desc { font-size: 0.85rem; opacity: 0.95; line-height: 1.4; }
     .unit-count {
       background: rgba(255,255,255,0.28);
-      padding: 8px 14px;
-      border-radius: 18px;
+      padding: 7px 12px;
+      border-radius: 14px;
       font-weight: 900;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       white-space: nowrap;
       text-align: center;
-      border: 2px solid rgba(255,255,255,0.45);
     }
 
-    /* 闖關頂部：角色加油區 + Combo + 進度條 */
-    .quiz-top-bar {
+    /* 返回小按鈕 */
+    .back-btn {
+      border: 2px solid #E9D5FF;
+      background: #FAF5FF;
+      color: #6B21A8;
+      padding: 7px 14px;
+      border-radius: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* 答題頁 */
+    .progress-wrap {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 14px;
     }
-    .back-btn {
-      border: 2px solid #E5DDF0;
-      background: #F8F5FC;
-      color: #6E5D7E;
-      padding: 8px 14px;
-      border-radius: 16px;
-      font-weight: 900;
-      cursor: pointer;
-      box-shadow: 0 3px 0 #DDD3EB;
-      white-space: nowrap;
-    }
-    .back-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #DDD3EB; }
-
     .progress-bar {
       flex: 1;
-      height: 18px;
-      background: #F2EDF8;
+      height: 14px;
+      background: #F1E9FF;
       border-radius: 99px;
       overflow: hidden;
-      border: 2px solid #E6DCF2;
-      padding: 2px;
     }
     .progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, #FF8FAB, #FFD166, #52D1A0);
-      border-radius: 99px;
+      background: linear-gradient(90deg, #FF7BAC, #FBBF24, #34D399);
       width: 0%;
-      transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: width 0.35s ease;
     }
-    .progress-text { font-weight: 900; color: #7C6A91; min-width: 62px; text-align: right; font-size: 1rem; }
+    .progress-text { font-weight: 900; color: #6B21A8; min-width: 60px; text-align: right; }
 
-    /* 角色互動小舞台 */
-    .mascot-stage {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      background: #FFFBF0;
-      border: 3px solid #FFE8A3;
-      border-radius: 26px;
-      padding: 10px 16px;
-      margin-bottom: 16px;
-      text-align: left;
-      position: relative;
-    }
-    .mascot-wrap {
-      position: relative;
-      width: 68px;
-      height: 68px;
-      flex-shrink: 0;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-    .mascot-wrap.idle { animation: floatIdle 2.6s ease-in-out infinite; }
-    .mascot-wrap.happy { animation: jumpHappy 0.65s ease; }
-    .mascot-wrap.sad { animation: shakeGentle 0.55s ease; }
-
-    .mascot-aura {
-      position: absolute;
-      top: -10px;
-      right: -8px;
-      font-size: 1.4rem;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.2s;
-    }
-    .mascot-aura.show { opacity: 1; animation: comboPop 0.35s ease; }
-
-    .speech-bubble {
-      flex: 1;
-      font-weight: 900;
-      font-size: 1rem;
-      color: #5E4B73;
-      line-height: 1.45;
-    }
-    .combo-badge {
-      display: none;
-      background: linear-gradient(135deg, #FF9F1C, #FF5E7E);
-      color: white;
-      padding: 6px 12px;
-      border-radius: 99px;
-      font-weight: 900;
-      font-size: 0.9rem;
-      white-space: nowrap;
-      box-shadow: 0 4px 0 #C93B58;
-      animation: comboPop 0.35s ease;
-    }
-    .combo-badge.show { display: inline-flex; align-items: center; gap: 4px; }
-
-    /* 題目標籤列 */
     .tag-row {
       display: flex;
       justify-content: space-between;
@@ -440,244 +355,221 @@
       gap: 8px;
     }
     .q-type-badge {
-      padding: 6px 14px;
+      padding: 5px 12px;
       border-radius: 99px;
       font-weight: 900;
-      font-size: 0.86rem;
+      font-size: 0.82rem;
       color: white;
-      box-shadow: 0 3px 0 rgba(0,0,0,0.12);
     }
-    .q-type-badge.choice { background: var(--sky); }
-    .q-type-badge.tf { background: var(--mint); }
-    .q-type-badge.logic { background: var(--purple); }
+    .q-type-badge.choice { background: #5B8CFF; }
+    .q-type-badge.tf { background: #10B981; }
+    .q-type-badge.logic { background: #8B5CF6; }
 
     .q-tag {
-      background: var(--pink-soft);
-      color: var(--pink-dark);
-      border: 2px solid #FFC9D6;
-      font-weight: 900;
-      font-size: 0.85rem;
+      background: #FFF3C4;
+      color: #B45309;
+      font-weight: 800;
+      font-size: 0.82rem;
       padding: 5px 12px;
       border-radius: 99px;
     }
 
-    .q-text {
-      font-size: 1.32rem;
+    .streak-pill {
+      display: none;
+      background: #FFE4EE;
+      color: #BE123C;
+      padding: 4px 10px;
+      border-radius: 99px;
       font-weight: 900;
-      line-height: 1.58;
-      color: #3D314A;
+      font-size: 0.82rem;
+    }
+    .streak-pill.show { display: inline-block; animation: popIn 0.25s ease; }
+
+    .q-text {
+      font-size: 1.26rem;
+      font-weight: 900;
+      line-height: 1.55;
+      color: #2D213A;
       text-align: left;
-      margin: 10px 0 22px;
+      margin: 10px 0 20px;
     }
 
-    /* 立體 Q 彈選項按鈕 */
     .options {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      gap: 12px;
     }
     @media (max-width: 560px) {
       .options { grid-template-columns: 1fr; }
     }
 
     .opt-btn {
-      background: #FFFFFF;
-      border: 3px solid #E8DFEE;
-      border-radius: 22px;
-      padding: 16px 16px;
-      font-size: 1.1rem;
-      font-weight: 900;
-      color: var(--text-main);
+      background: #FAF7FF;
+      border: 3px solid #E2D9F3;
+      border-radius: 20px;
+      padding: 16px 14px;
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: #3D314A;
       text-align: left;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 12px;
-      box-shadow: 0 5px 0 #E0D4EB;
-      transition: transform 0.1s, box-shadow 0.1s, border-color 0.15s, background 0.15s;
-      min-height: 76px;
+      gap: 10px;
+      transition: all 0.15s;
+      min-height: 74px;
+      box-shadow: 0 4px 0 #E2D9F3;
     }
-    .opt-btn.tf-btn {
-      justify-content: center;
-      font-size: 1.4rem;
-      min-height: 94px;
-    }
-    .opt-btn:hover:not(:disabled) {
-      border-color: var(--sky);
-      background: var(--sky-soft);
-      box-shadow: 0 5px 0 #A8DCF2;
-    }
-    .opt-btn:active:not(:disabled) {
-      transform: translateY(4px);
-      box-shadow: 0 1px 0 #E0D4EB;
-    }
+    .opt-btn.tf-btn { justify-content: center; font-size: 1.3rem; min-height: 88px; }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: #FFF5F8; }
+    .opt-btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #E2D9F3; }
 
     .opt-letter {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      background: #F4EFFA;
-      color: #7C6A91;
+      background: #EAE2F8;
+      color: #6B21A8;
       display: flex;
       justify-content: center;
       align-items: center;
       font-weight: 900;
       flex-shrink: 0;
-      border: 2px solid #E3D8F0;
     }
 
-    .opt-btn.correct {
-      background: var(--mint-soft);
-      border-color: var(--mint);
-      color: #197351;
-      box-shadow: 0 5px 0 var(--mint-dark);
-    }
-    .opt-btn.correct .opt-letter { background: var(--mint); color: white; border-color: var(--mint); }
-
+    .opt-btn.correct { background: #DCFCE7; border-color: #22C55E; color: #14532D; box-shadow: 0 4px 0 #86EFAC; }
+    .opt-btn.correct .opt-letter { background: #22C55E; color: white; }
     .opt-btn.wrong {
-      background: var(--pink-soft);
-      border-color: var(--coral);
-      color: #B3394D;
-      box-shadow: 0 5px 0 var(--coral-dark);
-      animation: shakeGentle 0.45s ease;
+      background: #FFE4E6;
+      border-color: #F43F5E;
+      color: #881337;
+      box-shadow: 0 4px 0 #FDA4AF;
+      animation: shake 0.4s ease;
     }
-    .opt-btn.wrong .opt-letter { background: var(--coral); color: white; border-color: var(--coral); }
+    .opt-btn.wrong .opt-letter { background: #F43F5E; color: white; }
 
-    /* 即時解析卡 */
+    /* 回饋框（情緒價值滿滿） */
     .feedback-box {
       display: none;
-      margin-top: 22px;
-      padding: 20px;
-      border-radius: 26px;
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: 24px;
       text-align: left;
-      animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation: popIn 0.28s ease;
     }
     .feedback-box.show { display: block; }
-    .feedback-box.ok { background: var(--mint-soft); border: 3px solid var(--mint); }
-    .feedback-box.bad { background: var(--pink-soft); border: 3px solid var(--pink); }
+    .feedback-box.ok { background: #ECFDF5; border: 3px solid #6EE7B7; }
+    .feedback-box.bad { background: #FFF1F2; border: 3px solid #FDA4AF; }
 
-    .fb-header {
-      font-size: 1.2rem;
-      font-weight: 900;
+    .fb-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
       margin-bottom: 10px;
-      line-height: 1.4;
     }
-    .feedback-box.ok .fb-header { color: #1B7A56; }
-    .feedback-box.bad .fb-header { color: #C24666; }
+    .fb-header { font-size: 1.15rem; font-weight: 900; }
+    .feedback-box.ok .fb-header { color: #047857; }
+    .feedback-box.bad .fb-header { color: #BE123C; }
+    .fb-cheer { font-size: 0.9rem; font-weight: 700; color: #5B4B6B; margin-top: 2px; }
 
-    .fb-body { font-size: 1.03rem; line-height: 1.68; color: #4A3F55; margin-bottom: 16px; font-weight: 700; }
-    .fb-body strong { color: #2D2338; }
-
-    .tip-pill {
-      display: inline-block;
-      background: rgba(255,255,255,0.75);
-      padding: 10px 14px;
-      border-radius: 16px;
-      margin-top: 8px;
-      border: 2px dashed rgba(94, 75, 115, 0.25);
-      width: 100%;
-    }
+    .fb-body { font-size: 1rem; line-height: 1.65; color: #2D3748; margin-bottom: 14px; }
+    .fb-body strong { color: #4A3560; }
 
     .next-btn {
       width: 100%;
-      padding: 16px;
-      font-size: 1.18rem;
+      padding: 15px;
+      font-size: 1.12rem;
       font-weight: 900;
       color: white;
-      background: linear-gradient(135deg, #FF99B2, #FF7597);
+      background: linear-gradient(135deg, #FF7BAC, #F472B6);
       border: none;
-      border-radius: 20px;
+      border-radius: 18px;
       cursor: pointer;
-      box-shadow: 0 6px 0 var(--pink-dark);
-      transition: transform 0.1s, box-shadow 0.1s;
+      box-shadow: 0 5px 0 var(--primary-dark);
     }
-    .next-btn.ok-btn {
-      background: linear-gradient(135deg, #5ED9AA, #38BE8B);
-      box-shadow: 0 6px 0 var(--mint-dark);
-    }
-    .next-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(0,0,0,0.2); }
+    .next-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--primary-dark); }
 
-    /* 結算畫面數據卡 */
-    .summary-grid {
+    /* 弱點數據分析看板 */
+    .analytics-box { text-align: left; margin-top: 14px; }
+    .summary-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin: 18px 0;
+      gap: 10px;
+      margin-bottom: 18px;
     }
-    .sum-box {
-      padding: 14px 10px;
-      border-radius: 22px;
-      font-weight: 900;
-      border: 3px solid transparent;
+    .sum-card {
+      background: #FAF5FF;
+      border: 2px solid #E9D5FF;
+      border-radius: 18px;
+      padding: 12px 8px;
+      text-align: center;
     }
-    .sum-box.s1 { background: var(--sky-soft); border-color: #B5E4F7; color: #277BA1; }
-    .sum-box.s2 { background: var(--yellow-soft); border-color: #FFE49E; color: #B88000; }
-    .sum-box.s3 { background: var(--pink-soft); border-color: #FFC9D6; color: #C94A6A; }
-    .sum-num { font-size: 1.65rem; display: block; margin-top: 4px; }
+    .sum-num { font-size: 1.45rem; font-weight: 900; color: #6B21A8; }
+    .sum-label { font-size: 0.8rem; font-weight: 700; color: var(--muted); margin-top: 2px; }
 
-    .radar-list { text-align: left; margin: 14px 0 20px; }
-    .radar-item {
-      background: var(--pink-soft);
-      border-left: 6px solid var(--pink);
-      padding: 12px 16px;
+    .bar-item {
+      background: #FFF7ED;
+      border: 2px solid #FED7AA;
       border-radius: 16px;
+      padding: 12px 14px;
       margin-bottom: 10px;
-      font-weight: 900;
+    }
+    .bar-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      color: #5E4B73;
+      margin-bottom: 6px;
+      font-weight: 900;
+      font-size: 0.96rem;
+      gap: 8px;
     }
-    .radar-item.good { background: var(--mint-soft); border-left-color: var(--mint); color: #197351; }
+    .bar-track {
+      height: 12px;
+      background: #FFEDD5;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #FB7185, #F59E0B);
+      border-radius: 99px;
+      transition: width 0.5s ease;
+    }
+    .train-btn {
+      background: #F43F5E;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 5px 12px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .radar-item {
+      background: #FFF1F2;
+      border-left: 6px solid #F43F5E;
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .radar-item.good { background: #ECFDF5; border-left-color: #10B981; }
 
     .reset-link {
       margin-top: 18px;
-      font-size: 0.86rem;
-      color: #A89CB5;
-      font-weight: 700;
+      font-size: 0.82rem;
+      color: #A093B0;
       text-decoration: underline;
       cursor: pointer;
       background: none;
       border: none;
     }
-
-    /* 可愛自訂確認/提示視窗 (取代 alert/confirm) */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(74, 63, 85, 0.45);
-      backdrop-filter: blur(4px);
-      display: none;
-      justify-content: center;
-      align-items: center;
-      z-index: 1000;
-      padding: 20px;
-    }
-    .modal-overlay.show { display: flex; }
-    .modal-box {
-      background: white;
-      border-radius: 30px;
-      padding: 26px 24px;
-      max-width: 380px;
-      width: 100%;
-      text-align: center;
-      border: 4px solid #FFE5EC;
-      box-shadow: 0 12px 0 rgba(255, 143, 171, 0.35);
-      animation: popIn 0.25s ease;
-    }
-    .modal-msg { font-size: 1.12rem; font-weight: 900; color: var(--text-main); margin: 12px 0 22px; line-height: 1.5; }
-    .modal-btns { display: flex; gap: 12px; justify-content: center; }
-    .m-btn {
-      flex: 1;
-      padding: 12px;
-      border-radius: 16px;
-      border: none;
-      font-weight: 900;
-      font-size: 1rem;
-      cursor: pointer;
-    }
-    .m-btn.cancel { background: #F1ECF6; color: #6E5D7E; box-shadow: 0 4px 0 #DDD3E8; }
-    .m-btn.confirm { background: var(--pink); color: white; box-shadow: 0 4px 0 var(--pink-dark); }
   </style>
 </head>
 <body>
@@ -685,28 +577,25 @@
 <canvas id="confetti-canvas"></canvas>
 
 <div class="app">
-  <!-- 頂部狀態列 -->
+  <!-- 頂部列 -->
   <div class="topbar">
-    <div class="brand" onclick="playPop(); goHome()">
-      <span id="top-avatar"></span>
-      <span>六上社會大冒險</span>
+    <div class="brand" onclick="goHub()">
+      <span id="top-avatar" class="avatar-float"></span>
+      <span>學習大冒險總部</span>
     </div>
     <div class="stats">
-      <div class="badge stars">⭐ <span id="star-count">0</span></div>
-      <div class="badge mastered">🍀 已掌握 <span id="mastered-count">0</span></div>
-      <div class="badge wrong">🩹 錯題 <span id="wrong-count">0</span></div>
-      <button class="sound-btn" id="sound-toggle" onclick="toggleSound()">🔊 音效開</button>
+      <div class="badge">⭐ <span id="star-count">0</span></div>
+      <div class="badge mastered">✅ <span id="mastered-count">0</span></div>
+      <div class="badge wrong" onclick="openAnalytics()" title="查看弱點分析">📊 錯題 <span id="wrong-count">0</span></div>
+      <button class="sound-btn" id="sound-toggle" onclick="toggleSound()">🔊 音效</button>
     </div>
   </div>
 
-  <!-- 首頁 -->
-  <div id="screen-home" class="screen active">
+  <!-- 畫面 1：四科總部首頁 -->
+  <div id="screen-hub" class="screen active">
     <div class="card">
-      <div id="demo-banner" class="demo-banner">
-        💡 目前未偵測到外部 <code>questions.js</code> 題庫，已自動載入 2 題展示題讓妳搶先試玩！
-      </div>
-      <h1>✨ 六上社會大冒險 ✨</h1>
-      <p class="subtitle">挑一位可愛小夥伴陪你一起闖關，每答對一題都幫你歡呼喔！</p>
+      <h1>歡迎來到學習冒險總部！</h1>
+      <p class="subtitle">先選一個陪讀小夥伴，再選今天想挑戰的科目吧 ✨</p>
 
       <div class="avatars">
         <button class="avatar-btn selected" onclick="selectAvatar(0, this)">
@@ -723,333 +612,300 @@
         </button>
       </div>
 
+      <div class="subject-grid">
+        <button class="subject-card social" onclick="openSubject('social')">
+          <div>
+            <div class="subj-title">社會科</div>
+            <div class="subj-desc" id="hub-social-desc">共 100 題・點我闖關</div>
+          </div>
+          <div class="subj-icon">🌍</div>
+        </button>
+
+        <button class="subject-card science disabled-look" onclick="comingSoon('自然科')">
+          <div>
+            <div class="subj-title">自然科</div>
+            <div class="subj-desc">題庫準備中・敬請期待</div>
+          </div>
+          <div class="subj-icon">🔬</div>
+        </button>
+
+        <button class="subject-card chinese disabled-look" onclick="comingSoon('國文科')">
+          <div>
+            <div class="subj-title">國文科</div>
+            <div class="subj-desc">題庫準備中・敬請期待</div>
+          </div>
+          <div class="subj-icon">📖</div>
+        </button>
+
+        <button class="subject-card math disabled-look" onclick="comingSoon('數學科')">
+          <div>
+            <div class="subj-title">數學科</div>
+            <div class="subj-desc">題庫準備中・敬請期待</div>
+          </div>
+          <div class="subj-icon">🔢</div>
+        </button>
+      </div>
+
+      <button class="analytics-entry" onclick="openAnalytics()">
+        <span>📊 我的弱點分析雷達（看最常錯的方向）</span>
+        <span>查看 →</span>
+      </button>
+
+      <button class="reset-link" onclick="resetProgress()">清除本機作答紀錄（重新開始刷題）</button>
+    </div>
+  </div>
+
+  <!-- 畫面 2：社會科單元選單 -->
+  <div id="screen-social" class="screen">
+    <div class="card">
+      <div style="display:flex;justify-content:flex-start;margin-bottom:8px;">
+        <button class="back-btn" onclick="goHub()">← 回四科總部</button>
+      </div>
+      <h1>🌍 六上社會科闖關</h1>
+      <p class="subtitle">答對有星星彩帶，答錯馬上溫柔講解不放過任何陷阱！</p>
+
       <div class="round-setting">
-        <span>🍬 每回合刷題數：</span>
+        <span>每回合刷題數：</span>
         <button class="pill-btn" onclick="setRoundSize(10, this)">10 題</button>
         <button class="pill-btn active" onclick="setRoundSize(20, this)">20 題</button>
         <button class="pill-btn" onclick="setRoundSize(999, this)">全部</button>
       </div>
 
       <div class="unit-grid">
-        <button class="unit-btn" onclick="playPop(); startQuiz('u3')">
+        <button class="unit-btn" onclick="startQuiz('u3')">
           <div>
-            <div class="unit-title">🚀 第三單元：戰後臺灣經濟的發展與轉型</div>
+            <div class="unit-title">第三單元：戰後臺灣經濟的發展與轉型</div>
             <div class="unit-desc">土地改革、美援、加工出口區、十大建設、竹科與台積電</div>
           </div>
           <div class="unit-count" id="count-u3">載入中</div>
         </button>
 
-        <button class="unit-btn unit4" onclick="playPop(); startQuiz('u4')">
+        <button class="unit-btn unit4" onclick="startQuiz('u4')">
           <div>
-            <div class="unit-title">🌿 第四單元：臺灣城鄉永續共好</div>
+            <div class="unit-title">第四單元：臺灣城鄉永續共好</div>
             <div class="unit-desc">工業化都市化、環境汙染、生活圈與 TPASS 通勤月票</div>
           </div>
           <div class="unit-count" id="count-u4">載入中</div>
         </button>
 
-        <button class="unit-btn mixed" onclick="playPop(); startQuiz('all')">
+        <button class="unit-btn mixed" onclick="startQuiz('all')">
           <div>
-            <div class="unit-title">🎲 全部綜合大挑戰（Round 刷題模式）</div>
-            <div class="unit-desc">優先出「還沒答對過」的新題目，刷完自動開下一回合！</div>
+            <div class="unit-title">🎲 跨單元綜合混刷挑戰</div>
+            <div class="unit-desc">優先出「還沒答對過」的新題目，全部混在一起更好玩！</div>
           </div>
           <div class="unit-count" id="count-all">載入中</div>
         </button>
 
-        <button class="unit-btn wrong-mode" onclick="playPop(); startQuiz('wrong')">
+        <button class="unit-btn wrong-mode" onclick="startQuiz('wrong')">
           <div>
-            <div class="unit-title">🩹 錯題複習站（溫柔消滅錯題）</div>
-            <div class="unit-desc">把曾經不小心踩雷的題目再看一次，答對就畢業囉！</div>
+            <div class="unit-title">🩹 錯題急救站（消滅錯題）</div>
+            <div class="unit-desc">把曾經點錯的題目抓出來重練，答對就畢業！</div>
           </div>
           <div class="unit-count" id="home-wrong-count">0 題</div>
         </button>
       </div>
-
-      <button class="reset-link" onclick="askResetProgress()">清除本機作答紀錄（重新開始）</button>
     </div>
   </div>
 
-  <!-- 闖關畫面 -->
+  <!-- 畫面 3：弱點數據分析看板 -->
+  <div id="screen-analytics" class="screen">
+    <div class="card">
+      <div style="display:flex;justify-content:flex-start;margin-bottom:8px;">
+        <button class="back-btn" onclick="goHub()">← 回四科總部</button>
+      </div>
+      <h1>📊 學習弱點診斷雷達</h1>
+      <p class="subtitle">根據這台裝置的作答紀錄，自動找出最容易卡關的觀念！</p>
+
+      <div class="summary-row">
+        <div class="sum-card">
+          <div class="sum-num" id="an-total-attempts">0</div>
+          <div class="sum-label">累積作答次數</div>
+        </div>
+        <div class="sum-card">
+          <div class="sum-num" id="an-accuracy">--%</div>
+          <div class="sum-label">整體答對率</div>
+        </div>
+        <div class="sum-card">
+          <div class="sum-num" id="an-wrong-now">0</div>
+          <div class="sum-label">目前待救錯題</div>
+        </div>
+      </div>
+
+      <div class="analytics-box" id="an-bar-list"></div>
+    </div>
+  </div>
+
+  <!-- 畫面 4：答題頁 -->
   <div id="screen-quiz" class="screen">
     <div class="card">
-      <div class="quiz-top-bar">
-        <button class="back-btn" onclick="playPop(); goHome()">← 回首頁</button>
+      <div class="progress-wrap">
+        <button class="back-btn" onclick="openSubject('social')">← 返回</button>
         <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
         <div class="progress-text" id="progress-text">1 / 20</div>
       </div>
 
-      <!-- 角色互動小舞台 -->
-      <div class="mascot-stage">
-        <div class="mascot-wrap idle" id="mascot-wrap">
-          <div id="quiz-mascot"></div>
-          <div class="mascot-aura" id="mascot-aura">✨</div>
-        </div>
-        <div class="speech-bubble" id="mascot-speech">準備好了嗎？我們一起把這題拿下來吧！</div>
-        <div class="combo-badge" id="combo-badge">🔥 連對 <span id="combo-num">0</span></div>
-      </div>
-
       <div class="tag-row">
-        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
           <span class="q-type-badge choice" id="q-type-badge">四選一</span>
           <span class="q-tag" id="q-tag">#觀念標籤</span>
+          <span class="streak-pill" id="streak-pill">🔥 連對 2 題！</span>
         </div>
-        <span style="font-size:0.88rem;color:#8E8299;font-weight:900;" id="q-unit">第三單元</span>
+        <span style="font-size:0.85rem;color:#7C7088;font-weight:800;" id="q-unit">第三單元</span>
       </div>
 
       <div class="q-text" id="q-text">題目載入中...</div>
-
       <div class="options" id="options-box"></div>
 
-      <!-- 即時回饋解析卡 -->
       <div class="feedback-box" id="feedback-box">
-        <div class="fb-header" id="fb-header"></div>
+        <div class="fb-top">
+          <div id="fb-avatar" style="flex-shrink:0;"></div>
+          <div>
+            <div class="fb-header" id="fb-header"></div>
+            <div class="fb-cheer" id="fb-cheer"></div>
+          </div>
+        </div>
         <div class="fb-body" id="fb-body"></div>
-        <button class="next-btn" id="next-btn" onclick="playPop(); nextQuestion()">記住了！繼續挑戰 →</button>
+        <button class="next-btn" id="next-btn" onclick="nextQuestion()">記住了！繼續挑戰 →</button>
       </div>
     </div>
   </div>
 
-  <!-- 結算畫面 -->
+  <!-- 畫面 5：結算頁 -->
   <div id="screen-result" class="screen">
     <div class="card">
-      <div id="result-avatar" style="margin-bottom:6px;display:inline-block;animation:jumpHappy 0.8s ease;"></div>
-      <h1 id="result-title">🎉 本回合闖關完成！</h1>
-      <p class="subtitle" id="result-subtitle">你真的超級認真，給你一個大大的讚！</p>
+      <div id="result-avatar" class="avatar-happy" style="margin-bottom:6px;"></div>
+      <h1 id="result-title">本回合闖關完成！</h1>
+      <p class="subtitle" id="result-score">這次答對了 18 / 20 題</p>
 
-      <div class="summary-grid">
-        <div class="sum-box s1">
-          答對題數
-          <span class="sum-num" id="res-score">0 / 0</span>
-        </div>
-        <div class="sum-box s2">
-          獲得星星
-          <span class="sum-num" id="res-stars">+0</span>
-        </div>
-        <div class="sum-box s3">
-          最高連對
-          <span class="sum-num" id="res-combo">0</span>
-        </div>
-      </div>
-
-      <div class="radar-list" id="radar-list"></div>
+      <div id="radar-list" style="text-align:left;margin:16px 0;"></div>
 
       <div class="unit-grid">
-        <button class="unit-btn mixed" id="btn-next-round" onclick="playPop(); startNextRound()">
+        <button class="unit-btn mixed" id="btn-next-round" onclick="startNextRound()">
           <div>
-            <div class="unit-title">🚀 繼續挑戰下一回合（新題目）</div>
-            <div class="unit-desc">系統會自動避開你已經掌握的題目，給你全新挑戰！</div>
+            <div class="unit-title">🚀 繼續挑戰下一回合</div>
+            <div class="unit-desc">自動避開已掌握的題目，給你全新的挑戰！</div>
           </div>
           <div class="unit-count">NEXT</div>
         </button>
 
-        <button class="unit-btn wrong-mode" id="btn-retry-wrong" onclick="playPop(); startQuiz('wrong')" style="display:none;">
+        <button class="unit-btn wrong-mode" id="btn-retry-wrong" onclick="startQuiz('wrong')" style="display:none;">
           <div>
-            <div class="unit-title">🩹 重玩錯題複習站</div>
-            <div class="unit-desc">趁記憶最新鮮，把剛剛的小陷阱一次消滅！</div>
+            <div class="unit-title">🩹 立刻消滅錯題</div>
+            <div class="unit-desc">趁記憶最新鮮，把剛錯的觀念馬上補起來！</div>
           </div>
           <div class="unit-count">GO!</div>
         </button>
 
-        <button class="unit-btn" onclick="playPop(); goHome()">
+        <button class="unit-btn" onclick="openAnalytics()">
           <div>
-            <div class="unit-title">🏠 回到首頁選其他單元</div>
-            <div class="unit-desc">你的星星、已掌握進度與錯題都已經存好囉</div>
+            <div class="unit-title">📊 查看弱點分析雷達</div>
+            <div class="unit-desc">看看這次答題後，哪些觀念需要再加強</div>
           </div>
-          <div class="unit-count">首頁</div>
+          <div class="unit-count">分析</div>
         </button>
       </div>
     </div>
   </div>
 </div>
 
-<!-- 可愛自訂對話框 -->
-<div class="modal-overlay" id="modal-overlay">
-  <div class="modal-box">
-    <div style="font-size:2.2rem;" id="modal-icon">💖</div>
-    <div class="modal-msg" id="modal-msg">提示訊息</div>
-    <div class="modal-btns" id="modal-btns"></div>
-  </div>
-</div>
-
-<!-- 讀取外部題庫檔 -->
+<!-- 載入原本的社會題庫 questions.js（不用改名、完全相容！） -->
 <script src="questions.js"></script>
 
 <script>
-// ==================== 1. 可愛角色向量圖 ====================
 const AVATARS = [
-  `<svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#E3F2FD"/><circle cx="32" cy="30" r="15" fill="#FFE0B2"/><path d="M16 27 Q32 8 48 27 Z" fill="#5BC0EB"/><ellipse cx="32" cy="27" rx="18" ry="4" fill="#3899C4"/><circle cx="26.5" cy="30" r="2.5" fill="#4A3F55"/><circle cx="37.5" cy="30" r="2.5" fill="#4A3F55"/><circle cx="27.3" cy="29.2" r="0.9" fill="#FFF"/><circle cx="38.3" cy="29.2" r="0.9" fill="#FFF"/><ellipse cx="22" cy="34" rx="3.5" ry="2" fill="#FFB3C6"/><ellipse cx="42" cy="34" rx="3.5" ry="2" fill="#FFB3C6"/><path d="M28 36 Q32 40 36 36" stroke="#4A3F55" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M19 56 Q32 43 45 56 Z" fill="#FF8FAB"/></svg>`,
-  `<svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#E8FBF3"/><circle cx="32" cy="30" r="15" fill="#FFDCC2"/><path d="M16 28 Q32 10 48 28" fill="#8B5FC7"/><circle cx="26" cy="30" r="5.5" fill="#FFF" fill-opacity="0.6" stroke="#5E4B73" stroke-width="2.2"/><circle cx="38" cy="30" r="5.5" fill="#FFF" fill-opacity="0.6" stroke="#5E4B73" stroke-width="2.2"/><line x1="31.5" y1="30" x2="32.5" y2="30" stroke="#5E4B73" stroke-width="2.2"/><circle cx="26" cy="30" r="2" fill="#4A3F55"/><circle cx="38" cy="30" r="2" fill="#4A3F55"/><ellipse cx="21" cy="35" rx="3" ry="1.8" fill="#FFB3C6"/><ellipse cx="43" cy="35" rx="3" ry="1.8" fill="#FFB3C6"/><path d="M28.5 37 Q32 40.5 35.5 37" stroke="#4A3F55" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M19 56 Q32 43 45 56 Z" fill="#52D1A0"/></svg>`,
-  `<svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#FFF3D6"/><polygon points="17,26 21,9 31,20" fill="#FFB84D"/><polygon points="47,26 43,9 33,20" fill="#FFB84D"/><polygon points="20,23 22,13 28,20" fill="#FFC2D1"/><polygon points="44,23 42,13 36,20" fill="#FFC2D1"/><circle cx="32" cy="33" r="16" fill="#FFD166"/><circle cx="25.5" cy="31" r="2.5" fill="#4A3F55"/><circle cx="38.5" cy="31" r="2.5" fill="#4A3F55"/><circle cx="26.3" cy="30.2" r="0.9" fill="#FFF"/><circle cx="39.3" cy="30.2" r="0.9" fill="#FFF"/><polygon points="32,34.5 29.2,37.5 34.8,37.5" fill="#FF7D9A"/><ellipse cx="21" cy="36.5" rx="3.5" ry="2" fill="#FFADAD"/><ellipse cx="43" cy="36.5" rx="3.5" ry="2" fill="#FFADAD"/><path d="M28 39.5 Q32 43 36 39.5" stroke="#4A3F55" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>`
+  `<svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#DBEAFE"/><circle cx="32" cy="28" r="14" fill="#FDE68A"/><path d="M18 26 Q32 10 46 26 Z" fill="#4B5563"/><circle cx="27" cy="28" r="2.2" fill="#1F2937"/><circle cx="37" cy="28" r="2.2" fill="#1F2937"/><ellipse cx="23" cy="32" rx="3" ry="1.8" fill="#FCA5A5"/><ellipse cx="41" cy="32" rx="3" ry="1.8" fill="#FCA5A5"/><path d="M28 34 Q32 38 36 34" stroke="#1F2937" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M20 56 Q32 42 44 56 Z" fill="#3B82F6"/></svg>`,
+  `<svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#DCFCE7"/><circle cx="32" cy="28" r="14" fill="#FED7AA"/><path d="M17 27 Q32 12 47 27" fill="#78350F"/><circle cx="27" cy="28" r="5" fill="none" stroke="#1F2937" stroke-width="2"/><circle cx="37" cy="28" r="5" fill="none" stroke="#1F2937" stroke-width="2"/><circle cx="27" cy="28" r="1.8" fill="#1F2937"/><circle cx="37" cy="28" r="1.8" fill="#1F2937"/><path d="M28 35 Q32 38 36 35" stroke="#1F2937" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M20 56 Q32 42 44 56 Z" fill="#10B981"/></svg>`,
+  `<svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#FEF3C7"/><polygon points="18,24 22,10 30,20" fill="#F59E0B"/><polygon points="46,24 42,10 34,20" fill="#F59E0B"/><circle cx="32" cy="32" r="16" fill="#FBBF24"/><circle cx="26" cy="30" r="2.2" fill="#1F2937"/><circle cx="38" cy="30" r="2.2" fill="#1F2937"/><polygon points="32,33 29,36 35,36" fill="#EF4444"/><ellipse cx="22" cy="35" rx="3" ry="1.8" fill="#FCA5A5"/><ellipse cx="42" cy="35" rx="3" ry="1.8" fill="#FCA5A5"/><path d="M28 38 Q32 41 36 38" stroke="#1F2937" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`
 ];
 
-// ==================== 2. 高情緒價值鼓勵台詞 ====================
-const PRAISE_MSGS = [
-  '太強了吧！這題你秒殺耶 ✨',
-  '大腦閃閃發光！超級聰明啦 💡',
-  '陷阱題也騙不到你，超神！🏆',
-  '答對囉～給你一個超級大抱抱 💖',
-  '哇！這個觀念你記得好熟喔 🌟',
-  '節奏超棒！繼續保持下去吧 🚀'
-];
-const COMFORT_MSGS = [
-  '沒關係～這題陷阱超狡猾，現在看懂就賺到啦 💪',
-  '差一點點而已！摸摸頭，把解析看一次就記住了！🌷',
-  '別灰心～答錯就是幫大腦升級的最好機會喔 ✨',
-  '這題老師最愛考倒大家，現在你先學會就贏一半啦 🎉',
-  '抱一個！我們一起把這個小觀念收進口袋裡吧 🍬'
+const WIN_CHEERS = [
+  '太神啦！腦袋閃閃發光 ✨',
+  '這題陷阱超深你都躲過了！好強！',
+  '叮咚！今天的你簡直是社會小達人！',
+  '答得超級漂亮，小夥伴幫你拍拍手！',
+  '這題秒殺！繼續保持這個超棒的手感！'
 ];
 
-// ==================== 3. 備用展示題庫（當偵測不到 questions.js 時啟用） ====================
-const FALLBACK_BANK = [
-  {
-    id: 'demo_1', unit: 'u3', unitName: '第三單元 3-1（展示題）', type: 'choice', tag: '#土地改革陷阱',
-    q: '臺灣戰後推動土地改革，下列哪一項措施是「政府向地主徵收部分土地，再轉賣給農民」？',
-    options: ['三七五減租', '公地放領', '耕者有其田', '設立加工出口區'],
-    answer: 2,
-    whyWrong: '<strong>三七五減租</strong>是「降低租金」；<strong>公地放領</strong>是賣「公有土地」；<strong>耕者有其田</strong>才是「向地主徵收土地轉賣給農民」喔！',
-    tip: '看到「地主土地」→ 耕者有其田；看到「公有土地」→ 公地放領。'
-  },
-  {
-    id: 'demo_2', unit: 'u4', unitName: '第四單元 4-2（展示題）', type: 'tf', tag: '#15分鐘生活圈',
-    q: '是非題：學者建議的「15 分鐘生活圈」，是指讓上學、工作、購物等需求能在步行或騎自行車 15 分鐘內完成。',
-    options: ['正確', '錯誤'],
-    answer: 0,
-    whyWrong: '沒錯！透過步行或騎自行車滿足基本需求，不但能減輕通勤壓力，也能降低空氣汙染喔！',
-    tip: '關鍵字：步行或騎自行車＋15 分鐘內完成需求。'
-  }
+const FAIL_CHEERS = [
+  '沒關係～陷阱題最狡猾了，看懂就賺到！',
+  '拍拍！我們把這題收進錯題本，下次穩拿分！',
+  '差一點點而已，現在記起來比考場才發現更棒！',
+  '別氣餒！小夥伴給你一個溫暖抱抱，看完解析就變強！'
 ];
 
-const hasExternalBank = (typeof QUESTION_BANK !== 'undefined' && Array.isArray(QUESTION_BANK) && QUESTION_BANK.length > 0);
-const BANK = hasExternalBank ? QUESTION_BANK : FALLBACK_BANK;
+const BANK = (typeof QUESTION_BANK !== 'undefined') ? QUESTION_BANK : [];
 
-// ==================== 4. Web Audio API 合成可愛音效 ====================
+let state = JSON.parse(localStorage.getItem('socialGameV2')) || {
+  avatar: 0,
+  stars: 0,
+  masteredIds: [],
+  wrongIds: [],
+  tagErrors: {},
+  totalAttempts: 0,
+  totalCorrect: 0,
+  roundSize: 20,
+  soundOn: true
+};
+if (state.totalAttempts === undefined) state.totalAttempts = state.masteredIds.length;
+if (state.totalCorrect === undefined) state.totalCorrect = state.masteredIds.length;
+if (state.soundOn === undefined) state.soundOn = true;
+
+let lastMode = 'all';
+let currentQueue = [];
+let currentIdx = 0;
+let sessionCorrect = 0;
+let sessionTagErrors = {};
+let streak = 0;
+let answered = false;
+
+/* ===== Web Audio API 可愛合成音效 ===== */
 let audioCtx = null;
-let soundEnabled = (localStorage.getItem('socialSoundOn') !== 'false');
-
-function getAudioCtx() {
-  if (!audioCtx) {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (AC) audioCtx = new AC();
-  }
-  if (audioCtx && audioCtx.state === 'suspended') {
-    audioCtx.resume().catch(() => {});
-  }
+function ensureAudio() {
+  if (!state.soundOn) return null;
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
   return audioCtx;
+}
+function playTone(freq, duration, type = 'sine', startTime = 0, vol = 0.14) {
+  const ctx = ensureAudio();
+  if (!ctx) return;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, ctx.currentTime + startTime);
+  gain.gain.setValueAtTime(0.001, ctx.currentTime + startTime);
+  gain.gain.exponentialRampToValueAtTime(vol, ctx.currentTime + startTime + 0.02);
+  gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + startTime + duration);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(ctx.currentTime + startTime);
+  osc.stop(ctx.currentTime + startTime + duration + 0.02);
+}
+function sfxClick() { playTone(520, 0.08, 'triangle', 0, 0.08); }
+function sfxCorrect() {
+  const boost = Math.min(streak * 35, 220);
+  playTone(523 + boost, 0.14, 'triangle', 0, 0.15);
+  playTone(659 + boost, 0.22, 'triangle', 0.09, 0.16);
+}
+function sfxWrong() {
+  playTone(280, 0.16, 'sine', 0, 0.12);
+  playTone(210, 0.24, 'sine', 0.12, 0.11);
+}
+function sfxFanfare() {
+  [523, 659, 784, 1046].forEach((f, i) => playTone(f, 0.22, 'triangle', i * 0.11, 0.14));
 }
 
 function toggleSound() {
-  soundEnabled = !soundEnabled;
-  localStorage.setItem('socialSoundOn', soundEnabled);
-  updateSoundBtn();
-  if (soundEnabled) playPop();
+  state.soundOn = !state.soundOn;
+  document.getElementById('sound-toggle').textContent = state.soundOn ? '🔊 音效' : '🔇 靜音';
+  if (state.soundOn) sfxClick();
+  saveState();
 }
 
-function updateSoundBtn() {
-  const btn = document.getElementById('sound-toggle');
-  if (soundEnabled) {
-    btn.classList.remove('muted');
-    btn.textContent = '🔊 音效開';
-  } else {
-    btn.classList.add('muted');
-    btn.textContent = '🔇 音效關';
-  }
-}
-
-// 按鈕「啵」聲
-function playPop() {
-  if (!soundEnabled) return;
-  const ctx = getAudioCtx();
-  if (!ctx) return;
-  const now = ctx.currentTime;
-  const osc = ctx.createOscillator();
-  const gain = ctx.createGain();
-  osc.type = 'sine';
-  osc.frequency.setValueAtTime(520, now);
-  osc.frequency.exponentialRampToValueAtTime(760, now + 0.06);
-  gain.gain.setValueAtTime(0.12, now);
-  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
-  osc.connect(gain);
-  gain.connect(ctx.destination);
-  osc.start(now);
-  osc.stop(now + 0.09);
-}
-
-// 答對「叮咚」上揚和弦（連對越高音越甜）
-function playCorrect(comboCount) {
-  if (!soundEnabled) return;
-  const ctx = getAudioCtx();
-  if (!ctx) return;
-  const now = ctx.currentTime;
-  const boost = Math.min(comboCount - 1, 6) * 28;
-  const notes = [523.25 + boost, 659.25 + boost, 783.99 + boost];
-  notes.forEach((freq, i) => {
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = 'triangle';
-    const t = now + i * 0.075;
-    osc.frequency.setValueAtTime(freq, t);
-    gain.gain.setValueAtTime(0.001, t);
-    gain.gain.linearRampToValueAtTime(0.16, t + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(t);
-    osc.stop(t + 0.3);
-  });
-}
-
-// 答錯溫柔「咚嗚」低音
-function playWrong() {
-  if (!soundEnabled) return;
-  const ctx = getAudioCtx();
-  if (!ctx) return;
-  const now = ctx.currentTime;
-  const osc = ctx.createOscillator();
-  const gain = ctx.createGain();
-  osc.type = 'sine';
-  osc.frequency.setValueAtTime(320, now);
-  osc.frequency.exponentialRampToValueAtTime(210, now + 0.26);
-  gain.gain.setValueAtTime(0.14, now);
-  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
-  osc.connect(gain);
-  gain.connect(ctx.destination);
-  osc.start(now);
-  osc.stop(now + 0.34);
-}
-
-// 過關結算歡樂四音符小號角
-function playFanfare() {
-  if (!soundEnabled) return;
-  const ctx = getAudioCtx();
-  if (!ctx) return;
-  const now = ctx.currentTime;
-  const seq = [
-    { f: 523.25, t: 0, d: 0.14 },
-    { f: 659.25, t: 0.13, d: 0.14 },
-    { f: 783.99, t: 0.26, d: 0.14 },
-    { f: 1046.5, t: 0.4, d: 0.48 }
-  ];
-  seq.forEach(n => {
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = 'triangle';
-    const start = now + n.t;
-    osc.frequency.setValueAtTime(n.f, start);
-    gain.gain.setValueAtTime(0.001, start);
-    gain.gain.linearRampToValueAtTime(0.17, start + 0.025);
-    gain.gain.exponentialRampToValueAtTime(0.001, start + n.d);
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(start);
-    osc.stop(start + n.d + 0.02);
-  });
-}
-
-// ==================== 5. 五彩紙屑 / 星星愛心粒子特效 ====================
+/* ===== 可愛星星彩帶動畫 ===== */
 const canvas = document.getElementById('confetti-canvas');
-const cctx = canvas.getContext('2d');
+const ctxC = canvas.getContext('2d');
 let particles = [];
-let animId = null;
-
 function resizeCanvas() {
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
@@ -1057,122 +913,51 @@ function resizeCanvas() {
 window.addEventListener('resize', resizeCanvas);
 resizeCanvas();
 
-function launchConfetti(count = 36) {
-  const colors = ['#FF8FAB', '#FFD166', '#52D1A0', '#5BC0EB', '#B388EB', '#FF9F1C'];
-  const shapes = ['circle', 'rect', 'heart', 'star'];
-  const cx = canvas.width / 2;
-  const cy = canvas.height * 0.42;
-
+function fireConfetti(count = 45) {
+  const colors = ['#FF7BAC', '#FBBF24', '#34D399', '#60A5FA', '#A78BFA', '#FB7185'];
   for (let i = 0; i < count; i++) {
-    const angle = Math.random() * Math.PI * 2;
-    const speed = 4 + Math.random() * 9;
     particles.push({
-      x: cx + (Math.random() - 0.5) * 60,
-      y: cy + (Math.random() - 0.5) * 40,
-      vx: Math.cos(angle) * speed,
-      vy: Math.sin(angle) * speed - 4,
-      size: 6 + Math.random() * 8,
+      x: canvas.width / 2 + (Math.random() - 0.5) * 160,
+      y: canvas.height * 0.35,
+      vx: (Math.random() - 0.5) * 11,
+      vy: -(Math.random() * 8 + 4),
+      size: Math.random() * 8 + 5,
       color: colors[Math.floor(Math.random() * colors.length)],
-      shape: shapes[Math.floor(Math.random() * shapes.length)],
-      rot: Math.random() * Math.PI,
-      vrot: (Math.random() - 0.5) * 0.2,
+      rot: Math.random() * 360,
+      vrot: (Math.random() - 0.5) * 12,
       life: 1
     });
   }
-  if (!animId) loopConfetti();
+  if (particles.length === count) animateConfetti();
 }
-
-function loopConfetti() {
-  cctx.clearRect(0, 0, canvas.width, canvas.height);
-  particles = particles.filter(p => p.life > 0.02);
-
+function animateConfetti() {
+  ctxC.clearRect(0, 0, canvas.width, canvas.height);
   particles.forEach(p => {
     p.x += p.vx;
     p.y += p.vy;
-    p.vy += 0.22; // 柔和重力
+    p.vy += 0.32;
     p.rot += p.vrot;
-    p.life -= 0.015;
-
-    cctx.save();
-    cctx.globalAlpha = Math.max(0, p.life);
-    cctx.translate(p.x, p.y);
-    cctx.rotate(p.rot);
-    cctx.fillStyle = p.color;
-
-    if (p.shape === 'circle') {
-      cctx.beginPath();
-      cctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
-      cctx.fill();
-    } else if (p.shape === 'rect') {
-      cctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
-    } else if (p.shape === 'heart') {
-      cctx.font = `${p.size * 1.6}px sans-serif`;
-      cctx.textAlign = 'center';
-      cctx.textBaseline = 'middle';
-      cctx.fillText('💖', 0, 0);
-    } else {
-      cctx.font = `${p.size * 1.6}px sans-serif`;
-      cctx.textAlign = 'center';
-      cctx.textBaseline = 'middle';
-      cctx.fillText('⭐', 0, 0);
-    }
-    cctx.restore();
+    p.life -= 0.016;
+    ctxC.save();
+    ctxC.translate(p.x, p.y);
+    ctxC.rotate((p.rot * Math.PI) / 180);
+    ctxC.globalAlpha = Math.max(p.life, 0);
+    ctxC.fillStyle = p.color;
+    ctxC.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.7);
+    ctxC.restore();
   });
-
-  if (particles.length > 0) {
-    animId = requestAnimationFrame(loopConfetti);
-  } else {
-    animId = null;
-    cctx.clearRect(0, 0, canvas.width, canvas.height);
-  }
+  particles = particles.filter(p => p.life > 0);
+  if (particles.length > 0) requestAnimationFrame(animateConfetti);
 }
 
-// ==================== 6. 可愛自訂 Modal ====================
-function showModal(icon, msg, buttons) {
-  document.getElementById('modal-icon').textContent = icon;
-  document.getElementById('modal-msg').textContent = msg;
-  const btnBox = document.getElementById('modal-btns');
-  btnBox.innerHTML = '';
-  buttons.forEach(b => {
-    const el = document.createElement('button');
-    el.className = 'm-btn ' + (b.cls || 'confirm');
-    el.textContent = b.text;
-    el.onclick = () => {
-      playPop();
-      document.getElementById('modal-overlay').classList.remove('show');
-      if (b.onClick) b.onClick();
-    };
-    btnBox.appendChild(el);
-  });
-  document.getElementById('modal-overlay').classList.add('show');
-}
-
-// ==================== 7. 狀態與邏輯（相容舊版 localStorage） ====================
-let state = JSON.parse(localStorage.getItem('socialGameV2')) || {
-  avatar: 0,
-  stars: 0,
-  masteredIds: [],
-  wrongIds: [],
-  tagErrors: {},
-  roundSize: 20
-};
-
-let lastMode = 'all';
-let currentQueue = [];
-let currentIdx = 0;
-let sessionCorrect = 0;
-let sessionStarsEarned = 0;
-let currentCombo = 0;
-let maxCombo = 0;
-let sessionTagErrors = {};
-let answered = false;
-
+/* ===== 狀態存取與介面更新 ===== */
 function saveState() {
   localStorage.setItem('socialGameV2', JSON.stringify(state));
   document.getElementById('star-count').textContent = state.stars;
   document.getElementById('mastered-count').textContent = state.masteredIds.length;
   document.getElementById('wrong-count').textContent = state.wrongIds.length;
   document.getElementById('home-wrong-count').textContent = state.wrongIds.length + ' 題';
+  document.getElementById('hub-social-desc').textContent = `共 ${BANK.length} 題・已掌握 ${state.masteredIds.length} 題`;
 
   const u3All = BANK.filter(q => q.unit === 'u3');
   const u3Left = u3All.filter(q => !state.masteredIds.includes(q.id)).length;
@@ -1187,53 +972,100 @@ function saveState() {
 }
 
 function init() {
-  if (!hasExternalBank) {
-    document.getElementById('demo-banner').style.display = 'block';
-  }
   for (let i = 0; i < 3; i++) {
     document.getElementById('av-' + i).innerHTML = AVATARS[i];
   }
-  // 恢復角色選擇外觀
-  document.querySelectorAll('.avatar-btn').forEach((b, i) => {
-    b.classList.toggle('selected', i === state.avatar);
+  document.querySelectorAll('.avatar-btn').forEach((b, idx) => {
+    b.classList.toggle('selected', idx === state.avatar);
   });
-  // 恢復回合數外觀
-  const sizeMap = { 10: 0, 20: 1, 999: 2 };
-  const pillBtns = document.querySelectorAll('.pill-btn');
-  pillBtns.forEach(b => b.classList.remove('active'));
-  if (sizeMap[state.roundSize] !== undefined && pillBtns[sizeMap[state.roundSize]]) {
-    pillBtns[sizeMap[state.roundSize]].classList.add('active');
-  }
-
-  updateSoundBtn();
-  updateAvatarsUI();
+  document.getElementById('sound-toggle').textContent = state.soundOn ? '🔊 音效' : '🔇 靜音';
+  updateTopAvatar();
   saveState();
 }
 
 function selectAvatar(idx, btn) {
-  playPop();
+  sfxClick();
   state.avatar = idx;
   document.querySelectorAll('.avatar-btn').forEach(b => b.classList.remove('selected'));
   btn.classList.add('selected');
-  updateAvatarsUI();
+  updateTopAvatar();
   saveState();
 }
 
-function updateAvatarsUI() {
-  const mini = AVATARS[state.avatar].replace('width="64" height="64"', 'width="34" height="34"');
+function updateTopAvatar() {
+  const mini = AVATARS[state.avatar].replace('width="64" height="64"', 'width="32" height="32"');
   document.getElementById('top-avatar').innerHTML = mini;
-  document.getElementById('quiz-mascot').innerHTML = AVATARS[state.avatar];
-  document.getElementById('result-avatar').innerHTML = AVATARS[state.avatar].replace('width="64" height="64"', 'width="84" height="84"');
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function goHub() {
+  sfxClick();
+  saveState();
+  showScreen('screen-hub');
+}
+
+function openSubject(subj) {
+  sfxClick();
+  if (subj === 'social') {
+    saveState();
+    showScreen('screen-social');
+  }
+}
+
+function comingSoon(name) {
+  sfxClick();
+  alert(`✨「${name}」的題庫正在準備中！\n只要把課本或講義照片傳給媽媽的 AI 小幫手，就能馬上加進來囉！`);
 }
 
 function setRoundSize(size, btn) {
-  playPop();
+  sfxClick();
   state.roundSize = size;
   document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   saveState();
 }
 
+/* ===== 弱點數據分析看板 ===== */
+function openAnalytics() {
+  sfxClick();
+  saveState();
+  document.getElementById('an-total-attempts').textContent = state.totalAttempts;
+  const acc = state.totalAttempts > 0 ? Math.round((state.totalCorrect / state.totalAttempts) * 100) : 0;
+  document.getElementById('an-accuracy').textContent = state.totalAttempts > 0 ? acc + '%' : '--%';
+  document.getElementById('an-wrong-now').textContent = state.wrongIds.length;
+
+  const list = document.getElementById('an-bar-list');
+  const entries = Object.entries(state.tagErrors || {}).sort((a, b) => b[1] - a[1]);
+
+  if (entries.length === 0) {
+    list.innerHTML = `<div class="radar-item good"><span>🎉 目前還沒有累積錯題紀錄，繼續保持！</span><span>超棒</span></div>`;
+  } else {
+    const maxErr = entries[0][1];
+    let html = `<div style="font-weight:900;color:#4A3560;margin-bottom:10px;">🔥 最常卡關觀念排行榜（點按鈕可直接特訓）：</div>`;
+    entries.slice(0, 6).forEach(([tag, count], idx) => {
+      const pct = Math.max(15, Math.round((count / maxErr) * 100));
+      const medal = idx === 0 ? '🥇 ' : idx === 1 ? '🥈 ' : idx === 2 ? '🥉 ' : '• ';
+      html += `
+        <div class="bar-item">
+          <div class="bar-header">
+            <span>${medal}${tag}（錯 ${count} 次）</span>
+            <button class="train-btn" onclick="startTagQuiz('${tag.replace(/'/g, "\\'")}')">特訓這區 →</button>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+        </div>
+      `;
+    });
+    list.innerHTML = html;
+  }
+  showScreen('screen-analytics');
+}
+
+/* ===== 開始刷題 ===== */
 function shuffle(arr) {
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {
@@ -1243,61 +1075,20 @@ function shuffle(arr) {
   return a;
 }
 
-function showScreen(id) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function goHome() {
-  saveState();
-  showScreen('screen-home');
-}
-
-function setMascotState(mood, text, auraText = '') {
-  const wrap = document.getElementById('mascot-wrap');
-  const aura = document.getElementById('mascot-aura');
-  wrap.classList.remove('idle', 'happy', 'sad');
-  void wrap.offsetWidth; // 重新觸發動畫
-  wrap.classList.add(mood);
-  document.getElementById('mascot-speech').textContent = text;
-  if (auraText) {
-    aura.textContent = auraText;
-    aura.classList.add('show');
-  } else {
-    aura.classList.remove('show');
-  }
-}
-
-function updateComboBadge() {
-  const badge = document.getElementById('combo-badge');
-  if (currentCombo >= 2) {
-    document.getElementById('combo-num').textContent = currentCombo;
-    badge.classList.remove('show');
-    void badge.offsetWidth;
-    badge.classList.add('show');
-  } else {
-    badge.classList.remove('show');
-  }
-}
-
 function startQuiz(mode) {
+  sfxClick();
   lastMode = mode;
   let pool = [];
 
   if (mode === 'wrong') {
     pool = BANK.filter(q => state.wrongIds.includes(q.id));
     if (pool.length === 0) {
-      showModal('🎉', '太棒了！目前沒有需要急救的錯題喔，繼續去刷其他單元吧！', [{ text: '好耶！', cls: 'confirm' }]);
+      alert('太棒了！目前沒有錯題需要急救喔！');
       return;
     }
     currentQueue = shuffle(pool);
   } else {
     const unitPool = (mode === 'all') ? BANK : BANK.filter(q => q.unit === mode);
-    if (unitPool.length === 0) {
-      showModal('💡', '這個單元目前還沒有題目喔，可以先試試「全部綜合」或檢查題庫檔！', [{ text: '知道了', cls: 'confirm' }]);
-      return;
-    }
     const unmastered = shuffle(unitPool.filter(q => !state.masteredIds.includes(q.id)));
     const mastered = shuffle(unitPool.filter(q => state.masteredIds.includes(q.id)));
     const combined = [...unmastered, ...mastered];
@@ -1306,11 +1097,22 @@ function startQuiz(mode) {
 
   currentIdx = 0;
   sessionCorrect = 0;
-  sessionStarsEarned = 0;
-  currentCombo = 0;
-  maxCombo = 0;
   sessionTagErrors = {};
-  updateComboBadge();
+  streak = 0;
+  showScreen('screen-quiz');
+  renderQuestion();
+}
+
+function startTagQuiz(tag) {
+  sfxClick();
+  const pool = BANK.filter(q => q.tag === tag);
+  if (pool.length === 0) return;
+  lastMode = 'all';
+  currentQueue = shuffle(pool);
+  currentIdx = 0;
+  sessionCorrect = 0;
+  sessionTagErrors = {};
+  streak = 0;
   showScreen('screen-quiz');
   renderQuestion();
 }
@@ -1325,22 +1127,28 @@ function renderQuestion() {
   const total = currentQueue.length;
   document.getElementById('progress-text').textContent = `${currentIdx + 1} / ${total}`;
   document.getElementById('progress-fill').style.width = `${(currentIdx / total) * 100}%`;
-  document.getElementById('q-tag').textContent = q.tag || '#重點觀念';
-  document.getElementById('q-unit').textContent = q.unitName || '';
+  document.getElementById('q-tag').textContent = q.tag;
+  document.getElementById('q-unit').textContent = q.unitName;
   document.getElementById('q-text').textContent = q.q;
 
-  setMascotState('idle', '仔細看看題目喔，你一定可以的！✨', '');
+  const sp = document.getElementById('streak-pill');
+  if (streak >= 2) {
+    sp.textContent = `🔥 連對 ${streak} 題！`;
+    sp.classList.add('show');
+  } else {
+    sp.classList.remove('show');
+  }
 
   const badge = document.getElementById('q-type-badge');
   if (q.type === 'tf') {
     badge.className = 'q-type-badge tf';
-    badge.textContent = '⭕❌ 是非題';
+    badge.textContent = '是非題';
   } else if (q.type === 'logic') {
     badge.className = 'q-type-badge logic';
-    badge.textContent = '🧩 邏輯情境題';
+    badge.textContent = '邏輯情境題';
   } else {
     badge.className = 'q-type-badge choice';
-    badge.textContent = '🍬 四選一';
+    badge.textContent = '四選一';
   }
 
   const box = document.getElementById('options-box');
@@ -1375,62 +1183,57 @@ function selectAnswer(chosen, btn) {
   const allBtns = document.querySelectorAll('.opt-btn');
   allBtns.forEach(b => b.disabled = true);
 
+  state.totalAttempts++;
   const fb = document.getElementById('feedback-box');
+  const fbAv = document.getElementById('fb-avatar');
   const fbHeader = document.getElementById('fb-header');
+  const fbCheer = document.getElementById('fb-cheer');
   const fbBody = document.getElementById('fb-body');
   const nextBtn = document.getElementById('next-btn');
+
+  const miniAv = AVATARS[state.avatar].replace('width="64" height="64"', 'width="48" height="48"');
 
   if (chosen === q.answer) {
     btn.classList.add('correct');
     sessionCorrect++;
-    currentCombo++;
-    if (currentCombo > maxCombo) maxCombo = currentCombo;
-    const bonus = currentCombo >= 3 ? 15 : 10;
-    state.stars += bonus;
-    sessionStarsEarned += bonus;
-
+    state.totalCorrect++;
+    streak++;
+    state.stars += 10;
     if (!state.masteredIds.includes(q.id)) state.masteredIds.push(q.id);
     state.wrongIds = state.wrongIds.filter(id => id !== q.id);
 
-    playCorrect(currentCombo);
-    launchConfetti(currentCombo >= 3 ? 48 : 30);
-    updateComboBadge();
-
-    const praise = currentCombo >= 2
-      ? `大腦閃閃發光！連對 ${currentCombo} 題囉 🔥`
-      : PRAISE_MSGS[Math.floor(Math.random() * PRAISE_MSGS.length)];
-    setMascotState('happy', praise, currentCombo >= 2 ? '💖' : '⭐');
+    sfxCorrect();
+    fireConfetti(streak >= 3 ? 65 : 35);
 
     fb.className = 'feedback-box show ok';
-    fbHeader.innerHTML = `🎉 ${praise}（+${bonus} 星星）`;
-    fbBody.innerHTML = `<div class="tip-pill"><strong>🌟 重點小抄：</strong>${q.tip}</div>`;
-    nextBtn.className = 'next-btn ok-btn';
-    nextBtn.textContent = currentIdx + 1 === currentQueue.length ? '看這回合超棒成績 →' : '耶！繼續下一題 →';
+    fbAv.innerHTML = `<span class="avatar-happy">${miniAv}</span>`;
+    fbHeader.textContent = streak >= 3 ? `🎉 連對 ${streak} 題！太無敵啦（+10 ⭐）` : '🎉 答對了！你超棒（+10 ⭐）';
+    fbCheer.textContent = WIN_CHEERS[Math.floor(Math.random() * WIN_CHEERS.length)];
+    fbBody.innerHTML = `<strong>重點小抄：</strong>${q.tip}`;
+    nextBtn.textContent = currentIdx + 1 === currentQueue.length ? '看這回合結算 →' : '下一題 →';
   } else {
     btn.classList.add('wrong');
-    if (allBtns[q.answer]) allBtns[q.answer].classList.add('correct');
-
-    currentCombo = 0;
-    updateComboBadge();
-    playWrong();
+    allBtns[q.answer].classList.add('correct');
+    streak = 0;
 
     if (!state.wrongIds.includes(q.id)) state.wrongIds.push(q.id);
     state.tagErrors[q.tag] = (state.tagErrors[q.tag] || 0) + 1;
     sessionTagErrors[q.tag] = (sessionTagErrors[q.tag] || 0) + 1;
 
-    const comfort = COMFORT_MSGS[Math.floor(Math.random() * COMFORT_MSGS.length)];
-    setMascotState('sad', comfort, '🫂');
+    sfxWrong();
 
     fb.className = 'feedback-box show bad';
-    fbHeader.innerHTML = `💛 ${comfort}`;
-    fbBody.innerHTML = `${q.whyWrong}<div class="tip-pill"><strong>🍬 記憶小撇步：</strong>${q.tip}</div>`;
-    nextBtn.className = 'next-btn';
-    nextBtn.textContent = currentIdx + 1 === currentQueue.length ? '我記住囉！看總結 →' : '我記住囉！下一題 →';
+    fbAv.innerHTML = `<span>${miniAv}</span>`;
+    fbHeader.textContent = '💡 差一點點！馬上看看為什麼錯：';
+    fbCheer.textContent = FAIL_CHEERS[Math.floor(Math.random() * FAIL_CHEERS.length)];
+    fbBody.innerHTML = `${q.whyWrong}<br><br><strong>記憶小撇步：</strong>${q.tip}`;
+    nextBtn.textContent = currentIdx + 1 === currentQueue.length ? '我記住了！看總結 →' : '我記住了！下一題 →';
   }
   saveState();
 }
 
 function nextQuestion() {
+  sfxClick();
   if (currentIdx + 1 < currentQueue.length) {
     currentIdx++;
     renderQuestion();
@@ -1440,28 +1243,23 @@ function nextQuestion() {
 }
 
 function showResult() {
-  playFanfare();
-  launchConfetti(60);
-
+  sfxFanfare();
+  fireConfetti(70);
+  document.getElementById('result-avatar').innerHTML = AVATARS[state.avatar];
   const total = currentQueue.length;
-  document.getElementById('res-score').textContent = `${sessionCorrect} / ${total}`;
-  document.getElementById('res-stars').textContent = `+${sessionStarsEarned}`;
-  document.getElementById('res-combo').textContent = maxCombo;
-  document.getElementById('progress-fill').style.width = '100%';
+  document.getElementById('result-score').textContent = `這回合答對了 ${sessionCorrect} / ${total} 題`;
 
   const radar = document.getElementById('radar-list');
   radar.innerHTML = '';
   const tags = Object.keys(sessionTagErrors);
 
   if (tags.length === 0) {
-    document.getElementById('result-title').textContent = '🏆 太神啦！本回合全對！';
-    document.getElementById('result-subtitle').textContent = '每一題都答對，你的腦袋簡直在發光耶 ✨';
+    document.getElementById('result-title').textContent = '太神啦！本回合全對！';
     radar.innerHTML = `<div class="radar-item good"><span>✨ 這回合的所有觀念都亮綠燈！</span><span>滿分</span></div>`;
   } else {
-    document.getElementById('result-title').textContent = '🎉 闖關完成！你超認真！';
-    document.getElementById('result-subtitle').textContent = '下面這幾個小地方再瞄一眼，下次就滿分囉 💪';
+    document.getElementById('result-title').textContent = '闖關完成！發現小弱點囉';
     tags.forEach(t => {
-      radar.innerHTML += `<div class="radar-item"><span>🌷 建議再加強：${t}</span><span>錯 ${sessionTagErrors[t]} 題</span></div>`;
+      radar.innerHTML += `<div class="radar-item"><span>⚠️ 建議加強：${t}</span><span>錯 ${sessionTagErrors[t]} 題</span></div>`;
     });
   }
 
@@ -1469,21 +1267,13 @@ function showResult() {
   showScreen('screen-result');
 }
 
-function askResetProgress() {
-  playPop();
-  showModal('🧹', '確定要清除所有星星、已掌握與錯題紀錄，重新開始嗎？', [
-    { text: '先不要', cls: 'cancel' },
-    {
-      text: '確定清除',
-      cls: 'confirm',
-      onClick: () => {
-        localStorage.removeItem('socialGameV2');
-        state = { avatar: state.avatar, stars: 0, masteredIds: [], wrongIds: [], tagErrors: {}, roundSize: state.roundSize };
-        saveState();
-        showModal('✨', '已清除完畢，隨時可以重新展開冒險喔！', [{ text: '出發！', cls: 'confirm' }]);
-      }
-    }
-  ]);
+function resetProgress() {
+  if (confirm('確定要清除所有星星、已掌握、弱點統計與錯題紀錄嗎？')) {
+    localStorage.removeItem('socialGameV2');
+    state = { avatar: 0, stars: 0, masteredIds: [], wrongIds: [], tagErrors: {}, totalAttempts: 0, totalCorrect: 0, roundSize: 20, soundOn: true };
+    init();
+    alert('已清除完畢，可以重新開始挑戰！');
+  }
 }
 
 init();
