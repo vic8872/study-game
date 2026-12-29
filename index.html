@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>六上社會闖關小基地｜第三、四單元</title>
+  <style>
+    :root {
+      --primary: #4F7CFF;
+      --primary-dark: #365BD6;
+      --success: #2ECC71;
+      --success-bg: #E8F8F0;
+      --error: #FF6B6B;
+      --error-bg: #FFF0F0;
+      --warning: #FFB800;
+      --bg: #F2F7FF;
+      --card: #FFFFFF;
+      --text: #2D3748;
+      --muted: #718096;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 780px;
+      padding: 16px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 頂部資訊列 */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      background: var(--card);
+      padding: 12px 18px;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(79, 124, 255, 0.08);
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .badge {
+      background: #FFF6D6;
+      color: #B77900;
+      padding: 6px 12px;
+      border-radius: 99px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .badge.wrong {
+      background: #FFEBEB;
+      color: #C53030;
+    }
+
+    /* 主卡片 */
+    .screen {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 28px;
+      padding: 28px 24px;
+      box-shadow: 0 10px 25px rgba(45, 55, 72, 0.08);
+      text-align: center;
+    }
+
+    h1 {
+      margin: 8px 0 6px;
+      font-size: 1.8rem;
+      color: #1A365D;
+    }
+
+    p.subtitle {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* 角色選擇 */
+    .avatars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 20px 0 26px;
+    }
+
+    .avatar-btn {
+      background: #F7FAFC;
+      border: 4px solid transparent;
+      border-radius: 22px;
+      padding: 14px 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .avatar-btn.selected {
+      background: #FFF9DB;
+      border-color: var(--warning);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 16px rgba(255, 184, 0, 0.2);
+    }
+
+    .avatar-btn span {
+      display: block;
+      margin-top: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    /* 單元按鈕 */
+    .unit-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .unit-btn {
+      background: linear-gradient(135deg, #4F7CFF, #6E95FF);
+      color: white;
+      border: none;
+      border-radius: 22px;
+      padding: 20px 22px;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #365BD6;
+      transition: transform 0.1s, box-shadow 0.1s;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .unit-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #365BD6;
+    }
+
+    .unit-btn.unit4 {
+      background: linear-gradient(135deg, #10B981, #34D399);
+      box-shadow: 0 6px 0 #059669;
+    }
+    .unit-btn.unit4:active {
+      box-shadow: 0 2px 0 #059669;
+    }
+
+    .unit-btn.wrong-mode {
+      background: linear-gradient(135deg, #FF6B6B, #FF8E8E);
+      box-shadow: 0 6px 0 #E04F4F;
+    }
+    .unit-btn.wrong-mode:active {
+      box-shadow: 0 2px 0 #E04F4F;
+    }
+
+    .unit-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .unit-desc {
+      font-size: 0.9rem;
+      opacity: 0.92;
+    }
+    .unit-count {
+      background: rgba(255,255,255,0.25);
+      padding: 8px 14px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 1rem;
+      white-space: nowrap;
+    }
+
+    /* 進度條 */
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .progress-bar {
+      flex: 1;
+      height: 14px;
+      background: #E2E8F0;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #4F7CFF, #38BDF8);
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+    .progress-text {
+      font-weight: 800;
+      color: var(--primary-dark);
+      min-width: 58px;
+      text-align: right;
+    }
+
+    /* 題目區 */
+    .tag-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .q-tag {
+      background: #EBF4FF;
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 6px 14px;
+      border-radius: 99px;
+    }
+    .q-text {
+      font-size: 1.35rem;
+      font-weight: 800;
+      line-height: 1.5;
+      color: #1A202C;
+      text-align: left;
+      margin: 10px 0 22px;
+    }
+
+    /* 四選一大按鈕 */
+    .options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 560px) {
+      .options { grid-template-columns: 1fr; }
+    }
+
+    .opt-btn {
+      background: #F8FAFC;
+      border: 3px solid #CBD5E1;
+      border-radius: 20px;
+      padding: 18px 16px;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #2D3748;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.15s;
+      min-height: 74px;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #F0F5FF;
+    }
+
+    .opt-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #E2E8F0;
+      color: #4A5568;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .opt-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #1E6B3A;
+    }
+    .opt-btn.correct .opt-letter {
+      background: var(--success);
+      color: white;
+    }
+
+    .opt-btn.wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: #9B2C2C;
+      animation: shake 0.4s ease;
+    }
+    .opt-btn.wrong .opt-letter {
+      background: var(--error);
+      color: white;
+    }
+
+    /* 即時解析卡 */
+    .feedback-box {
+      display: none;
+      margin-top: 22px;
+      padding: 20px;
+      border-radius: 22px;
+      text-align: left;
+      animation: fadeIn 0.25s ease;
+    }
+    .feedback-box.show {
+      display: block;
+    }
+    .feedback-box.ok {
+      background: var(--success-bg);
+      border: 3px solid #86EFAC;
+    }
+    .feedback-box.bad {
+      background: #FFF5F5;
+      border: 3px solid #FEB2B2;
+    }
+
+    .fb-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.2rem;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+    .feedback-box.ok .fb-header { color: #166534; }
+    .feedback-box.bad .fb-header { color: #C53030; }
+
+    .fb-body {
+      font-size: 1.02rem;
+      line-height: 1.6;
+      color: #2D3748;
+      margin-bottom: 16px;
+    }
+    .fb-body strong {
+      color: #1A365D;
+    }
+
+    .next-btn {
+      width: 100%;
+      padding: 16px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: white;
+      background: var(--primary);
+      border: none;
+      border-radius: 18px;
+      cursor: pointer;
+      box-shadow: 0 5px 0 var(--primary-dark);
+    }
+    .next-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--primary-dark);
+    }
+
+    /* 結算弱點雷達 */
+    .radar-list {
+      text-align: left;
+      margin: 18px 0;
+    }
+    .radar-item {
+      background: #FFF5F5;
+      border-left: 6px solid var(--error);
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+    }
+    .radar-item.good {
+      background: var(--success-bg);
+      border-left-color: var(--success);
+    }
+  </style>
+</head>
+<body>
+
+<div class="app">
+  <!-- 頂部狀態列 -->
+  <div class="topbar">
+    <div class="brand">
+      <span id="top-avatar"></span>
+      <span>社會冒險基地</span>
+    </div>
+    <div class="stats">
+      <div class="badge">⭐ <span id="star-count">0</span></div>
+      <div class="badge wrong">🩹 錯題 <span id="wrong-count">0</span></div>
+    </div>
+  </div>
+
+  <!-- 首頁：選角色 & 選關卡 -->
+  <div id="screen-home" class="screen active">
+    <div class="card">
+      <h1>歡迎來到六上社會闖關！</h1>
+      <p class="subtitle">先選一個陪你一起闖關的小夥伴，用平板點一點就能記住重點喔！</p>
+
+      <div class="avatars">
+        <button class="avatar-btn selected" onclick="selectAvatar(0, this)">
+          <div id="av-0"></div>
+          <span>小探險家</span>
+        </button>
+        <button class="avatar-btn" onclick="selectAvatar(1, this)">
+          <div id="av-1"></div>
+          <span>小博士</span>
+        </button>
+        <button class="avatar-btn" onclick="selectAvatar(2, this)">
+          <div id="av-2"></div>
+          <span>小貓隊長</span>
+        </button>
+      </div>
+
+      <div class="unit-grid">
+        <button class="unit-btn" onclick="startQuiz('u3')">
+          <div>
+            <div class="unit-title">第三單元：戰後臺灣經濟的發展與轉型</div>
+            <div class="unit-desc">土地改革、美援、十大建設、竹科與台積電</div>
+          </div>
+          <div class="unit-count">6 題</div>
+        </button>
+
+        <button class="unit-btn unit4" onclick="startQuiz('u4')">
+          <div>
+            <div class="unit-title">第四單元：臺灣城鄉永續共好</div>
+            <div class="unit-desc">工業化都市化、環境汙染、生活圈與TPASS</div>
+          </div>
+          <div class="unit-count">5 題</div>
+        </button>
+
+        <button class="unit-btn wrong-mode" onclick="startQuiz('wrong')">
+          <div>
+            <div class="unit-title">🩹 錯題急救站（消滅錯題）</div>
+            <div class="unit-desc">專門把之前點錯的題目抓出來再挑戰一次</div>
+          </div>
+          <div class="unit-count" id="home-wrong-count">0 題</div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 闖關畫面 -->
+  <div id="screen-quiz" class="screen">
+    <div class="card">
+      <div class="progress-wrap">
+        <button onclick="goHome()" style="border:none;background:#EDF2F7;padding:8px 14px;border-radius:12px;font-weight:700;cursor:pointer;">← 返回</button>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+        <div class="progress-text" id="progress-text">1 / 6</div>
+      </div>
+
+      <div class="tag-row">
+        <span class="q-tag" id="q-tag">#觀念標籤</span>
+        <span style="font-size:0.9rem;color:#718096;font-weight:700;" id="q-unit">第三單元</span>
+      </div>
+
+      <div class="q-text" id="q-text">題目載入中...</div>
+
+      <div class="options" id="options-box"></div>
+
+      <!-- 即時回饋解析卡 -->
+      <div class="feedback-box" id="feedback-box">
+        <div class="fb-header" id="fb-header"></div>
+        <div class="fb-body" id="fb-body"></div>
+        <button class="next-btn" id="next-btn" onclick="nextQuestion()">記住了！繼續挑戰 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 結算畫面 -->
+  <div id="screen-result" class="screen">
+    <div class="card">
+      <div id="result-avatar" style="margin-bottom:10px;"></div>
+      <h1 id="result-title">闖關完成！</h1>
+      <p class="subtitle" id="result-score">這次答對了 5 / 6 題</p>
+
+      <div class="radar-list" id="radar-list"></div>
+
+      <div class="unit-grid">
+        <button class="unit-btn wrong-mode" id="btn-retry-wrong" onclick="startQuiz('wrong')" style="display:none;">
+          <div>
+            <div class="unit-title">立刻消滅這次的錯題</div>
+            <div class="unit-desc">趁記憶最新鮮，把錯的觀念馬上補起來！</div>
+          </div>
+          <div class="unit-count">GO!</div>
+        </button>
+        <button class="unit-btn" onclick="goHome()">
+          <div>
+            <div class="unit-title">回到首頁選其他單元</div>
+            <div class="unit-desc">進度與錯題已經幫你自動存好囉</div>
+          </div>
+          <div class="unit-count">首頁</div>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// 可愛 Q 版向量角色 SVG（純程式碼繪製）
+const AVATARS = [
+  `<svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#DBEAFE"/><circle cx="32" cy="28" r="14" fill="#FDE68A"/><path d="M18 26 Q32 10 46 26 Z" fill="#4B5563"/><circle cx="27" cy="28" r="2.2" fill="#1F2937"/><circle cx="37" cy="28" r="2.2" fill="#1F2937"/><ellipse cx="23" cy="32" rx="3" ry="1.8" fill="#FCA5A5"/><ellipse cx="41" cy="32" rx="3" ry="1.8" fill="#FCA5A5"/><path d="M28 34 Q32 38 36 34" stroke="#1F2937" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M20 56 Q32 42 44 56 Z" fill="#3B82F6"/></svg>`,
+  `<svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#DCFCE7"/><circle cx="32" cy="28" r="14" fill="#FED7AA"/><path d="M17 27 Q32 12 47 27" fill="#78350F"/><circle cx="27" cy="28" r="5" fill="none" stroke="#1F2937" stroke-width="2"/><circle cx="37" cy="28" r="5" fill="none" stroke="#1F2937" stroke-width="2"/><circle cx="27" cy="28" r="1.8" fill="#1F2937"/><circle cx="37" cy="28" r="1.8" fill="#1F2937"/><path d="M28 35 Q32 38 36 35" stroke="#1F2937" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M20 56 Q32 42 44 56 Z" fill="#10B981"/></svg>`,
+  `<svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#FEF3C7"/><polygon points="18,24 22,10 30,20" fill="#F59E0B"/><polygon points="46,24 42,10 34,20" fill="#F59E0B"/><circle cx="32" cy="32" r="16" fill="#FBBF24"/><circle cx="26" cy="30" r="2.2" fill="#1F2937"/><circle cx="38" cy="30" r="2.2" fill="#1F2937"/><polygon points="32,33 29,36 35,36" fill="#EF4444"/><ellipse cx="22" cy="35" rx="3" ry="1.8" fill="#FCA5A5"/><ellipse cx="42" cy="35" rx="3" ry="1.8" fill="#FCA5A5"/><path d="M28 38 Q32 41 36 38" stroke="#1F2937" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`
+];
+
+// 題庫資料（依據你上傳的康版六上社會講義式評量設計）
+const QUESTION_BANK = [
+  // 第三單元
+  {
+    id: 'u3_1', unit: 'u3', unitName: '第三單元 3-1', tag: '#土地改革陷阱',
+    q: '臺灣戰後推動土地改革，下列哪一項措施是「政府向地主徵收部分土地，再轉賣給農民」？',
+    options: ['三七五減租', '公地放領', '耕者有其田', '設立加工出口區'],
+    answer: 2,
+    whyWrong: '老師最愛把土地改革三步驟搞混！<strong>三七五減租</strong>是「降低租金」；<strong>公地放領</strong>是賣「公有土地」；<strong>耕者有其田</strong>才是「向地主徵收土地轉賣給農民」喔！',
+    tip: '記法：看到「地主土地」→ 選「耕者有其田」；看到「公有土地」→ 選「公地放領」。'
+  },
+  {
+    id: 'u3_2', unit: 'u3', unitName: '第三單元 3-1', tag: '#美援與建設',
+    q: '民國 40 年代，美國提供經濟援助（美援），下列哪一項是「第一座美援資助工程」？',
+    options: ['石門水庫', '大甲溪天輪發電廠', '中山高速公路', '雪山隧道'],
+    answer: 1,
+    whyWrong: '這題專門考課本細節！<strong>石門水庫</strong>也是美援資金完成的，但<strong>「第一座」美援資助工程</strong>是<strong>大甲溪天輪發電廠</strong>喔！',
+    tip: '中山高屬於民國 60 年代的十大建設；雪山隧道則是民國 95 年才完工通車的。'
+  },
+  {
+    id: 'u3_3', unit: 'u3', unitName: '第三單元 3-1', tag: '#加工出口區影響',
+    q: '民國 50、60 年代政府設立加工出口區，對當時臺灣社會的影響，下列何者「錯誤」？',
+    options: ['吸引國內、外企業設廠', '女性進入工廠工作，可協助家計或進修', '臺灣製電鍋成為常見的家電用品', '造成當時農業人口大幅增加，工廠沒人去'],
+    answer: 3,
+    whyWrong: '抓到了！題目問的是<strong>「錯誤」</strong>喔！設立加工出口區開創了很多就業機會，是<strong>「農業勞動力轉向工業」</strong>，不是農業人口增加。',
+    tip: '看到「下列何者錯誤」記得先用眼睛把「錯誤」圈起來！'
+  },
+  {
+    id: 'u3_4', unit: 'u3', unitName: '第三單元 3-1', tag: '#十大建設項目',
+    q: '民國 60 年代為了因應「國際能源危機」，政府推動十大建設。下列哪一項「不屬於」十大建設？',
+    options: ['中正國際機場（桃園機場）', '中國造船廠（臺船）', '核能發電廠（核一廠）', '西部高速鐵路（高鐵）'],
+    answer: 3,
+    whyWrong: '十大建設包含交通建設、重工業（大煉鋼廠、石化、造船廠）與核一廠。<strong>西部高速鐵路（高鐵）</strong>是後來持續興建的公共建設，不屬於十大建設喔！',
+    tip: '十大建設裡的鐵路是「鐵路電氣化」和「北迴鐵路」，不包含高鐵。'
+  },
+  {
+    id: 'u3_5', unit: 'u3', unitName: '第三單元 3-2', tag: '#科學園區與轉型',
+    q: '臺灣在民國 69 年於新竹設立第一座科學園區，下列哪一位重要人物曾「提議成立新竹科學園區」，並協助張忠謀創辦台積電？',
+    options: ['李國鼎', '張忠謀', '孫運璿', '蔣渭水'],
+    answer: 0,
+    whyWrong: '兩個人物別搞混了！<strong>張忠謀</strong>是於民國 76 年「創辦台積電」的人；而在他背後協助、並提議成立新竹科學園區的則是<strong>李國鼎</strong>。',
+    tip: '李國鼎＝規畫加工出口區＋提議竹科＋協助創辦台積電。'
+  },
+  {
+    id: 'u3_6', unit: 'u3', unitName: '第三單元 3-2', tag: '#代工與自有品牌',
+    q: '下列關於臺灣企業「代工」與「創立自有品牌」的敘述，哪一項正確？',
+    options: ['代工是指工廠自己設計並決定銷售品牌', '捷安特與美利達是國際知名的臺灣自有品牌', '微星和技嘉主要以生產鳳梨罐頭聞名全球', 'MIT 代表「美國製造」的意思'],
+    answer: 1,
+    whyWrong: '<strong>代工</strong>是依客戶要求生產，品牌是「客戶的」；微星和技嘉是電競與科技品牌；MIT 是 <strong>Made in Taiwan（臺灣製造）</strong>喔！',
+    tip: '常見臺灣科技品牌：華碩、宏碁（電腦），微星、技嘉（電競）；自行車品牌：捷安特、美利達。'
+  },
+  // 第四單元
+  {
+    id: 'u4_1', unit: 'u4', unitName: '第四單元 4-1', tag: '#南港發展與空汙',
+    q: '臺北市南港區早期農田轉變為工業區，在民國 70 年代工廠數量超過 700 間，當時因空氣汙染嚴重而被稱為什麼？',
+    options: ['科技島', '護國神山', '黑鄉', '綠川'],
+    answer: 2,
+    whyWrong: '南港區曾經因為工廠密集、排放廢氣導致空汙嚴重，而被稱為<strong>「黑鄉」</strong>喔！（近年已轉型為科技、創意與交通重鎮。）',
+    tip: '「廢水汙染」案例則記：高雄市林園區、臺中市綠川（後來成功整治）。'
+  },
+  {
+    id: 'u4_2', unit: 'u4', unitName: '第四單元 4-1', tag: '#都市化問題與對策',
+    q: '針對都市化帶來的「垃圾問題」，臺北市和新北市目前實施哪一項政策來減少垃圾量？',
+    options: ['隨水費收取垃圾費', '垃圾費隨袋徵收（使用專用垃圾袋）', '將垃圾全部排入河川', '興建社會住宅'],
+    answer: 1,
+    whyWrong: '臺灣多數縣市仍是以「隨水費」收取，但<strong>臺北市、新北市</strong>及部分地區則是實施<strong>「垃圾費隨袋徵收」</strong>，讓大家垃圾丟越多付越多，進而做好分類與減量。',
+    tip: '社會住宅解決的是「居住問題」，不是垃圾問題喔。'
+  },
+  {
+    id: 'u4_3', unit: 'u4', unitName: '第四單元 4-1', tag: '#農村老化對策',
+    q: '當青壯年人口大量往都市移動，農村出現「勞動力不足與人口老化」時，農民可以採用什麼方式改善？',
+    options: ['放棄耕作把農田全部蓋成工廠', '使用收割機、無人機等設備減少人力不足', '停止所有農業生產活動', '把農村老人全部送去都市上班'],
+    answer: 1,
+    whyWrong: '農村缺乏人手時，現代農民會利用<strong>收割機、無人機</strong>等科技設備來節省人力、提升效率！',
+    tip: '都市化造成「居住、垃圾、農村老化」，每一項都有對應的解決辦法。'
+  },
+  {
+    id: 'u4_4', unit: 'u4', unitName: '第四單元 4-2', tag: '#基北北桃平臺',
+    q: '為了共同討論跨縣市交通、災害應變或颱風是否停班停課等事務，基隆、臺北、新北與桃園成立了哪一個機制？',
+    options: ['中彰投苗通勤月票', '基北北桃合作交流平臺', '幸福小黃聯盟', '守護灣寶計畫'],
+    answer: 1,
+    whyWrong: '題目提到「基隆、臺北、新北與桃園」，對應的就是<strong>「基北北桃合作交流平臺」</strong>！中彰投苗是指中部四縣市喔。',
+    tip: '看到「颱風一起決定停班停課」→ 就是基北北桃合作交流平臺。'
+  },
+  {
+    id: 'u4_5', unit: 'u4', unitName: '第四單元 4-2', tag: '#15分鐘生活圈',
+    q: '生活圈擴大容易造成上下班塞車、壓力增加。學者建議的「15 分鐘生活圈」是什麼意思？',
+    options: ['每天只准出門 15 分鐘', '開車 15 分鐘內能到達全臺灣任何縣市', '讓上學、工作、購物等需求能在步行或騎自行車 15 分鐘內完成', '每隔 15 分鐘就蓋一座新的科學園區'],
+    answer: 2,
+    whyWrong: '「15 分鐘生活圈」是希望縮小大家的活動範圍，用<strong>步行或騎自行車 15 分鐘</strong>就能滿足食衣住行育樂，既減壓又減碳！',
+    tip: '記得關鍵字：<strong>步行或騎自行車</strong>（不是開車）＋ <strong>15 分鐘內完成基本需求</strong>。'
+  }
+];
+
+// 狀態管理（自動存在瀏覽器，重開不會不見）
+let state = JSON.parse(localStorage.getItem('socialGameV1')) || {
+  avatar: 0,
+  stars: 0,
+  wrongIds: [],
+  tagErrors: {}
+};
+
+let currentQueue = [];
+let currentIdx = 0;
+let sessionCorrect = 0;
+let sessionTagErrors = {};
+let answered = false;
+
+function saveState() {
+  localStorage.setItem('socialGameV1', JSON.stringify(state));
+  document.getElementById('star-count').textContent = state.stars;
+  document.getElementById('wrong-count').textContent = state.wrongIds.length;
+  document.getElementById('home-wrong-count').textContent = state.wrongIds.length + ' 題';
+}
+
+function init() {
+  for (let i = 0; i < 3; i++) {
+    document.getElementById('av-' + i).innerHTML = AVATARS[i];
+  }
+  updateTopAvatar();
+  saveState();
+}
+
+function selectAvatar(idx, btn) {
+  state.avatar = idx;
+  document.querySelectorAll('.avatar-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  updateTopAvatar();
+  saveState();
+}
+
+function updateTopAvatar() {
+  const mini = AVATARS[state.avatar].replace('width="64" height="64"', 'width="32" height="32"');
+  document.getElementById('top-avatar').innerHTML = mini;
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function goHome() {
+  saveState();
+  showScreen('screen-home');
+}
+
+function startQuiz(mode) {
+  if (mode === 'wrong') {
+    if (state.wrongIds.length === 0) {
+      alert('太棒了！目前沒有錯題需要急救喔！');
+      return;
+    }
+    currentQueue = QUESTION_BANK.filter(q => state.wrongIds.includes(q.id));
+  } else {
+    currentQueue = QUESTION_BANK.filter(q => q.unit === mode);
+  }
+  currentIdx = 0;
+  sessionCorrect = 0;
+  sessionTagErrors = {};
+  showScreen('screen-quiz');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  answered = false;
+  const q = currentQueue[currentIdx];
+  const total = currentQueue.length;
+  document.getElementById('progress-text').textContent = `${currentIdx + 1} / ${total}`;
+  document.getElementById('progress-fill').style.width = `${((currentIdx) / total) * 100}%`;
+  document.getElementById('q-tag').textContent = q.tag;
+  document.getElementById('q-unit').textContent = q.unitName;
+  document.getElementById('q-text').textContent = q.q;
+
+  const box = document.getElementById('options-box');
+  box.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${opt}</span>`;
+    btn.onclick = () => selectAnswer(i, btn);
+    box.appendChild(btn);
+  });
+
+  const fb = document.getElementById('feedback-box');
+  fb.className = 'feedback-box';
+}
+
+function selectAnswer(chosen, btn) {
+  if (answered) return;
+  answered = true;
+  const q = currentQueue[currentIdx];
+  const allBtns = document.querySelectorAll('.opt-btn');
+  allBtns.forEach(b => b.disabled = true);
+
+  const fb = document.getElementById('feedback-box');
+  const fbHeader = document.getElementById('fb-header');
+  const fbBody = document.getElementById('fb-body');
+  const nextBtn = document.getElementById('next-btn');
+
+  if (chosen === q.answer) {
+    btn.classList.add('correct');
+    sessionCorrect++;
+    state.stars += 10;
+    // 答對就從錯題急救區移出
+    state.wrongIds = state.wrongIds.filter(id => id !== q.id);
+
+    fb.className = 'feedback-box show ok';
+    fbHeader.innerHTML = '🎉 答對了！你超強（+10 星星）';
+    fbBody.innerHTML = `<strong>重點小抄：</strong>${q.tip}`;
+    nextBtn.textContent = currentIdx + 1 === currentQueue.length ? '看闖關成績 →' : '下一題 →';
+  } else {
+    btn.classList.add('wrong');
+    allBtns[q.answer].classList.add('correct');
+
+    if (!state.wrongIds.includes(q.id)) state.wrongIds.push(q.id);
+    state.tagErrors[q.tag] = (state.tagErrors[q.tag] || 0) + 1;
+    sessionTagErrors[q.tag] = (sessionTagErrors[q.tag] || 0) + 1;
+
+    fb.className = 'feedback-box show bad';
+    fbHeader.innerHTML = '💡 差一點點！馬上來看看為什麼錯：';
+    fbBody.innerHTML = `${q.whyWrong}<br><br><strong>記憶小撇步：</strong>${q.tip}`;
+    nextBtn.textContent = currentIdx + 1 === currentQueue.length ? '我記住了！看總結 →' : '我記住了！下一題 →';
+  }
+  saveState();
+}
+
+function nextQuestion() {
+  if (currentIdx + 1 < currentQueue.length) {
+    currentIdx++;
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  document.getElementById('result-avatar').innerHTML = AVATARS[state.avatar];
+  const total = currentQueue.length;
+  document.getElementById('result-score').textContent = `這次答對了 ${sessionCorrect} / ${total} 題`;
+
+  const radar = document.getElementById('radar-list');
+  radar.innerHTML = '';
+  const tags = Object.keys(sessionTagErrors);
+
+  if (tags.length === 0) {
+    document.getElementById('result-title').textContent = '太神啦！全部答對！';
+    radar.innerHTML = `<div class="radar-item good"><span>✨ 這個單元的所有觀念都亮綠燈！</span><span>滿分</span></div>`;
+  } else {
+    document.getElementById('result-title').textContent = '闖關完成！發現小弱點囉';
+    tags.forEach(t => {
+      radar.innerHTML += `<div class="radar-item"><span>⚠️ 建議再加強觀念：${t}</span><span>錯 ${sessionTagErrors[t]} 題</span></div>`;
+    });
+  }
+
+  document.getElementById('btn-retry-wrong').style.display = state.wrongIds.length > 0 ? 'flex' : 'none';
+  showScreen('screen-result');
+}
+
+init();
+</script>
+</body>
+</html>
