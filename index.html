@@ -527,6 +527,30 @@
             tip: q.tip || ''
           }));
         }
+        // 支援多檔案題庫合併（未來新增 kylie_science.js / freddy_math.js 等可自動合併）
+        const multi = [];
+        if (Array.isArray(window.QUESTION_BANKS)) {
+          window.QUESTION_BANKS.forEach((arr) => {
+            if (Array.isArray(arr)) multi.push(...arr);
+          });
+        }
+        if (multi.length > 0) {
+          return multi.map((q, i) => ({
+            id: q.id || ('mext-' + i),
+            subject: q.subject || 'social',
+            unit: q.unit || '',
+            unitName: q.unitName || q.topic || q.category || '綜合單元',
+            topic: q.unitName || q.topic || q.category || '綜合科',
+            type: q.type || 'choice',
+            tag: q.tag || '',
+            question: q.q || q.question || '題目內容載入中',
+            options: Array.isArray(q.options) ? q.options : ['A', 'B', 'C', 'D'],
+            answer: typeof q.answer === 'number' ? q.answer : (typeof q.ans === 'number' ? q.ans : 0),
+            whyWrong: q.whyWrong || q.explanation || q.explain || '一起複習這題的關鍵觀念吧！',
+            explanation: q.whyWrong || q.explanation || q.explain || '一起複習這題的關鍵觀念吧！',
+            tip: q.tip || ''
+          }));
+        }
       } catch (e) {
         console.warn('External questions.js load fallback:', e);
       }
@@ -550,9 +574,13 @@
     let questionBank = [];
 
     /* ============================================================
-       2. 資料狀態與 localStorage（鍵值 dongmen_rpg_v6，預設無寵物）
+       2. 資料狀態與 localStorage（雙帳號獨立存檔：KYLIE / FREDDY 分開）
        ============================================================ */
     const STORE_KEY = 'dongmen_rpg_v6';
+    const ACTIVE_AVATAR_KEY = 'dongmen_rpg_v6_active_avatar';
+    function getProfileKey(avatar) {
+      return STORE_KEY + '_' + (avatar === 'freddy' ? 'freddy' : 'kylie');
+    }
     const DEFAULT_STATE = {
       avatar: 'kylie',
       normalStars: 0,
@@ -564,6 +592,8 @@
       wishes: [],
       wrongIds: [],
       wrongBySubject: { social: [], science: [], chinese: [], math: [] },
+      wrongByExam: {}, // 依「科目_年級_期中/期末」分開存錯題，例如 chinese_g6a_mid
+      selectedGrade: 'g6a',
       topicStats: {},
       soundOn: true
     };
@@ -584,6 +614,8 @@
         chinese: Array.isArray(wb.chinese) ? wb.chinese : [],
         math: Array.isArray(wb.math) ? wb.math : []
       };
+      s.wrongByExam = (s.wrongByExam && typeof s.wrongByExam === 'object') ? s.wrongByExam : {};
+      if (!['g4a','g4b','g5a','g5b','g6a','g6b'].includes(s.selectedGrade)) s.selectedGrade = 'g6a';
       s.topicStats = (s.topicStats && typeof s.topicStats === 'object') ? s.topicStats : {};
       s.soundOn = typeof s.soundOn === 'boolean' ? s.soundOn : true;
       if (!s.equippedPet || !s.ownedPets.includes(s.equippedPet)) s.equippedPet = null;
@@ -596,13 +628,24 @@
       return (wb.social?.length || 0) + (wb.science?.length || 0) + (wb.chinese?.length || 0) + (wb.math?.length || 0);
     }
 
-    function loadState() {
+    function loadState(targetAvatar) {
       try {
-        const text = localStorage.getItem(STORE_KEY);
-        if (!text) return sanitizeState(DEFAULT_STATE);
-        return sanitizeState(JSON.parse(text));
+        const av = targetAvatar === 'freddy' || targetAvatar === 'kylie'
+          ? targetAvatar
+          : (localStorage.getItem(ACTIVE_AVATAR_KEY) === 'freddy' ? 'freddy' : 'kylie');
+        const profileKey = getProfileKey(av);
+        let text = localStorage.getItem(profileKey);
+        // 若是初次升級且該角色尚無獨立存檔，嘗試繼承舊版共用存檔避免星星歸零
+        if (!text && av === 'kylie') {
+          const legacy = localStorage.getItem(STORE_KEY);
+          if (legacy) text = legacy;
+        }
+        if (!text) return sanitizeState(Object.assign({}, DEFAULT_STATE, { avatar: av }));
+        const parsed = sanitizeState(JSON.parse(text));
+        parsed.avatar = av;
+        return parsed;
       } catch (e) {
-        return sanitizeState(DEFAULT_STATE);
+        return sanitizeState(Object.assign({}, DEFAULT_STATE, { avatar: targetAvatar === 'freddy' ? 'freddy' : 'kylie' }));
       }
     }
 
@@ -610,7 +653,8 @@
 
     function saveState() {
       try {
-        localStorage.setItem(STORE_KEY, JSON.stringify(state));
+        localStorage.setItem(ACTIVE_AVATAR_KEY, state.avatar);
+        localStorage.setItem(getProfileKey(state.avatar), JSON.stringify(state));
       } catch (e) {}
       updateHud();
     }
@@ -1206,9 +1250,12 @@
     }
 
     function selectAvatar(type) {
-      state.avatar = type === 'freddy' ? 'freddy' : 'kylie';
+      const nextAvatar = type === 'freddy' ? 'freddy' : 'kylie';
+      if (state.avatar === nextAvatar) return;
       saveState();
-      showToast(state.avatar === 'kylie' ? '👧 已切換為 KYLIE' : '👦 已切換為 FREDDY');
+      state = loadState(nextAvatar);
+      saveState();
+      showToast(state.avatar === 'kylie' ? '👧 已切換為 KYLIE（獨立星星與紀錄）' : '👦 已切換為 FREDDY（獨立星星與紀錄）');
     }
 
     /* ============================================================
@@ -1227,6 +1274,65 @@
       chinese: '國文科',
       math: '數學科'
     };
+
+    const PUBLISHER_NAMES = {
+      kang: '康軒',
+      hanlin: '翰林',
+      nanyi: '南一'
+    };
+
+    const GRADE_LIST = [
+      { id: 'g4a', label: '四上' },
+      { id: 'g4b', label: '四下' },
+      { id: 'g5a', label: '五上' },
+      { id: 'g5b', label: '五下' },
+      { id: 'g6a', label: '六上' },
+      { id: 'g6b', label: '六下' }
+    ];
+
+    const SUBJECT_UNITS = {
+      chinese: { prefix: 'l', count: 12, midMax: 6, label: (n) => `第${n}課`, midLabel: '期中（1～6課）', finalLabel: '期末（7～12課）' },
+      math:    { prefix: 'u', count: 6,  midMax: 3, label: (n) => `單元 ${n}`, midLabel: '期中（單元1～3）', finalLabel: '期末（單元4～6）' },
+      social:  { prefix: 'u', count: 4,  midMax: 2, label: (n) => `單元 ${n}`, midLabel: '期中（單元1～2）', finalLabel: '期末（單元3～4）' },
+      science: { prefix: 'u', count: 4,  midMax: 2, label: (n) => `單元 ${n}`, midLabel: '期中（單元1～2）', finalLabel: '期末（單元3～4）' }
+    };
+
+    function getExamPart(subjectId, unitCode) {
+      const cfg = SUBJECT_UNITS[subjectId] || SUBJECT_UNITS.social;
+      const num = parseInt(String(unitCode || '').replace(/\D+/g, ''), 10);
+      if (!num || Number.isNaN(num)) return 'mid';
+      return num <= cfg.midMax ? 'mid' : 'final';
+    }
+
+    function getWrongExamKey(subjectId, gradeId, examPart) {
+      return `${subjectId}_${gradeId}_${examPart}`;
+    }
+
+    // 預設兩位孩子的專屬版本設定（KYLIE 社會康軒 / FREDDY 社會翰林）
+    const AVATAR_PUBLISHERS = {
+      kylie: { chinese: 'kang', math: 'hanlin', science: 'kang', social: 'kang' },
+      freddy: { chinese: 'kang', math: 'hanlin', science: 'kang', social: 'hanlin' }
+    };
+
+    function getActivePublisher(subjectId) {
+      const av = state.avatar === 'freddy' ? 'freddy' : 'kylie';
+      const custom = (state.publishers && state.publishers[subjectId]) ? state.publishers[subjectId] : null;
+      return custom || (AVATAR_PUBLISHERS[av] && AVATAR_PUBLISHERS[av][subjectId]) || 'kang';
+    }
+
+    function getSubjectQuestions(subjectId, gradeId) {
+      const pub = getActivePublisher(subjectId);
+      const targetGrade = gradeId || state.selectedGrade || 'g6a';
+      const bySub = questionBank.filter(q => (q.subject || 'social') === subjectId);
+      return bySub.filter(q => (!q.publisher || q.publisher === pub) && (!q.grade || q.grade === targetGrade));
+    }
+
+    function getSubjectQuestions(subjectId) {
+      const pub = getActivePublisher(subjectId);
+      const bySub = questionBank.filter(q => (q.subject || 'social') === subjectId);
+      const matched = bySub.filter(q => !q.publisher || q.publisher === pub);
+      return matched;
+    }
 
     const BLDG_META = {
       social: { title: '📘 社會館', pos: [180, 190] },
@@ -1256,83 +1362,122 @@
 
     function openSubjectMenu(subjectId) {
       activeSubject = subjectId || 'social';
+      const pub = getActivePublisher(activeSubject);
+      const pubName = PUBLISHER_NAMES[pub] || pub;
+      const curGrade = state.selectedGrade || 'g6a';
+      const curGradeLabel = (GRADE_LIST.find(g => g.id === curGrade) || {}).label || '六上';
+      const cfg = SUBJECT_UNITS[activeSubject] || SUBJECT_UNITS.social;
       const titleEl = document.getElementById('subject-menu-title');
-      if (titleEl) titleEl.textContent = BLDG_META[activeSubject]?.title || '📘 學科挑戰';
+      if (titleEl) titleEl.textContent = `${BLDG_META[activeSubject]?.title || '📘 學科挑戰'}（${curGradeLabel} · ${pubName}版）`;
 
-      const subjectQs = questionBank.filter(q => (q.subject || 'social') === activeSubject);
-      const u3Count = subjectQs.filter(q => q.unit === 'u3').length;
-      const u4Count = subjectQs.filter(q => q.unit === 'u4').length;
-      const wrongIds = (state.wrongBySubject && state.wrongBySubject[activeSubject]) ? state.wrongBySubject[activeSubject] : [];
-      const wrongCount = subjectQs.filter(q => wrongIds.includes(q.id)).length;
+      const subjectQs = getSubjectQuestions(activeSubject, curGrade);
+      const midKey = getWrongExamKey(activeSubject, curGrade, 'mid');
+      const finalKey = getWrongExamKey(activeSubject, curGrade, 'final');
+      const midWrongIds = (state.wrongByExam && state.wrongByExam[midKey]) ? state.wrongByExam[midKey] : [];
+      const finalWrongIds = (state.wrongByExam && state.wrongByExam[finalKey]) ? state.wrongByExam[finalKey] : [];
 
-      const unitMap = [];
-      subjectQs.forEach(q => {
-        if (q.unit && !unitMap.includes(q.unit)) unitMap.push(q.unit);
-      });
-      const firstUnit = activeSubject === 'social' ? 'u3' : (unitMap[0] || 'u3');
-      const secondUnit = activeSubject === 'social' ? 'u4' : (unitMap[1] || 'u4');
-      const firstCount = activeSubject === 'social' ? u3Count : subjectQs.filter(q => q.unit === firstUnit).length;
-      const secondCount = activeSubject === 'social' ? u4Count : subjectQs.filter(q => q.unit === secondUnit).length;
-      const firstLabel = activeSubject === 'social' ? '第三單元' : (firstUnit ? `單元 ${firstUnit.toUpperCase()}` : '單元一');
-      const secondLabel = activeSubject === 'social' ? '第四單元' : (secondUnit ? `單元 ${secondUnit.toUpperCase()}` : '單元二');
+      const gradeBtns = `
+        <div class="col-span-1 sm:col-span-2 flex flex-wrap gap-1.5 pb-2 border-b border-slate-200">
+          <span class="text-xs font-black text-slate-500 self-center mr-1">年級：</span>
+          ${GRADE_LIST.map(g => `<button type="button" onclick="selectGradeAndRefresh('${g.id}')" class="px-2.5 py-1 rounded-full text-xs font-black transition ${g.id === curGrade ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-indigo-50'}">${g.label}</button>`).join('')}
+        </div>`;
+
+      let unitBtns = '';
+      for (let i = 1; i <= cfg.count; i++) {
+        const uCode = cfg.prefix + i;
+        const cnt = subjectQs.filter(q => q.unit === uCode).length;
+        unitBtns += `<button type="button" onclick="closeModal('subject-menu-modal'); startQuiz(false, '${activeSubject}', '${uCode}')" class="p-2.5 rounded-2xl border-2 text-left transition shadow-sm ${cnt > 0 ? 'bg-sky-50 hover:bg-sky-100 border-sky-200' : 'bg-slate-50 border-slate-200 opacity-70'}">
+          <div class="text-sm font-black text-slate-800">${cfg.label(i)}</div>
+          <div class="text-[11px] font-bold text-slate-500">${cnt} 題</div>
+        </button>`;
+      }
+
+      const midCount = subjectQs.filter(q => getExamPart(activeSubject, q.unit) === 'mid').length;
+      const finalCount = subjectQs.filter(q => getExamPart(activeSubject, q.unit) === 'final').length;
 
       const box = document.getElementById('subject-menu-options');
       if (box) {
         box.innerHTML = `
-          <button type="button" onclick="closeModal('subject-menu-modal'); startQuiz(false, '${activeSubject}', '${firstUnit}')" class="p-4 rounded-2xl bg-sky-50 hover:bg-sky-100 border-2 border-sky-200 text-left transition shadow-sm">
-            <div class="text-base font-black text-sky-900">1️⃣ ${firstLabel}</div>
-            <div class="text-xs font-bold text-sky-700 mt-1">共 ${firstCount} 題</div>
-          </button>
-          <button type="button" onclick="closeModal('subject-menu-modal'); startQuiz(false, '${activeSubject}', '${secondUnit}')" class="p-4 rounded-2xl bg-indigo-50 hover:bg-indigo-100 border-2 border-indigo-200 text-left transition shadow-sm">
-            <div class="text-base font-black text-indigo-900">2️⃣ ${secondLabel}</div>
-            <div class="text-xs font-bold text-indigo-700 mt-1">共 ${secondCount} 題</div>
-          </button>
-          <button type="button" onclick="closeModal('subject-menu-modal'); startQuiz(false, '${activeSubject}', 'all')" class="p-4 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-200 text-left transition shadow-sm">
-            <div class="text-base font-black text-emerald-900">3️⃣ 跨單元挑戰</div>
-            <div class="text-xs font-bold text-emerald-700 mt-1">全部 ${subjectQs.length} 題</div>
-          </button>
-          <button type="button" onclick="closeModal('subject-menu-modal'); startQuiz(true, '${activeSubject}', 'wrong')" class="p-4 rounded-2xl bg-rose-50 hover:bg-rose-100 border-2 border-rose-200 text-left transition shadow-sm">
-            <div class="text-base font-black text-rose-800">4️⃣ 本科錯題</div>
-            <div class="text-xs font-bold text-rose-600 mt-1">${wrongCount > 0 ? `共 ${wrongCount} 題待重練` : '目前 0 題，太棒了！'}</div>
-          </button>
+          ${gradeBtns}
+          <div class="col-span-1 sm:col-span-2 grid grid-cols-2 sm:grid-cols-3 gap-2">${unitBtns}</div>
+          <div class="col-span-1 sm:col-span-2 pt-2 border-t border-slate-200 grid grid-cols-2 gap-2">
+            <button type="button" onclick="closeModal('subject-menu-modal'); startQuiz(false, '${activeSubject}', 'mid')" class="p-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-200 text-left shadow-sm">
+              <div class="text-sm font-black text-emerald-900">📝 ${cfg.midLabel}</div>
+              <div class="text-[11px] font-bold text-emerald-700">${midCount} 題</div>
+            </button>
+            <button type="button" onclick="closeModal('subject-menu-modal'); startQuiz(false, '${activeSubject}', 'final')" class="p-3 rounded-2xl bg-indigo-50 hover:bg-indigo-100 border-2 border-indigo-200 text-left shadow-sm">
+              <div class="text-sm font-black text-indigo-900">🏁 ${cfg.finalLabel}</div>
+              <div class="text-[11px] font-bold text-indigo-700">${finalCount} 題</div>
+            </button>
+            <button type="button" onclick="closeModal('subject-menu-modal'); startQuiz(true, '${activeSubject}', 'mid')" class="p-3 rounded-2xl bg-rose-50 hover:bg-rose-100 border-2 border-rose-200 text-left shadow-sm">
+              <div class="text-sm font-black text-rose-800">🔄 期中錯題</div>
+              <div class="text-[11px] font-bold text-rose-600">${midWrongIds.length} 題待重練</div>
+            </button>
+            <button type="button" onclick="closeModal('subject-menu-modal'); startQuiz(true, '${activeSubject}', 'final')" class="p-3 rounded-2xl bg-pink-50 hover:bg-pink-100 border-2 border-pink-200 text-left shadow-sm">
+              <div class="text-sm font-black text-pink-800">🔄 期末錯題</div>
+              <div class="text-[11px] font-bold text-pink-600">${finalWrongIds.length} 題待重練</div>
+            </button>
+          </div>
+          ${subjectQs.length === 0 ? `<div class="col-span-1 sm:col-span-2 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-900 text-center">尚未載入【${curGradeLabel} ${SUBJECT_NAMES[activeSubject]} · ${pubName}版】題庫（例如 <code>${curGrade}_${activeSubject}_${pub}.js</code>）</div>` : ''}
         `;
       }
       openModal('subject-menu-modal');
     }
 
+    function selectGradeAndRefresh(gradeId) {
+      state.selectedGrade = gradeId;
+      saveState();
+      openSubjectMenu(activeSubject);
+    }
+
     function startQuiz(rebirth, subjectId, unitFilter) {
       isRebirthMode = !!rebirth;
       activeSubject = subjectId || 'social';
-      const subjectQs = questionBank.filter(q => (q.subject || 'social') === activeSubject);
+      const curGrade = state.selectedGrade || 'g6a';
+      const subjectQs = getSubjectQuestions(activeSubject, curGrade);
+
+      if (subjectQs.length === 0) {
+        const pubName = PUBLISHER_NAMES[getActivePublisher(activeSubject)] || '';
+        showToast(`尚未載入【${SUBJECT_NAMES[activeSubject]} · ${pubName}版】題庫喔！`);
+        return;
+      }
 
       if (isRebirthMode) {
-        const wrongIds = (state.wrongBySubject && state.wrongBySubject[activeSubject]) ? state.wrongBySubject[activeSubject] : [];
+        const examPart = (unitFilter === 'final') ? 'final' : 'mid';
+        const exKey = getWrongExamKey(activeSubject, curGrade, examPart);
+        const wrongIds = (state.wrongByExam && state.wrongByExam[exKey]) ? state.wrongByExam[exKey] : [];
         const wrongList = subjectQs.filter(q => wrongIds.includes(q.id));
         if (wrongList.length === 0) {
-          showToast(`🎉 太棒了！${SUBJECT_NAMES[activeSubject] || '本科'}目前沒有錯題喔～`);
+          showToast(`🎉 太棒了！${SUBJECT_NAMES[activeSubject]}${examPart === 'mid' ? '期中' : '期末'}目前沒有錯題喔～`);
           return;
         }
         activeQuestions = wrongList;
+      } else if (unitFilter === 'mid' || unitFilter === 'final') {
+        const filtered = subjectQs.filter(q => getExamPart(activeSubject, q.unit) === unitFilter);
+        if (filtered.length === 0) {
+          showToast(`此範圍（${unitFilter === 'mid' ? '期中' : '期末'}）目前尚無題目喔！`);
+          return;
+        }
+        activeQuestions = filtered;
       } else if (unitFilter && unitFilter !== 'all') {
         const filtered = subjectQs.filter(q => q.unit === unitFilter);
         if (filtered.length === 0) {
-          showToast('此單元目前尚無題目，已切換為本科全部題目！');
-          activeQuestions = subjectQs.length > 0 ? subjectQs : questionBank.slice();
-        } else {
-          activeQuestions = filtered;
+          showToast('此單元／課次目前尚無題目喔！');
+          return;
         }
+        activeQuestions = filtered;
       } else {
-        activeQuestions = subjectQs.length > 0 ? subjectQs : questionBank.slice();
+        activeQuestions = subjectQs;
       }
 
       currentIdx = 0;
       userAnswers = activeQuestions.map(() => null);
       const subName = SUBJECT_NAMES[activeSubject] || '綜合科';
       let titleText = BLDG_META[activeSubject]?.title || '📘 綜合挑戰';
-      if (isRebirthMode) titleText = `🔄 ${subName}・本科錯題重練`;
-      else if (unitFilter === 'u3') titleText += '｜第三單元';
-      else if (unitFilter === 'u4') titleText += '｜第四單元';
-      else titleText += '｜跨單元挑戰';
+      if (isRebirthMode) titleText = `🔄 ${subName}・${unitFilter === 'final' ? '期末' : '期中'}錯題重練`;
+      else if (unitFilter === 'mid') titleText += '｜期中範圍';
+      else if (unitFilter === 'final') titleText += '｜期末範圍';
+      else titleText += `｜${unitFilter}`;
 
       document.getElementById('quiz-title').textContent = titleText;
       document.getElementById('quiz-mode-badge').textContent = isRebirthMode ? `${subName} 補救星模式` : `共 ${activeQuestions.length} 題`;
@@ -1388,6 +1533,8 @@
 
     function getTypeBadge(type) {
       if (type === 'tf') return { label: '是非題', cls: 'bg-purple-100 text-purple-800 border-purple-200' };
+      if (type === 'correction') return { label: '改錯字', cls: 'bg-rose-100 text-rose-800 border-rose-200' };
+      if (type === 'zhuyin') return { label: '國字注音', cls: 'bg-teal-100 text-teal-800 border-teal-200' };
       if (type === 'logic') return { label: '邏輯情境題', cls: 'bg-orange-100 text-orange-800 border-orange-200' };
       return { label: '選擇題', cls: 'bg-sky-100 text-sky-800 border-sky-200' };
     }
@@ -1472,9 +1619,14 @@
       userAnswers[currentIdx] = idx;
       const q = activeQuestions[currentIdx];
       const sub = q.subject || activeSubject || 'social';
+      const gradeId = q.grade || state.selectedGrade || 'g6a';
+      const examPart = getExamPart(sub, q.unit);
+      const exKey = getWrongExamKey(sub, gradeId, examPart);
       const ok = idx === q.answer;
 
       if (!state.wrongBySubject[sub]) state.wrongBySubject[sub] = [];
+      if (!state.wrongByExam) state.wrongByExam = {};
+      if (!state.wrongByExam[exKey]) state.wrongByExam[exKey] = [];
 
       const t = q.unitName || q.topic || SUBJECT_NAMES[sub] || '綜合科';
       if (!state.topicStats[t]) state.topicStats[t] = { right: 0, total: 0 };
@@ -1486,6 +1638,7 @@
         sfxCorrect();
         if (isRebirthMode) {
           state.wrongBySubject[sub] = state.wrongBySubject[sub].filter(id => id !== q.id);
+          state.wrongByExam[exKey] = state.wrongByExam[exKey].filter(id => id !== q.id);
           showToast('🎉 錯題重生成功！獲得 ⭐ 補救星 +1');
         } else {
           showToast('⭐ 答對了！獲得普通星 +1');
@@ -1493,7 +1646,8 @@
       } else {
         sfxWrong();
         if (!state.wrongBySubject[sub].includes(q.id)) state.wrongBySubject[sub].push(q.id);
-        showToast(`💡 已收進【${SUBJECT_NAMES[sub] || '本科'}】錯題本！`);
+        if (!state.wrongByExam[exKey].includes(q.id)) state.wrongByExam[exKey].push(q.id);
+        showToast(`💡 已收進【${SUBJECT_NAMES[sub]} · ${examPart === 'mid' ? '期中' : '期末'}】錯題本！`);
       }
 
       saveState();
