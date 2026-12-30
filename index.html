@@ -362,12 +362,14 @@
           <p id="quiz-pet-msg" class="text-sm font-black text-amber-900 leading-snug">深呼吸，仔細看題目喔！</p>
         </div>
 
+        <div id="q-meta-badges" class="flex flex-wrap items-center gap-1.5"></div>
         <div id="q-text" class="text-base sm:text-lg font-black text-slate-800 leading-relaxed bg-slate-50 p-4 rounded-2xl border-2 border-slate-200"></div>
         <div id="q-options" class="grid grid-cols-1 gap-2.5"></div>
 
-        <div id="q-explain-box" class="hidden p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-300 shadow-inner">
-          <div id="q-explain-title" class="text-base font-black mb-1 text-emerald-700"></div>
+        <div id="q-explain-box" class="hidden p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-300 shadow-inner space-y-2.5">
+          <div id="q-explain-title" class="text-base font-black text-emerald-700"></div>
           <div id="q-explain-text" class="text-base sm:text-lg font-bold text-slate-800 leading-relaxed"></div>
+          <div id="q-tip-box" class="hidden p-3 rounded-xl bg-amber-100/90 border-2 border-amber-300 text-amber-950 text-sm sm:text-base font-black leading-snug"></div>
         </div>
       </div>
 
@@ -380,6 +382,40 @@
           下一題 →
         </button>
       </div>
+    </div>
+  </div>
+
+  <!-- ================= SUBJECT 4-OPTION UNIT SELECTOR MODAL ================= -->
+  <div id="subject-menu-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-white rounded-3xl w-full max-w-lg shadow-2xl border-4 border-indigo-200 overflow-hidden">
+      <div class="px-4 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white flex items-center justify-between">
+        <div>
+          <h2 id="subject-menu-title" class="text-base sm:text-lg font-black">📘 社會館</h2>
+          <p class="text-xs font-bold opacity-90">請選擇要挑戰的單元或本科錯題</p>
+        </div>
+        <button type="button" onclick="closeModal('subject-menu-modal')" class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 text-white font-black text-lg flex items-center justify-center">✕</button>
+      </div>
+      <div id="subject-menu-options" class="p-4 grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+    </div>
+  </div>
+
+  <!-- ================= WRONG QUESTIONS BY SUBJECT MODAL ================= -->
+  <div id="wrong-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-white rounded-3xl w-full max-w-2xl max-h-[88vh] flex flex-col shadow-2xl border-4 border-rose-200 overflow-hidden">
+      <div class="px-4 py-3 bg-gradient-to-r from-rose-500 to-pink-500 text-white flex items-center justify-between">
+        <div>
+          <h2 class="text-base sm:text-lg font-black">🔄 分科錯題本</h2>
+          <p class="text-xs font-bold opacity-90">各科錯題獨立保存，不會混在一起喔！</p>
+        </div>
+        <button type="button" onclick="closeModal('wrong-modal')" class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 text-white font-black text-lg flex items-center justify-center">✕</button>
+      </div>
+      <div class="px-3 pt-3 pb-2 bg-rose-50 border-b border-rose-200 flex flex-wrap gap-2">
+        <button id="wtab-social" type="button" onclick="switchWrongTab('social')" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-black transition"></button>
+        <button id="wtab-science" type="button" onclick="switchWrongTab('science')" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-black transition"></button>
+        <button id="wtab-chinese" type="button" onclick="switchWrongTab('chinese')" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-black transition"></button>
+        <button id="wtab-math" type="button" onclick="switchWrongTab('math')" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-black transition"></button>
+      </div>
+      <div id="wrong-modal-content" class="p-4 overflow-y-auto soft-scroll flex-1 space-y-3"></div>
     </div>
   </div>
 
@@ -468,7 +504,9 @@
     function loadQuestionBank() {
       try {
         let external = null;
-        if (Array.isArray(window.QUESTIONS) && window.QUESTIONS.length > 0) external = window.QUESTIONS;
+        if (typeof QUESTION_BANK !== 'undefined' && Array.isArray(QUESTION_BANK) && QUESTION_BANK.length > 0) external = QUESTION_BANK;
+        else if (Array.isArray(window.QUESTION_BANK) && window.QUESTION_BANK.length > 0) external = window.QUESTION_BANK;
+        else if (Array.isArray(window.QUESTIONS) && window.QUESTIONS.length > 0) external = window.QUESTIONS;
         else if (Array.isArray(window.questions) && window.questions.length > 0) external = window.questions;
         else if (typeof questions !== 'undefined' && Array.isArray(questions) && questions.length > 0) external = questions;
 
@@ -476,17 +514,37 @@
           return external.map((q, i) => ({
             id: q.id || ('ext-' + i),
             subject: q.subject || 'social',
-            topic: q.topic || q.category || '社會科',
-            question: q.question || q.q || '題目內容載入中',
+            unit: q.unit || '',
+            unitName: q.unitName || q.topic || q.category || '綜合單元',
+            topic: q.unitName || q.topic || q.category || '社會科',
+            type: q.type || 'choice',
+            tag: q.tag || '',
+            question: q.q || q.question || '題目內容載入中',
             options: Array.isArray(q.options) ? q.options : ['A', 'B', 'C', 'D'],
             answer: typeof q.answer === 'number' ? q.answer : (typeof q.ans === 'number' ? q.ans : 0),
-            explanation: q.explanation || q.explain || '一起複習這題的關鍵觀念吧！'
+            whyWrong: q.whyWrong || q.explanation || q.explain || '一起複習這題的關鍵觀念吧！',
+            explanation: q.whyWrong || q.explanation || q.explain || '一起複習這題的關鍵觀念吧！',
+            tip: q.tip || ''
           }));
         }
       } catch (e) {
         console.warn('External questions.js load fallback:', e);
       }
-      return FALLBACK_QUESTIONS.slice();
+      return FALLBACK_QUESTIONS.map(q => ({
+        id: q.id,
+        subject: q.subject || 'social',
+        unit: q.unit || '',
+        unitName: q.topic || '綜合單元',
+        topic: q.topic || '綜合科',
+        type: q.type || 'choice',
+        tag: q.tag || '',
+        question: q.question,
+        options: q.options,
+        answer: q.answer,
+        whyWrong: q.explanation,
+        explanation: q.explanation,
+        tip: q.tip || ''
+      }));
     }
 
     let questionBank = [];
@@ -505,6 +563,7 @@
       equippedOutfit: '',
       wishes: [],
       wrongIds: [],
+      wrongBySubject: { social: [], science: [], chinese: [], math: [] },
       topicStats: {},
       soundOn: true
     };
@@ -518,11 +577,23 @@
       s.ownedOutfits = Array.isArray(s.ownedOutfits) ? s.ownedOutfits : [];
       s.wishes = Array.isArray(s.wishes) ? s.wishes : [];
       s.wrongIds = Array.isArray(s.wrongIds) ? s.wrongIds : [];
+      const wb = (s.wrongBySubject && typeof s.wrongBySubject === 'object') ? s.wrongBySubject : {};
+      s.wrongBySubject = {
+        social: Array.isArray(wb.social) ? wb.social : [],
+        science: Array.isArray(wb.science) ? wb.science : [],
+        chinese: Array.isArray(wb.chinese) ? wb.chinese : [],
+        math: Array.isArray(wb.math) ? wb.math : []
+      };
       s.topicStats = (s.topicStats && typeof s.topicStats === 'object') ? s.topicStats : {};
       s.soundOn = typeof s.soundOn === 'boolean' ? s.soundOn : true;
       if (!s.equippedPet || !s.ownedPets.includes(s.equippedPet)) s.equippedPet = null;
       if (typeof s.equippedOutfit !== 'string') s.equippedOutfit = '';
       return s;
+    }
+
+    function getWrongCountTotal() {
+      const wb = state.wrongBySubject || {};
+      return (wb.social?.length || 0) + (wb.science?.length || 0) + (wb.chinese?.length || 0) + (wb.math?.length || 0);
     }
 
     function loadState() {
@@ -1147,12 +1218,21 @@
     let currentIdx = 0;
     let userAnswers = [];
     let isRebirthMode = false;
+    let activeSubject = 'social';
+    let currentWrongTab = 'social';
+
+    const SUBJECT_NAMES = {
+      social: '社會科',
+      science: '自然科',
+      chinese: '國文科',
+      math: '數學科'
+    };
 
     const BLDG_META = {
-      social: { title: '📘 社會館挑戰', pos: [180, 190] },
-      science: { title: '🔬 自然館挑戰', pos: [180, 390] },
-      chinese: { title: '📖 國文館挑戰', pos: [820, 190] },
-      math: { title: '📐 數學館挑戰', pos: [820, 390] },
+      social: { title: '📘 社會館', pos: [180, 190] },
+      science: { title: '🔬 自然館', pos: [180, 390] },
+      chinese: { title: '📖 國文館', pos: [820, 190] },
+      math: { title: '📐 數學館', pos: [820, 390] },
       shop: { title: '🎁 許願兌換屋', pos: [500, 168] }
     };
 
@@ -1170,32 +1250,147 @@
       enterBuildingTimer = setTimeout(() => {
         enterBuildingTimer = null;
         if (id === 'shop') openShopModal('pets');
-        else startQuiz(false, id);
+        else openSubjectMenu(id);
       }, 280);
     }
 
-    function startQuiz(rebirth, subjectId) {
-      isRebirthMode = !!rebirth;
-      if (isRebirthMode) {
-        const wrongList = questionBank.filter(q => state.wrongIds.includes(q.id));
-        if (wrongList.length === 0) { showToast('🎉 太棒了！目前沒有錯題需要重練喔～'); return; }
-        activeQuestions = wrongList;
-      } else if (subjectId) {
-        const filtered = questionBank.filter(q => q.subject === subjectId);
-        activeQuestions = filtered.length > 0 ? filtered : questionBank.slice();
-      } else {
-        activeQuestions = questionBank.slice();
+    function openSubjectMenu(subjectId) {
+      activeSubject = subjectId || 'social';
+      const titleEl = document.getElementById('subject-menu-title');
+      if (titleEl) titleEl.textContent = BLDG_META[activeSubject]?.title || '📘 學科挑戰';
+
+      const subjectQs = questionBank.filter(q => (q.subject || 'social') === activeSubject);
+      const u3Count = subjectQs.filter(q => q.unit === 'u3').length;
+      const u4Count = subjectQs.filter(q => q.unit === 'u4').length;
+      const wrongIds = (state.wrongBySubject && state.wrongBySubject[activeSubject]) ? state.wrongBySubject[activeSubject] : [];
+      const wrongCount = subjectQs.filter(q => wrongIds.includes(q.id)).length;
+
+      const unitMap = [];
+      subjectQs.forEach(q => {
+        if (q.unit && !unitMap.includes(q.unit)) unitMap.push(q.unit);
+      });
+      const firstUnit = activeSubject === 'social' ? 'u3' : (unitMap[0] || 'u3');
+      const secondUnit = activeSubject === 'social' ? 'u4' : (unitMap[1] || 'u4');
+      const firstCount = activeSubject === 'social' ? u3Count : subjectQs.filter(q => q.unit === firstUnit).length;
+      const secondCount = activeSubject === 'social' ? u4Count : subjectQs.filter(q => q.unit === secondUnit).length;
+      const firstLabel = activeSubject === 'social' ? '第三單元' : (firstUnit ? `單元 ${firstUnit.toUpperCase()}` : '單元一');
+      const secondLabel = activeSubject === 'social' ? '第四單元' : (secondUnit ? `單元 ${secondUnit.toUpperCase()}` : '單元二');
+
+      const box = document.getElementById('subject-menu-options');
+      if (box) {
+        box.innerHTML = `
+          <button type="button" onclick="closeModal('subject-menu-modal'); startQuiz(false, '${activeSubject}', '${firstUnit}')" class="p-4 rounded-2xl bg-sky-50 hover:bg-sky-100 border-2 border-sky-200 text-left transition shadow-sm">
+            <div class="text-base font-black text-sky-900">1️⃣ ${firstLabel}</div>
+            <div class="text-xs font-bold text-sky-700 mt-1">共 ${firstCount} 題</div>
+          </button>
+          <button type="button" onclick="closeModal('subject-menu-modal'); startQuiz(false, '${activeSubject}', '${secondUnit}')" class="p-4 rounded-2xl bg-indigo-50 hover:bg-indigo-100 border-2 border-indigo-200 text-left transition shadow-sm">
+            <div class="text-base font-black text-indigo-900">2️⃣ ${secondLabel}</div>
+            <div class="text-xs font-bold text-indigo-700 mt-1">共 ${secondCount} 題</div>
+          </button>
+          <button type="button" onclick="closeModal('subject-menu-modal'); startQuiz(false, '${activeSubject}', 'all')" class="p-4 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-200 text-left transition shadow-sm">
+            <div class="text-base font-black text-emerald-900">3️⃣ 跨單元挑戰</div>
+            <div class="text-xs font-bold text-emerald-700 mt-1">全部 ${subjectQs.length} 題</div>
+          </button>
+          <button type="button" onclick="closeModal('subject-menu-modal'); startQuiz(true, '${activeSubject}', 'wrong')" class="p-4 rounded-2xl bg-rose-50 hover:bg-rose-100 border-2 border-rose-200 text-left transition shadow-sm">
+            <div class="text-base font-black text-rose-800">4️⃣ 本科錯題</div>
+            <div class="text-xs font-bold text-rose-600 mt-1">${wrongCount > 0 ? `共 ${wrongCount} 題待重練` : '目前 0 題，太棒了！'}</div>
+          </button>
+        `;
       }
+      openModal('subject-menu-modal');
+    }
+
+    function startQuiz(rebirth, subjectId, unitFilter) {
+      isRebirthMode = !!rebirth;
+      activeSubject = subjectId || 'social';
+      const subjectQs = questionBank.filter(q => (q.subject || 'social') === activeSubject);
+
+      if (isRebirthMode) {
+        const wrongIds = (state.wrongBySubject && state.wrongBySubject[activeSubject]) ? state.wrongBySubject[activeSubject] : [];
+        const wrongList = subjectQs.filter(q => wrongIds.includes(q.id));
+        if (wrongList.length === 0) {
+          showToast(`🎉 太棒了！${SUBJECT_NAMES[activeSubject] || '本科'}目前沒有錯題喔～`);
+          return;
+        }
+        activeQuestions = wrongList;
+      } else if (unitFilter && unitFilter !== 'all') {
+        const filtered = subjectQs.filter(q => q.unit === unitFilter);
+        if (filtered.length === 0) {
+          showToast('此單元目前尚無題目，已切換為本科全部題目！');
+          activeQuestions = subjectQs.length > 0 ? subjectQs : questionBank.slice();
+        } else {
+          activeQuestions = filtered;
+        }
+      } else {
+        activeQuestions = subjectQs.length > 0 ? subjectQs : questionBank.slice();
+      }
+
       currentIdx = 0;
       userAnswers = activeQuestions.map(() => null);
-      const titleText = isRebirthMode ? '🔄 錯題重生區（答對獲 ⭐ 補救星）' : (BLDG_META[subjectId]?.title || '📘 綜合挑戰');
+      const subName = SUBJECT_NAMES[activeSubject] || '綜合科';
+      let titleText = BLDG_META[activeSubject]?.title || '📘 綜合挑戰';
+      if (isRebirthMode) titleText = `🔄 ${subName}・本科錯題重練`;
+      else if (unitFilter === 'u3') titleText += '｜第三單元';
+      else if (unitFilter === 'u4') titleText += '｜第四單元';
+      else titleText += '｜跨單元挑戰';
+
       document.getElementById('quiz-title').textContent = titleText;
-      document.getElementById('quiz-mode-badge').textContent = isRebirthMode ? '錯題重練模式' : `共 ${activeQuestions.length} 題`;
+      document.getElementById('quiz-mode-badge').textContent = isRebirthMode ? `${subName} 補救星模式` : `共 ${activeQuestions.length} 題`;
       openModal('quiz-modal');
       renderQuestion();
     }
 
-    function openWrongRebirth() { startQuiz(true); }
+    function openWrongRebirth() {
+      openModal('wrong-modal');
+      switchWrongTab(currentWrongTab || 'social');
+    }
+
+    function switchWrongTab(sub) {
+      currentWrongTab = sub || 'social';
+      ['social', 'science', 'chinese', 'math'].forEach(k => {
+        const btn = document.getElementById('wtab-' + k);
+        if (!btn) return;
+        const cnt = (state.wrongBySubject[k] || []).length;
+        btn.textContent = `${SUBJECT_NAMES[k]} (${cnt})`;
+        btn.className = k === currentWrongTab
+          ? 'px-3 py-1.5 rounded-full text-xs sm:text-sm font-black bg-rose-500 text-white shadow-sm'
+          : 'px-3 py-1.5 rounded-full text-xs sm:text-sm font-black bg-white text-rose-800 border border-rose-200 hover:bg-rose-100';
+      });
+      renderWrongTabContent();
+    }
+
+    function renderWrongTabContent() {
+      const box = document.getElementById('wrong-modal-content');
+      if (!box) return;
+      const ids = state.wrongBySubject[currentWrongTab] || [];
+      const list = questionBank.filter(q => (q.subject || 'social') === currentWrongTab && ids.includes(q.id));
+      if (list.length === 0) {
+        box.innerHTML = `<div class="p-8 text-center rounded-2xl bg-emerald-50 border-2 border-emerald-200 text-emerald-800 font-black">🎉 ${SUBJECT_NAMES[currentWrongTab]}目前沒有錯題，繼續保持！</div>`;
+        return;
+      }
+      box.innerHTML = `
+        <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-200">
+          <span class="text-sm font-black text-slate-700">${SUBJECT_NAMES[currentWrongTab]} 共有 ${list.length} 題待重練</span>
+          <button type="button" onclick="closeModal('wrong-modal'); startQuiz(true, '${currentWrongTab}', 'wrong')" class="px-4 py-2 rounded-full bg-rose-500 hover:bg-rose-600 text-white text-xs sm:text-sm font-black shadow-sm">
+            開始重練此科錯題 →
+          </button>
+        </div>
+        <div class="space-y-2">
+          ${list.map((q, idx) => `<div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="flex flex-wrap gap-1.5 mb-1">
+              <span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[11px] font-black">${q.unitName || '單元'}</span>
+              ${q.tag ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-black">${q.tag}</span>` : ''}
+            </div>
+            <div class="text-sm font-bold text-slate-800">${idx + 1}. ${q.question}</div>
+          </div>`).join('')}
+        </div>`;
+    }
+
+    function getTypeBadge(type) {
+      if (type === 'tf') return { label: '是非題', cls: 'bg-purple-100 text-purple-800 border-purple-200' };
+      if (type === 'logic') return { label: '邏輯情境題', cls: 'bg-orange-100 text-orange-800 border-orange-200' };
+      return { label: '選擇題', cls: 'bg-sky-100 text-sky-800 border-sky-200' };
+    }
 
     function renderQuestion() {
       try {
@@ -1205,7 +1400,18 @@
 
         document.getElementById('q-index').textContent = currentIdx + 1;
         document.getElementById('q-total').textContent = activeQuestions.length;
-        document.getElementById('q-topic').textContent = q.topic || '綜合科';
+        document.getElementById('q-topic').textContent = q.unitName || q.topic || '綜合科';
+
+        const metaBox = document.getElementById('q-meta-badges');
+        if (metaBox) {
+          const tb = getTypeBadge(q.type);
+          metaBox.innerHTML = `
+            <span class="px-2.5 py-0.5 rounded-full border text-xs font-black ${tb.cls}">${tb.label}</span>
+            ${q.unitName ? `<span class="px-2.5 py-0.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-800 text-xs font-black">${q.unitName}</span>` : ''}
+            ${q.tag ? `<span class="px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-black">${q.tag}</span>` : ''}
+          `;
+        }
+
         document.getElementById('q-text').textContent = q.question;
 
         const petIconEl = document.getElementById('quiz-pet-icon');
@@ -1222,7 +1428,7 @@
             else if (idx === chosen && idx !== q.answer) cls = 'bg-rose-50 border-rose-400 text-rose-900';
             else cls = 'bg-slate-50 border-slate-200 text-slate-400';
           }
-          const label = String.fromCharCode(65 + idx);
+          const label = q.type === 'tf' ? (idx === 0 ? '⭕' : '❌') : String.fromCharCode(65 + idx);
           return `<button type="button" ${chosen !== null ? 'disabled' : ''} onclick="answerQuestion(${idx})" class="w-full text-left px-4 py-3 rounded-2xl border-2 font-black text-sm sm:text-base transition flex items-center gap-3 ${cls}">
             <span class="w-7 h-7 rounded-full bg-slate-100 text-slate-700 text-xs flex items-center justify-center shrink-0">${label}</span>
             <span>${opt}</span>
@@ -1230,17 +1436,28 @@
         }).join('');
 
         const expBox = document.getElementById('q-explain-box');
+        const tipBox = document.getElementById('q-tip-box');
         if (chosen !== null) {
           const ok = chosen === q.answer;
           expBox.classList.remove('hidden');
           document.getElementById('q-explain-title').textContent = ok ? '🎉 答對了！你超厲害～' : '💡 差一點點！我們一起看重點：';
-          document.getElementById('q-explain-title').className = ok ? 'text-base font-black mb-1 text-emerald-700' : 'text-base font-black mb-1 text-amber-800';
-          document.getElementById('q-explain-text').innerHTML = q.explanation;
+          document.getElementById('q-explain-title').className = ok ? 'text-base font-black text-emerald-700' : 'text-base font-black text-amber-800';
+          document.getElementById('q-explain-text').innerHTML = q.whyWrong || q.explanation || '';
+          if (tipBox) {
+            if (q.tip) {
+              tipBox.classList.remove('hidden');
+              tipBox.innerHTML = `✨ 破題小撇步：${q.tip}`;
+            } else {
+              tipBox.classList.add('hidden');
+              tipBox.innerHTML = '';
+            }
+          }
           document.getElementById('quiz-pet-msg').textContent = ok
             ? (petObj ? `太棒了！${petObj.name}為你歡呼～` : '太棒了！再接再厲存星星換寵物喔～')
             : '沒關係！這題超容易混淆，看完重點下次一定會！';
         } else {
           expBox.classList.add('hidden');
+          if (tipBox) tipBox.classList.add('hidden');
           document.getElementById('quiz-pet-msg').textContent = petObj ? petObj.cheer : '存滿 ⭐ 200 就能到許願屋兌換可愛寵物陪你走喔！';
         }
 
@@ -1254,9 +1471,12 @@
       if (userAnswers[currentIdx] !== null) return;
       userAnswers[currentIdx] = idx;
       const q = activeQuestions[currentIdx];
+      const sub = q.subject || activeSubject || 'social';
       const ok = idx === q.answer;
 
-      const t = q.topic || '綜合科';
+      if (!state.wrongBySubject[sub]) state.wrongBySubject[sub] = [];
+
+      const t = q.unitName || q.topic || SUBJECT_NAMES[sub] || '綜合科';
       if (!state.topicStats[t]) state.topicStats[t] = { right: 0, total: 0 };
       state.topicStats[t].total += 1;
 
@@ -1265,15 +1485,15 @@
         state.normalStars += 1;
         sfxCorrect();
         if (isRebirthMode) {
-          state.wrongIds = state.wrongIds.filter(id => id !== q.id);
+          state.wrongBySubject[sub] = state.wrongBySubject[sub].filter(id => id !== q.id);
           showToast('🎉 錯題重生成功！獲得 ⭐ 補救星 +1');
         } else {
           showToast('⭐ 答對了！獲得普通星 +1');
         }
       } else {
         sfxWrong();
-        if (!state.wrongIds.includes(q.id)) state.wrongIds.push(q.id);
-        showToast('💡 已收進錯題本，重練答對就能拿補救星！');
+        if (!state.wrongBySubject[sub].includes(q.id)) state.wrongBySubject[sub].push(q.id);
+        showToast(`💡 已收進【${SUBJECT_NAMES[sub] || '本科'}】錯題本！`);
       }
 
       saveState();
@@ -1478,7 +1698,7 @@
       try {
         document.getElementById('stat-normal-stars').textContent = state.normalStars;
         document.getElementById('stat-rainbow-stars').textContent = state.rainbowStars;
-        document.getElementById('stat-wrong-count').textContent = state.wrongIds.length;
+        document.getElementById('stat-wrong-count').textContent = getWrongCountTotal();
         document.getElementById('btn-sound-toggle').textContent = state.soundOn ? '🔊 音效開' : '🔇 音效關';
         const bk = document.getElementById('btn-avatar-kylie');
         const bf = document.getElementById('btn-avatar-freddy');
@@ -1496,7 +1716,7 @@
     /* Keyboard Arrow / WASD movement */
     window.addEventListener('keydown', (e) => {
       if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'w', 'a', 's', 'd', 'W', 'A', 'S', 'D'].includes(e.key)) {
-        const anyOpen = ['quiz-modal', 'shop-modal', 'analytics-modal', 'parent-modal'].some(id => {
+        const anyOpen = ['quiz-modal', 'subject-menu-modal', 'wrong-modal', 'shop-modal', 'analytics-modal', 'parent-modal'].some(id => {
           const el = document.getElementById(id);
           return el && !el.classList.contains('hidden');
         });
