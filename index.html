@@ -513,7 +513,9 @@
         if (external) {
           return external.map((q, i) => ({
             id: q.id || ('ext-' + i),
+            grade: q.grade || 'g6a',
             subject: q.subject || 'social',
+            publisher: q.publisher || 'kang',
             unit: q.unit || '',
             unitName: q.unitName || q.topic || q.category || '綜合單元',
             topic: q.unitName || q.topic || q.category || '社會科',
@@ -1325,13 +1327,6 @@
       const targetGrade = gradeId || state.selectedGrade || 'g6a';
       const bySub = questionBank.filter(q => (q.subject || 'social') === subjectId);
       return bySub.filter(q => (!q.publisher || q.publisher === pub) && (!q.grade || q.grade === targetGrade));
-    }
-
-    function getSubjectQuestions(subjectId) {
-      const pub = getActivePublisher(subjectId);
-      const bySub = questionBank.filter(q => (q.subject || 'social') === subjectId);
-      const matched = bySub.filter(q => !q.publisher || q.publisher === pub);
-      return matched;
     }
 
     const BLDG_META = {
