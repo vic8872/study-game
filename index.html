@@ -465,7 +465,6 @@
   <script>
     /* ============================================================
        0. 預設檔名對應表（KYLIE / FREDDY 各自科目 + 共用備援）
-          以後生完題庫只要照檔名丟進同資料夾，不用再改外殼
        ============================================================ */
     const DEFAULT_BANK_FILES = {
       shared: ['questions.js'],
@@ -494,34 +493,34 @@
     let questionBank = [];
     let loadedFileSummary = [];
 
-   function extractArrayFromScope(defaultSubject) {
-  const candidates = [];
-  if (typeof window.QUESTION_BANK !== 'undefined' && Array.isArray(window.QUESTION_BANK)) candidates.push(...window.QUESTION_BANK);
-  if (Array.isArray(window.QUESTIONS)) candidates.push(...window.QUESTIONS);
-  if (Array.isArray(window.questions)) candidates.push(...window.questions);
-  if (Array.isArray(window.QUESTION_BANKS)) {
-    window.QUESTION_BANKS.forEach(item => {
-      if (Array.isArray(item)) candidates.push(...item);
-      else if (item && typeof item === 'object') candidates.push(item);
-    });
-  }
-  return candidates.map((q, i) => ({
-    id: q.id || (defaultSubject + '-ext-' + i),
-    grade: q.grade || 'g6a',
-    subject: q.subject || defaultSubject || 'social',
-    unit: q.unit || '',
-    unitName: q.unitName || q.topic || q.category || '綜合單元',
-    topic: q.unitName || q.topic || q.category || '綜合科',
-    type: q.type || 'choice',
-    tag: q.tag || '',
-    question: q.q || q.question || '題目內容載入中',
-    options: Array.isArray(q.options) ? q.options : ['A', 'B', 'C', 'D'],
-    answer: typeof q.answer === 'number' ? q.answer : (typeof q.ans === 'number' ? q.ans : 0),
-    whyWrong: q.whyWrong || q.explanation || q.explain || '一起複習這題的關鍵觀念吧！',
-    explanation: q.whyWrong || q.explanation || q.explain || '一起複習這題的關鍵觀念吧！',
-    tip: q.tip || ''
-  }));
-}
+    function extractArrayFromScope(defaultSubject) {
+      const candidates = [];
+      if (typeof window.QUESTION_BANK !== 'undefined' && Array.isArray(window.QUESTION_BANK)) candidates.push(...window.QUESTION_BANK);
+      if (Array.isArray(window.QUESTIONS)) candidates.push(...window.QUESTIONS);
+      if (Array.isArray(window.questions)) candidates.push(...window.questions);
+      if (Array.isArray(window.QUESTION_BANKS)) {
+        window.QUESTION_BANKS.forEach(item => {
+          if (Array.isArray(item)) candidates.push(...item);
+          else if (item && typeof item === 'object') candidates.push(item);
+        });
+      }
+      return candidates.map((q, i) => ({
+        id: q.id || (defaultSubject + '-ext-' + i),
+        grade: q.grade || 'g6a',
+        subject: q.subject || defaultSubject || 'social',
+        unit: q.unit || '',
+        unitName: q.unitName || q.topic || q.category || '綜合單元',
+        topic: q.unitName || q.topic || q.category || '綜合科',
+        type: q.type || 'choice',
+        tag: q.tag || '',
+        question: q.q || q.question || '題目內容載入中',
+        options: Array.isArray(q.options) ? q.options : ['A', 'B', 'C', 'D'],
+        answer: typeof q.answer === 'number' ? q.answer : (typeof q.ans === 'number' ? q.ans : 0),
+        whyWrong: q.whyWrong || q.explanation || q.explain || '一起複習這題的關鍵觀念吧！',
+        explanation: q.whyWrong || q.explanation || q.explain || '一起複習這題的關鍵觀念吧！',
+        tip: q.tip || ''
+      }));
+    }
 
     function clearBankGlobals() {
       try {
@@ -548,7 +547,6 @@
       const bySubject = { social: [], science: [], chinese: [], math: [] };
       const summary = [];
 
-      // 1. 載入角色專屬預設檔名
       const roleFiles = DEFAULT_BANK_FILES[av] || [];
       for (const entry of roleFiles) {
         clearBankGlobals();
@@ -562,7 +560,6 @@
         }
       }
 
-      // 2. 共用備援 questions.js（僅補齊尚無題目的科目）
       clearBankGlobals();
       const sharedOk = await loadSingleScriptSafe(DEFAULT_BANK_FILES.shared[0]);
       if (sharedOk) {
@@ -590,10 +587,10 @@
       loadedFileSummary = summary;
       if (combined.length > 0) {
         questionBank = combined;
-        return false; // 非示範題
+        return false;
       }
       questionBank = FALLBACK_QUESTIONS.slice();
-      return true; // 使用內建示範題
+      return true;
     }
 
     /* ============================================================
@@ -1114,9 +1111,32 @@
     }
 
     /* ============================================================
-       8. 建築互動與答題系統（無版本篩選、期中／期末依確認規則）
+       8. 建築互動、作答草稿與答題系統
        ============================================================ */
     let activeQuestions = [], currentIdx = 0, userAnswers = [], isRebirthMode = false, activeSubject = 'social', currentWrongTab = 'social';
+    let activeQuizKey = '';
+
+    function getQuizDraftKey(gradeId, subjectId, unitFilter, rebirth) {
+      return `dongmen_rpg_v6_draft_${state.avatar}_${gradeId}_${subjectId}_${rebirth ? 'rebirth' : 'normal'}_${unitFilter || 'all'}`;
+    }
+
+    function saveQuizDraft() {
+      if (!activeQuizKey || !activeQuestions.length) return;
+      try {
+        localStorage.setItem(activeQuizKey, JSON.stringify({
+          ids: activeQuestions.map(q => q.id),
+          currentIdx,
+          userAnswers,
+          updatedAt: Date.now()
+        }));
+      } catch (e) {}
+    }
+
+    function clearQuizDraft(key) {
+      try {
+        if (key) localStorage.removeItem(key);
+      } catch (e) {}
+    }
 
     const SUBJECT_NAMES = { social: '社會科', science: '自然科', chinese: '國文科', math: '數學科' };
     const GRADE_LIST = [
@@ -1262,8 +1282,31 @@
         activeQuestions = subjectQs;
       }
 
+      activeQuizKey = getQuizDraftKey(curGrade, activeSubject, unitFilter, isRebirthMode);
       currentIdx = 0;
       userAnswers = activeQuestions.map(() => null);
+
+      try {
+        const rawDraft = localStorage.getItem(activeQuizKey);
+        if (rawDraft) {
+          const draft = JSON.parse(rawDraft);
+          const sameSet = Array.isArray(draft.ids) &&
+            draft.ids.length === activeQuestions.length &&
+            draft.ids.every((id, idx) => id === activeQuestions[idx].id);
+          if (sameSet && Array.isArray(draft.userAnswers)) {
+            userAnswers = activeQuestions.map((_, idx) =>
+              typeof draft.userAnswers[idx] === 'number' ? draft.userAnswers[idx] : null
+            );
+            const firstUnanswered = userAnswers.findIndex(v => v === null);
+            const savedIdx = Number.isInteger(draft.currentIdx) ? draft.currentIdx : 0;
+            currentIdx = firstUnanswered >= 0
+              ? firstUnanswered
+              : Math.min(savedIdx, activeQuestions.length - 1);
+            showToast(`↩️ 已接續作答（第 ${currentIdx + 1} 題）`);
+          }
+        }
+      } catch (e) {}
+
       const subName = SUBJECT_NAMES[activeSubject] || '綜合科';
       let titleText = BLDG_META[activeSubject]?.title || '📘 綜合挑戰';
       if (isRebirthMode) titleText = `🔄 ${subName}・錯題重練`;
@@ -1391,13 +1434,32 @@
         if (!state.wrongByExam[exKey].includes(q.id)) state.wrongByExam[exKey].push(q.id);
         showToast(`💡 已收進【${SUBJECT_NAMES[sub]} · ${examPart === 'mid' ? '期中' : '期末'}】錯題本！`);
       }
-      saveState(); renderQuestion();
+      saveState();
+      renderQuestion();
+      saveQuizDraft();
     }
 
-    function prevQuestion() { if (currentIdx > 0) { currentIdx -= 1; renderQuestion(); } }
+    function prevQuestion() {
+      if (currentIdx > 0) {
+        currentIdx -= 1;
+        renderQuestion();
+        saveQuizDraft();
+      }
+    }
+
     function nextQuestion() {
-      if (currentIdx < activeQuestions.length - 1) { currentIdx += 1; renderQuestion(); }
-      else { sfxWin(); launchConfetti(); closeModal('quiz-modal'); showToast('🎊 挑戰完成！繼續加油存星星～'); }
+      if (currentIdx < activeQuestions.length - 1) {
+        currentIdx += 1;
+        renderQuestion();
+        saveQuizDraft();
+      } else {
+        clearQuizDraft(activeQuizKey);
+        activeQuizKey = '';
+        sfxWin();
+        launchConfetti();
+        closeModal('quiz-modal');
+        showToast('🎊 挑戰完成！繼續加油存星星～');
+      }
     }
 
     /* ============================================================
