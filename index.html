@@ -66,22 +66,38 @@
       filter: brightness(0.98);
     }
 
+    .bldg-title-stroke {
+      paint-order: stroke fill;
+      stroke: #ffffff;
+      stroke-width: 5.5px;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+
+    @keyframes smokeDrift {
+      0% { transform: translate(0px, 0px) scale(0.75); opacity: 0.72; }
+      60% { transform: translate(7px, -16px) scale(1.15); opacity: 0.42; }
+      100% { transform: translate(13px, -28px) scale(1.45); opacity: 0; }
+    }
+    .smoke-puff-1 { animation: smokeDrift 2.8s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+    .smoke-puff-2 { animation: smokeDrift 2.8s ease-out 0.95s infinite; transform-box: fill-box; transform-origin: center; }
+    .smoke-puff-3 { animation: smokeDrift 2.8s ease-out 1.9s infinite; transform-box: fill-box; transform-origin: center; }
+
     #pet-follower {
       position: absolute;
-      width: clamp(30px, 3.6vw, 42px);
-      height: clamp(30px, 3.6vw, 42px);
+      width: clamp(32px, 3.8vw, 44px);
+      height: clamp(32px, 3.8vw, 44px);
       transform: translate(-50%, -88%);
       pointer-events: none;
       z-index: 19;
-      transition: left 0.4s cubic-bezier(0.22, 1, 0.36, 1), top 0.4s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: left, top;
     }
 
-    @keyframes petHop {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
+    @keyframes petIdleBreath {
+      0%, 100% { transform: translateY(0px) scaleY(1); }
+      50% { transform: translateY(-1.5px) scaleY(1.03); }
     }
-    .pet-hop { animation: petHop 1.5s ease-in-out infinite; }
+    .pet-idle { animation: petIdleBreath 1.8s ease-in-out infinite; }
 
     mark, .hl {
       background: linear-gradient(transparent 52%, #fef08a 52%);
@@ -149,11 +165,11 @@
         </div>
 
         <div class="flex items-center gap-2">
-          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 border-2 border-amber-300 text-amber-900 font-black text-sm shadow-sm" title="普通星星（答題與錯題重生獲得）">
+          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 border-2 border-amber-300 text-amber-900 font-black text-sm shadow-sm" title="普通星星（首次答對獲得，重複刷不重複給）">
             <span>⭐</span>
             <span id="stat-normal-stars">0</span>
           </div>
-          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-pink-50 border-2 border-pink-300 text-pink-800 font-black text-sm shadow-sm" title="彩虹星（滿分考卷限定）">
+          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-pink-50 border-2 border-pink-300 text-pink-800 font-black text-sm shadow-sm" title="彩虹星（每張考卷連對 10 題送 1 顆）">
             <span>🌈</span>
             <span id="stat-rainbow-stars">0</span>
           </div>
@@ -191,6 +207,10 @@
           👗 角色衣櫃
         </button>
 
+        <button type="button" onclick="openGymModal()" class="px-3 py-1.5 rounded-full bg-cyan-100 hover:bg-cyan-200 border border-cyan-300 text-cyan-900 text-xs sm:text-sm font-black transition shadow-sm">
+          🏟️ 體育館
+        </button>
+
         <button id="btn-sound-toggle" type="button" onclick="toggleSound()" class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 text-xs sm:text-sm font-black transition shadow-sm">
           🔊 音效開
         </button>
@@ -223,55 +243,42 @@
           <rect x="0" y="0" width="1000" height="620" fill="url(#grass-stripes)" />
           <g id="grass-decor" opacity="0.9"></g>
 
+          <!-- 步道往右對齊操場中心 (528) -->
           <g fill="#f3e5c3" stroke="#e2cfa0" stroke-width="2">
-            <rect x="118" y="138" width="764" height="330" rx="52" />
-            <rect x="166" y="176" width="668" height="254" rx="40" fill="url(#grass-stripes)" stroke="none" />
-            <rect x="454" y="446" width="92" height="122" rx="8" />
-            <rect x="52" y="170" width="90" height="36" rx="10" />
+            <rect x="166" y="138" width="716" height="330" rx="52" />
+            <rect x="214" y="176" width="620" height="254" rx="40" fill="url(#grass-stripes)" stroke="none" />
+            <rect x="482" y="446" width="92" height="122" rx="8" />
+            <rect x="82" y="170" width="90" height="36" rx="10" />
             <rect x="858" y="170" width="90" height="36" rx="10" />
-            <rect x="52" y="390" width="90" height="36" rx="10" />
+            <rect x="82" y="390" width="90" height="36" rx="10" />
             <rect x="858" y="390" width="90" height="36" rx="10" />
           </g>
 
-          <g transform="translate(500, 305)">
-            <rect x="-288" y="-128" width="576" height="256" rx="128" fill="#d95f36" stroke="#b94823" stroke-width="4" />
-            <rect x="-272" y="-114" width="544" height="228" rx="114" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.9" />
-            <rect x="-254" y="-98" width="508" height="196" rx="98" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.85" />
-            <rect x="-236" y="-82" width="472" height="164" rx="82" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.8" />
-            <rect x="-218" y="-68" width="436" height="136" rx="68" fill="#5fb454" stroke="#ffffff" stroke-width="3" />
+          <!-- 操場整體往右移 (center x=528)，與左邊自然館/社會館拉開距離 -->
+          <g transform="translate(528, 308)">
+            <rect x="-272" y="-122" width="544" height="244" rx="122" fill="#d95f36" stroke="#b94823" stroke-width="4" />
+            <rect x="-256" y="-108" width="512" height="216" rx="108" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.9" />
+            <rect x="-238" y="-92" width="476" height="184" rx="92" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.85" />
+            <rect x="-220" y="-76" width="440" height="152" rx="76" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.8" />
+            <rect x="-202" y="-62" width="404" height="124" rx="62" fill="#5fb454" stroke="#ffffff" stroke-width="3" />
 
             <g transform="translate(0, 0)">
-              <rect x="-148" y="-50" width="296" height="100" rx="6" fill="#4f9e4c" stroke="#ffffff" stroke-width="2.5" />
-              <line x1="0" y1="-50" x2="0" y2="50" stroke="#ffffff" stroke-width="2" />
-              <circle cx="0" cy="0" r="18" fill="none" stroke="#ffffff" stroke-width="2" />
-              <circle cx="0" cy="0" r="6" fill="#facc15" />
-              <rect x="-148" y="-22" width="44" height="44" fill="#2563eb" stroke="#ffffff" stroke-width="2" />
-              <path d="M -148 -38 A 40 40 0 0 1 -148 38" fill="none" stroke="#ffffff" stroke-width="2" />
-              <rect x="-152" y="-12" width="5" height="24" fill="#f8fafc" stroke="#1e293b" stroke-width="1" />
-              <circle cx="-143" cy="0" r="4" fill="none" stroke="#f97316" stroke-width="2" />
-              <rect x="104" y="-22" width="44" height="44" fill="#2563eb" stroke="#ffffff" stroke-width="2" />
-              <path d="M 148 -38 A 40 40 0 0 0 148 38" fill="none" stroke="#ffffff" stroke-width="2" />
-              <rect x="147" y="-12" width="5" height="24" fill="#f8fafc" stroke="#1e293b" stroke-width="1" />
-              <circle cx="143" cy="0" r="4" fill="none" stroke="#f97316" stroke-width="2" />
-            </g>
-
-            <g fill="#fb923c" stroke="#ffffff" stroke-width="1.2">
-              <polygon points="-140,-105 -134,-94 -146,-94" />
-              <polygon points="140,-105 146,-94 134,-94" />
-              <polygon points="-130,96 -124,107 -136,107" />
-              <polygon points="130,96 136,107 124,107" />
+              <rect x="-138" y="-46" width="276" height="92" rx="6" fill="#4f9e4c" stroke="#ffffff" stroke-width="2.5" />
+              <line x1="0" y1="-46" x2="0" y2="46" stroke="#ffffff" stroke-width="2" />
+              <circle cx="0" cy="0" r="16" fill="none" stroke="#ffffff" stroke-width="2" />
+              <circle cx="0" cy="0" r="5.5" fill="#facc15" />
+              <rect x="-138" y="-20" width="40" height="40" fill="#2563eb" stroke="#ffffff" stroke-width="2" />
+              <rect x="98" y="-20" width="40" height="40" fill="#2563eb" stroke="#ffffff" stroke-width="2" />
             </g>
           </g>
 
-          <g transform="translate(650, 444)">
-            <rect x="0" y="10" width="96" height="24" rx="4" fill="#d95f36" stroke="#ffffff" stroke-width="1.5" />
-            <line x1="6" y1="22" x2="88" y2="22" stroke="#ffffff" stroke-dasharray="6,5" stroke-width="1.5" />
-            <rect x="96" y="10" width="8" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
-            <rect x="106" y="2" width="88" height="40" rx="8" fill="#fde68a" stroke="#d97706" stroke-width="2.5" />
-            <ellipse cx="132" cy="18" rx="4" ry="2" fill="#d97706" opacity="0.5" />
-            <ellipse cx="144" cy="24" rx="4" ry="2" fill="#d97706" opacity="0.5" />
-            <ellipse cx="160" cy="18" rx="4" ry="2" fill="#d97706" opacity="0.5" />
-            <text x="150" y="-4" text-anchor="middle" font-size="11" font-weight="900" fill="#78350f">跳遠沙坑</text>
+          <!-- 跳遠沙坑恢復原大小，與周圍樹木分開 -->
+          <g transform="translate(658, 452)">
+            <rect x="0" y="12" width="66" height="16" rx="4" fill="#d95f36" stroke="#ffffff" stroke-width="1.5" />
+            <line x1="6" y1="20" x2="60" y2="20" stroke="#ffffff" stroke-dasharray="5,4" stroke-width="1.4" />
+            <rect x="66" y="12" width="6" height="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+            <rect x="74" y="5" width="66" height="30" rx="7" fill="#fde68a" stroke="#d97706" stroke-width="2.2" />
+            <text x="107" y="-2" text-anchor="middle" font-size="11.5" font-weight="900" fill="#78350f" class="bldg-title-stroke">跳遠沙坑</text>
           </g>
 
           <g>
@@ -279,22 +286,13 @@
             <rect x="0" y="536" width="1000" height="10" fill="#1e3a8a" />
             <rect x="0" y="546" width="1000" height="14" fill="#f97316" opacity="0.85" />
             <rect x="0" y="560" width="1000" height="60" fill="#f1e4c8" />
-            <g fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5">
-              <rect x="40" y="548" width="44" height="12" rx="2" />
-              <rect x="140" y="548" width="44" height="12" rx="2" />
-              <rect x="240" y="548" width="44" height="12" rx="2" />
-              <rect x="340" y="548" width="44" height="12" rx="2" />
-              <rect x="616" y="548" width="44" height="12" rx="2" />
-              <rect x="716" y="548" width="44" height="12" rx="2" />
-              <rect x="816" y="548" width="44" height="12" rx="2" />
-              <rect x="916" y="548" width="44" height="12" rx="2" />
-            </g>
           </g>
 
           <g id="trees-layer"></g>
           <g id="buildings-layer"></g>
 
-          <g id="balloon-gate" transform="translate(500, 548) scale(1.38)" filter="url(#soft-shadow)">
+          <!-- 學習冒險門對齊操場中心 (528) -->
+          <g id="balloon-gate" transform="translate(528, 548) scale(1.38)" filter="url(#soft-shadow)">
             <rect x="-92" y="-52" width="18" height="66" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
             <rect x="74" y="-52" width="18" height="66" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
             <g id="gate-balloons"></g>
@@ -303,6 +301,7 @@
           </g>
 
           <g id="characters-layer"></g>
+          <g id="speech-bubbles-layer"></g>
         </svg>
 
         <div id="pet-follower" aria-hidden="true" style="display:none;"></div>
@@ -310,7 +309,7 @@
 
       <div class="mt-2.5 flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm font-bold">
         <span class="px-3.5 py-1.5 rounded-full bg-white/90 text-slate-700 border border-emerald-200 shadow-sm">
-          👆 點擊建築進入挑戰或點擊草地走動（支援方向鍵 / WASD）
+          👆 點擊建築進入挑戰或點擊草地走動（經過同學會收到加油與問候！）
         </span>
         <span id="bank-status-pill" class="px-3.5 py-1.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 shadow-sm">
           📚 題庫載入中...
@@ -319,31 +318,36 @@
     </main>
   </div>
 
-  <!-- ================= AVATAR WARDROBE MODAL ================= -->
+  <!-- ================= AVATAR WARDROBE MODAL (TRY-ON + CONFIRM) ================= -->
   <div id="avatar-wardrobe-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
     <div class="bg-white rounded-3xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl border-4 border-fuchsia-200 overflow-hidden">
       <div class="px-4 py-3 bg-gradient-to-r from-fuchsia-500 to-purple-600 text-white flex items-center justify-between">
         <div>
-          <h2 class="text-base sm:text-lg font-black">👗 角色衣櫃（男女通用・各自獨立穿搭）</h2>
+          <h2 class="text-base sm:text-lg font-black">👗 角色衣櫃（先試穿・再按確認兌換）</h2>
           <p class="text-xs font-bold opacity-95">目前角色：<span id="wardrobe-role-name">KYLIE</span> · ⭐ <span id="wardrobe-stars">0</span></p>
         </div>
-        <button type="button" onclick="closeModal('avatar-wardrobe-modal')" class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 text-white font-black text-lg flex items-center justify-center">✕</button>
+        <button type="button" onclick="cancelAndCloseWardrobe()" class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 text-white font-black text-lg flex items-center justify-center">✕</button>
       </div>
 
       <div class="p-4 overflow-y-auto soft-scroll flex-1 flex flex-col md:flex-row gap-4">
-        <!-- Live Preview -->
-        <div class="w-full md:w-56 shrink-0 bg-gradient-to-b from-sky-50 to-emerald-50 border-2 border-emerald-200 rounded-3xl p-4 flex flex-col items-center justify-between">
-          <div class="text-xs font-black text-slate-500">即時預覽</div>
-          <svg id="wardrobe-preview-svg" viewBox="-40 -46 80 76" class="w-40 h-40 my-2"></svg>
+        <div class="w-full md:w-60 shrink-0 bg-gradient-to-b from-sky-50 to-emerald-50 border-2 border-emerald-200 rounded-3xl p-4 flex flex-col items-center justify-between gap-2">
+          <div class="text-xs font-black text-slate-500">試穿即時預覽</div>
+          <svg id="wardrobe-preview-svg" viewBox="-46 -54 92 92" class="w-44 h-44"></svg>
           <div class="flex gap-1.5 w-full justify-center">
             <button type="button" onclick="setWardrobeDir('front')" class="px-2 py-1 rounded-lg bg-white border text-xs font-black">正</button>
             <button type="button" onclick="setWardrobeDir('left')" class="px-2 py-1 rounded-lg bg-white border text-xs font-black">左</button>
             <button type="button" onclick="setWardrobeDir('right')" class="px-2 py-1 rounded-lg bg-white border text-xs font-black">右</button>
             <button type="button" onclick="setWardrobeDir('back')" class="px-2 py-1 rounded-lg bg-white border text-xs font-black">背</button>
           </div>
+          <div id="wardrobe-tryon-summary" class="w-full text-center text-xs font-black text-fuchsia-800 bg-fuchsia-50 border border-fuchsia-200 rounded-xl px-2.5 py-1.5">
+            試穿中：無新增花費
+          </div>
+          <div class="w-full flex gap-2">
+            <button type="button" onclick="resetWardrobeDraft()" class="flex-1 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-black">還原</button>
+            <button id="btn-confirm-wardrobe" type="button" onclick="confirmWardrobeOutfit()" class="flex-[1.5] py-2 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-700 text-white text-xs font-black shadow">確認兌換並穿戴</button>
+          </div>
         </div>
 
-        <!-- Categories & Colors -->
         <div class="flex-1 space-y-4">
           <div class="flex flex-wrap gap-2" id="wardrobe-cat-tabs">
             <button type="button" onclick="switchWardrobeCat('hair')" id="wcat-hair" class="px-3 py-1.5 rounded-full text-xs font-black">💇 髮型</button>
@@ -353,11 +357,48 @@
           </div>
 
           <div>
-            <div class="text-xs font-black text-slate-500 mb-1.5">選擇顏色：</div>
+            <div class="text-xs font-black text-slate-500 mb-1.5">選擇顏色（先試穿）：</div>
             <div id="wardrobe-color-swatches" class="flex flex-wrap gap-2"></div>
           </div>
 
           <div id="wardrobe-items-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= GYM MODAL (SWIM / DANCE / LONG JUMP + AFFECTION) ================= -->
+  <div id="gym-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-white rounded-3xl w-full max-w-3xl max-h-[92vh] flex flex-col shadow-2xl border-4 border-cyan-300 overflow-hidden">
+      <div class="px-4 py-3 bg-gradient-to-r from-cyan-500 to-blue-600 text-white flex items-center justify-between">
+        <div>
+          <h2 class="text-base sm:text-lg font-black">🏟️ 校園體育館（跟寵物一起運動加親密度）</h2>
+          <p class="text-xs font-bold opacity-95">
+            目前夥伴：<span id="gym-pet-name">尚未裝備寵物</span> · ❤️ 親密度：<span id="gym-pet-affection">0</span>
+          </p>
+        </div>
+        <button type="button" onclick="stopGymAudioAndClose()" class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 text-white font-black text-lg flex items-center justify-center">✕</button>
+      </div>
+
+      <div class="p-3 bg-cyan-50 border-b border-cyan-200 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap gap-2">
+          <button id="gym-tab-swim" type="button" onclick="switchGymMode('swim')" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-black">🏊 游泳</button>
+          <button id="gym-tab-dance" type="button" onclick="switchGymMode('dance')" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-black">💃 跳舞</button>
+          <button id="gym-tab-jump" type="button" onclick="switchGymMode('jump')" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-black">🏃 跳遠</button>
+        </div>
+        <div id="gym-swim-controls" class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="setSwimStroke('butterfly')" id="stroke-butterfly" class="px-2.5 py-1 rounded-full text-xs font-black">蝶式（預設）</button>
+          <button type="button" onclick="setSwimStroke('freestyle')" id="stroke-freestyle" class="px-2.5 py-1 rounded-full text-xs font-black">自由式</button>
+          <button type="button" onclick="setSwimStroke('breaststroke')" id="stroke-breaststroke" class="px-2.5 py-1 rounded-full text-xs font-black">蛙式</button>
+          <button type="button" onclick="setSwimStroke('backstroke')" id="stroke-backstroke" class="px-2.5 py-1 rounded-full text-xs font-black">仰式</button>
+        </div>
+      </div>
+
+      <div class="p-4 space-y-3 flex-1 overflow-y-auto soft-scroll">
+        <div id="gym-stage" onclick="handleGymStageClick()" class="relative w-full h-72 sm:h-80 rounded-3xl overflow-hidden border-4 border-sky-200 cursor-pointer select-none shadow-inner"></div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div id="gym-status-text" class="text-sm font-black text-slate-700">點選上方項目開始吧！</div>
+          <div id="gym-extra-actions" class="flex gap-2"></div>
         </div>
       </div>
     </div>
@@ -368,8 +409,8 @@
     <div class="bg-white rounded-3xl w-full max-w-2xl max-h-[92vh] flex flex-col shadow-2xl border-4 border-sky-200 overflow-hidden">
       <div class="px-4 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white flex items-center justify-between">
         <div>
-          <h2 id="quiz-title" class="text-base sm:text-lg font-black">📘 社會館挑戰</h2>
-          <p class="text-xs font-bold opacity-90">第 <span id="q-index">1</span> / <span id="q-total">10</span> 題 · <span id="q-topic">社會科</span></p>
+          <h2 id="quiz-title" class="text-base sm:text-lg font-black">社會館挑戰</h2>
+          <p class="text-xs font-bold opacity-90">第 <span id="q-index">1</span> / <span id="q-total">10</span> 題 · <span id="q-topic">社會科</span> · 🔥 連對 <span id="q-streak">0</span>/10</p>
         </div>
         <button type="button" onclick="closeModal('quiz-modal')" class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 text-white font-black text-lg flex items-center justify-center">✕</button>
       </div>
@@ -408,7 +449,7 @@
     <div class="bg-white rounded-3xl w-full max-w-lg shadow-2xl border-4 border-indigo-200 overflow-hidden">
       <div class="px-4 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white flex items-center justify-between">
         <div>
-          <h2 id="subject-menu-title" class="text-base sm:text-lg font-black">📘 社會館</h2>
+          <h2 id="subject-menu-title" class="text-base sm:text-lg font-black">社會館</h2>
           <p class="text-xs font-bold opacity-90">請選擇要挑戰的單元或本科錯題</p>
         </div>
         <button type="button" onclick="closeModal('subject-menu-modal')" class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 text-white font-black text-lg flex items-center justify-center">✕</button>
@@ -514,9 +555,6 @@
   </div>
 
   <script>
-    /* ============================================================
-       0. 預設檔名對應表（KYLIE / FREDDY 各自科目 + 共用備援）
-       ============================================================ */
     const DEFAULT_BANK_FILES = {
       shared: ['questions.js'],
       kylie: [
@@ -575,20 +613,16 @@
 
     function clearBankGlobals() {
       try {
-        window.QUESTION_BANK = undefined;
-        window.QUESTIONS = undefined;
-        window.questions = undefined;
-        window.QUESTION_BANKS = undefined;
+        window.QUESTION_BANK = undefined; window.QUESTIONS = undefined;
+        window.questions = undefined; window.QUESTION_BANKS = undefined;
       } catch (e) {}
     }
 
     function loadSingleScriptSafe(src) {
       return new Promise((resolve) => {
         const s = document.createElement('script');
-        s.src = src + '?v=' + Date.now();
-        s.async = false;
-        s.onload = () => resolve(true);
-        s.onerror = () => resolve(false);
+        s.src = src + '?v=' + Date.now(); s.async = false;
+        s.onload = () => resolve(true); s.onerror = () => resolve(false);
         document.body.appendChild(s);
       });
     }
@@ -597,20 +631,14 @@
       const av = avatar === 'freddy' ? 'freddy' : 'kylie';
       const bySubject = { social: [], science: [], chinese: [], math: [] };
       const summary = [];
-
-      const roleFiles = DEFAULT_BANK_FILES[av] || [];
-      for (const entry of roleFiles) {
+      for (const entry of (DEFAULT_BANK_FILES[av] || [])) {
         clearBankGlobals();
         const ok = await loadSingleScriptSafe(entry.file);
         if (ok) {
           const items = extractArrayFromScope(entry.subject);
-          if (items.length > 0) {
-            bySubject[entry.subject].push(...items);
-            summary.push(`${entry.file}(${items.length})`);
-          }
+          if (items.length > 0) { bySubject[entry.subject].push(...items); summary.push(`${entry.file}(${items.length})`); }
         }
       }
-
       clearBankGlobals();
       const sharedOk = await loadSingleScriptSafe(DEFAULT_BANK_FILES.shared[0]);
       if (sharedOk) {
@@ -619,83 +647,50 @@
           ['social', 'science', 'chinese', 'math'].forEach(sub => {
             if (bySubject[sub].length === 0) {
               const matched = sharedItems.filter(q => (q.subject || 'social') === sub);
-              if (matched.length > 0) {
-                bySubject[sub].push(...matched);
-                summary.push(`questions.js→${sub}(${matched.length})`);
-              }
+              if (matched.length > 0) { bySubject[sub].push(...matched); summary.push(`questions.js→${sub}(${matched.length})`); }
             }
           });
         }
       }
-
-      const combined = [
-        ...bySubject.social,
-        ...bySubject.science,
-        ...bySubject.chinese,
-        ...bySubject.math
-      ];
-
+      const combined = [...bySubject.social, ...bySubject.science, ...bySubject.chinese, ...bySubject.math];
       loadedFileSummary = summary;
-      if (combined.length > 0) {
-        questionBank = combined;
-        return false;
-      }
+      if (combined.length > 0) { questionBank = combined; return false; }
       questionBank = FALLBACK_QUESTIONS.slice();
       return true;
     }
 
-    /* ============================================================
-       2. 資料狀態、備份防洗白與 JSON 匯出／匯入
-       ============================================================ */
     const STORE_KEY = 'dongmen_rpg_v6';
     const ACTIVE_AVATAR_KEY = 'dongmen_rpg_v6_active_avatar';
     const PARENT_PIN = '825982';
     let parentUnlocked = false;
 
-    function getProfileKey(avatar) {
-      return STORE_KEY + '_' + (avatar === 'freddy' ? 'freddy' : 'kylie');
-    }
-    function getBackupKey(avatar) {
-      return getProfileKey(avatar) + '_bak';
-    }
+    function getProfileKey(avatar) { return STORE_KEY + '_' + (avatar === 'freddy' ? 'freddy' : 'kylie'); }
+    function getBackupKey(avatar) { return getProfileKey(avatar) + '_bak'; }
 
     const DEFAULT_STATE = {
-      avatar: 'kylie',
-      normalStars: 0,
-      rainbowStars: 0,
-      ownedPets: [],
-      ownedOutfits: [],
-      equippedPet: null,
-      equippedOutfit: '',
-      petOutfits: {},
+      avatar: 'kylie', normalStars: 0, rainbowStars: 0, masteredIds: [],
+      ownedPets: [], ownedOutfits: [], equippedPet: null, equippedOutfit: '',
+      petOutfits: {}, petAffection: {},
       ownedAvatarItems: ['hair_default', 'hat_none', 'bottom_default', 'bag_none'],
       avatarStyle: {
-        hair: 'hair_default', hairColor: '#3b2416',
-        hat: 'hat_none', hatColor: '#f43f5e',
-        bottom: 'bottom_default', bottomColor: '#7c3aed',
-        bag: 'bag_none', bagColor: '#fb7185'
+        hair: 'hair_default', hairColor: '#3b2416', hat: 'hat_none', hatColor: '#f43f5e',
+        bottom: 'bottom_default', bottomColor: '#7c3aed', bag: 'bag_none', bagColor: '#fb7185'
       },
-      wishes: [],
-      wrongIds: [],
-      wrongBySubject: { social: [], science: [], chinese: [], math: [] },
-      wrongByExam: {},
-      selectedGrade: 'g6a',
-      topicStats: {},
-      soundOn: true
+      wishes: [], wrongIds: [], wrongBySubject: { social: [], science: [], chinese: [], math: [] },
+      wrongByExam: {}, selectedGrade: 'g6a', topicStats: {}, soundOn: true
     };
 
     function sanitizeState(raw) {
       const s = Object.assign({}, DEFAULT_STATE, (raw && typeof raw === 'object') ? raw : {});
       if (s.avatar !== 'kylie' && s.avatar !== 'freddy') s.avatar = 'kylie';
-      s.normalStars = Number.isFinite(Number(s.normalStars)) ? Math.max(0, Number(s.normalStars)) : 0;
-      s.rainbowStars = Number.isFinite(Number(s.rainbowStars)) ? Math.max(0, Number(s.rainbowStars)) : 0;
+      s.normalStars = Math.max(0, Number(s.normalStars) || 0);
+      s.rainbowStars = Math.max(0, Number(s.rainbowStars) || 0);
+      s.masteredIds = Array.isArray(s.masteredIds) ? Array.from(new Set(s.masteredIds)) : [];
       s.ownedPets = Array.isArray(s.ownedPets) ? s.ownedPets : [];
       s.ownedOutfits = Array.isArray(s.ownedOutfits) ? s.ownedOutfits : [];
       s.petOutfits = (s.petOutfits && typeof s.petOutfits === 'object') ? s.petOutfits : {};
-      s.ownedAvatarItems = Array.from(new Set([
-        'hair_default', 'hat_none', 'bottom_default', 'bag_none',
-        ...(Array.isArray(s.ownedAvatarItems) ? s.ownedAvatarItems : [])
-      ]));
+      s.petAffection = (s.petAffection && typeof s.petAffection === 'object') ? s.petAffection : {};
+      s.ownedAvatarItems = Array.from(new Set(['hair_default', 'hat_none', 'bottom_default', 'bag_none', ...(Array.isArray(s.ownedAvatarItems) ? s.ownedAvatarItems : [])]));
       const baseStyle = s.avatar === 'freddy'
         ? { hair: 'hair_short', hairColor: '#2c1d11', hat: 'hat_none', hatColor: '#2563eb', bottom: 'bottom_pants', bottomColor: '#1e3a8a', bag: 'bag_backpack', bagColor: '#f97316' }
         : { hair: 'hair_bob', hairColor: '#3b2416', hat: 'hat_none', hatColor: '#f43f5e', bottom: 'bottom_pleated', bottomColor: '#ec4899', bag: 'bag_tote', bagColor: '#fb7185' };
@@ -703,30 +698,22 @@
       s.wishes = Array.isArray(s.wishes) ? s.wishes : [];
       s.wrongIds = Array.isArray(s.wrongIds) ? s.wrongIds : [];
       const wb = (s.wrongBySubject && typeof s.wrongBySubject === 'object') ? s.wrongBySubject : {};
-      s.wrongBySubject = {
-        social: Array.isArray(wb.social) ? wb.social : [],
-        science: Array.isArray(wb.science) ? wb.science : [],
-        chinese: Array.isArray(wb.chinese) ? wb.chinese : [],
-        math: Array.isArray(wb.math) ? wb.math : []
-      };
+      s.wrongBySubject = { social: wb.social || [], science: wb.science || [], chinese: wb.chinese || [], math: wb.math || [] };
       s.wrongByExam = (s.wrongByExam && typeof s.wrongByExam === 'object') ? s.wrongByExam : {};
       if (!['g4a','g4b','g5a','g5b','g6a','g6b'].includes(s.selectedGrade)) s.selectedGrade = 'g6a';
       s.topicStats = (s.topicStats && typeof s.topicStats === 'object') ? s.topicStats : {};
       s.soundOn = typeof s.soundOn === 'boolean' ? s.soundOn : true;
       if (!s.equippedPet || !s.ownedPets.includes(s.equippedPet)) s.equippedPet = null;
-      if (typeof s.equippedOutfit !== 'string') s.equippedOutfit = '';
-      if (s.equippedPet && !s.petOutfits[s.equippedPet] && s.equippedOutfit) {
-        s.petOutfits[s.equippedPet] = s.equippedOutfit;
-      }
       return s;
     }
 
-    function getPetOutfit(petId) {
-      if (!petId) return '';
-      if (state.petOutfits && typeof state.petOutfits[petId] === 'string') return state.petOutfits[petId];
-      return state.equippedOutfit || '';
+    function getPetOutfit(petId) { return petId && state.petOutfits?.[petId] ? state.petOutfits[petId] : (state.equippedOutfit || ''); }
+    function getPetAffection(petId) { return petId ? Math.max(0, Number(state.petAffection?.[petId] || 0)) : 0; }
+    function addPetAffection(petId, delta) {
+      if (!petId) return 0;
+      const next = Math.min(999, getPetAffection(petId) + delta);
+      state.petAffection[petId] = next; saveState(); syncGymHud(); return next;
     }
-
     function getWrongCountTotal() {
       const wb = state.wrongBySubject || {};
       return (wb.social?.length || 0) + (wb.science?.length || 0) + (wb.chinese?.length || 0) + (wb.math?.length || 0);
@@ -734,24 +721,12 @@
 
     function loadState(targetAvatar) {
       try {
-        const av = targetAvatar === 'freddy' || targetAvatar === 'kylie'
-          ? targetAvatar
-          : (localStorage.getItem(ACTIVE_AVATAR_KEY) === 'freddy' ? 'freddy' : 'kylie');
-        const profileKey = getProfileKey(av);
-        const backupKey = getBackupKey(av);
-        let text = localStorage.getItem(profileKey);
-        if (!text) text = localStorage.getItem(backupKey);
-        if (!text && av === 'kylie') {
-          const legacy = localStorage.getItem(STORE_KEY);
-          if (legacy) text = legacy;
-        }
+        const av = targetAvatar === 'freddy' || targetAvatar === 'kylie' ? targetAvatar : (localStorage.getItem(ACTIVE_AVATAR_KEY) === 'freddy' ? 'freddy' : 'kylie');
+        let text = localStorage.getItem(getProfileKey(av)) || localStorage.getItem(getBackupKey(av));
+        if (!text && av === 'kylie') text = localStorage.getItem(STORE_KEY);
         if (!text) return sanitizeState(Object.assign({}, DEFAULT_STATE, { avatar: av }));
-        const parsed = sanitizeState(JSON.parse(text));
-        parsed.avatar = av;
-        return parsed;
-      } catch (e) {
-        return sanitizeState(Object.assign({}, DEFAULT_STATE, { avatar: targetAvatar === 'freddy' ? 'freddy' : 'kylie' }));
-      }
+        const parsed = sanitizeState(JSON.parse(text)); parsed.avatar = av; return parsed;
+      } catch (e) { return sanitizeState(Object.assign({}, DEFAULT_STATE, { avatar: targetAvatar === 'freddy' ? 'freddy' : 'kylie' })); }
     }
 
     let state = sanitizeState(DEFAULT_STATE);
@@ -771,26 +746,15 @@
         const data = {};
         for (let i = 0; i < localStorage.length; i++) {
           const k = localStorage.key(i);
-          if (k && k.startsWith('dongmen_rpg_v6')) {
-            data[k] = localStorage.getItem(k);
-          }
+          if (k && k.startsWith('dongmen_rpg_v6')) data[k] = localStorage.getItem(k);
         }
         const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
-        const stamp = new Date().toISOString().slice(0, 10);
-        a.href = url;
-        a.download = `dongmen_rpg_backup_${stamp}.json`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(url);
-        sfxWin();
-        showToast('💾 已匯出存檔 JSON！');
-      } catch (e) {
-        sfxWrong();
-        showToast('❌ 匯出失敗，請稍後再試');
-      }
+        a.href = url; a.download = `dongmen_rpg_backup_${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+        sfxWin(); showToast('💾 已匯出存檔 JSON！');
+      } catch (e) { sfxWrong(); showToast('❌ 匯出失敗'); }
     }
 
     function importAllRpgBackup(file) {
@@ -799,169 +763,90 @@
       reader.onload = () => {
         try {
           const data = JSON.parse(reader.result);
-          if (!data || typeof data !== 'object') throw new Error('格式不符');
           let count = 0;
-          Object.keys(data).forEach(k => {
-            if (k.startsWith('dongmen_rpg_v6') && typeof data[k] === 'string') {
-              localStorage.setItem(k, data[k]);
-              count++;
-            }
-          });
-          sfxWin();
-          showToast(`✅ 已還原 ${count} 筆存檔，即將重整`);
-          setTimeout(() => location.reload(), 650);
-        } catch (e) {
-          sfxWrong();
-          showToast('❌ 檔案格式錯誤，無法匯入');
-        }
+          Object.keys(data).forEach(k => { if (k.startsWith('dongmen_rpg_v6') && typeof data[k] === 'string') { localStorage.setItem(k, data[k]); count++; } });
+          sfxWin(); showToast(`✅ 已還原 ${count} 筆存檔`); setTimeout(() => location.reload(), 650);
+        } catch (e) { sfxWrong(); showToast('❌ 匯入失敗'); }
       };
       reader.readAsText(file);
     }
 
-    /* ============================================================
-       3. Web Audio API 音效升級（含輕量走路腳步聲）
-       ============================================================ */
     let audioCtx = null;
     function getAudioCtx() {
       try {
-        if (!audioCtx) {
-          const AC = window.AudioContext || window.webkitAudioContext;
-          if (AC) audioCtx = new AC();
-        }
+        if (!audioCtx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) audioCtx = new AC(); }
         if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
       } catch (e) {}
       return audioCtx;
     }
+    document.addEventListener('pointerdown', () => { getAudioCtx(); }, { passive: true });
 
-    function playTone(freq, dur, type = 'triangle', delay = 0, vol = 0.24) {
+    function playTone(freq, dur, type = 'triangle', delay = 0, vol = 0.55) {
       if (!state.soundOn) return;
       try {
-        const ctx = getAudioCtx();
-        if (!ctx) return;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+        const ctx = getAudioCtx(); if (!ctx) return;
+        const osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.type = type; osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
         gain.gain.setValueAtTime(0.001, ctx.currentTime + delay);
-        gain.gain.linearRampToValueAtTime(vol, ctx.currentTime + delay + 0.015);
+        gain.gain.linearRampToValueAtTime(Math.min(0.95, vol * 1.85), ctx.currentTime + delay + 0.015);
         gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + dur);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(ctx.currentTime + delay);
-        osc.stop(ctx.currentTime + delay + dur + 0.02);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay); osc.stop(ctx.currentTime + delay + dur + 0.02);
       } catch (e) {}
     }
 
-    function sfxCorrect() {
-      playTone(523.25, 0.14, 'triangle', 0, 0.28);
-      playTone(659.25, 0.14, 'triangle', 0.07, 0.28);
-      playTone(783.99, 0.16, 'triangle', 0.14, 0.30);
-      playTone(1046.5, 0.28, 'sine', 0.21, 0.26);
-    }
-
-    function sfxWrong() {
-      playTone(293.66, 0.18, 'sawtooth', 0, 0.18);
-      playTone(220.0, 0.28, 'triangle', 0.13, 0.26);
-    }
-
-    function sfxWin() {
-      const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
-      notes.forEach((f, i) => {
-        playTone(f, 0.22, 'triangle', i * 0.08, 0.28);
-        playTone(f * 0.5, 0.24, 'sine', i * 0.08, 0.16);
-      });
-    }
-
-    function sfxStep() {
-      playTone(440, 0.05, 'triangle', 0, 0.10);
-    }
-
+    function sfxCorrect() { playTone(523.25, 0.14, 'triangle', 0, 0.45); playTone(659.25, 0.14, 'triangle', 0.07, 0.45); playTone(783.99, 0.16, 'triangle', 0.14, 0.48); playTone(1046.5, 0.28, 'sine', 0.21, 0.44); }
+    function sfxWrong() { playTone(293.66, 0.18, 'sawtooth', 0, 0.34); playTone(220.0, 0.28, 'triangle', 0.13, 0.44); }
+    function sfxWin() { [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => { playTone(f, 0.22, 'triangle', i * 0.08, 0.45); }); }
+    function sfxStep() { playTone(440, 0.05, 'triangle', 0, 0.22); }
     let walkStepToggle = false;
-    function sfxWalkTick() {
-      walkStepToggle = !walkStepToggle;
-      playTone(walkStepToggle ? 310 : 350, 0.045, 'triangle', 0, 0.065);
-    }
-
-    function toggleSound() {
-      state.soundOn = !state.soundOn;
-      saveState();
-      if (state.soundOn) sfxCorrect();
-      showToast(state.soundOn ? '🔊 已開啟強化音效' : '🔇 已靜音');
-    }
+    function sfxWalkTick() { walkStepToggle = !walkStepToggle; playTone(walkStepToggle ? 310 : 350, 0.045, 'triangle', 0, 0.18); }
+    function toggleSound() { state.soundOn = !state.soundOn; saveState(); if (state.soundOn) sfxCorrect(); showToast(state.soundOn ? '🔊 已開啟音效' : '🔇 已靜音'); }
 
     function showToast(msg) {
-      try {
-        const el = document.getElementById('toast-box');
-        if (!el) return;
-        el.textContent = msg;
-        el.classList.add('show');
-        clearTimeout(showToast._t);
-        showToast._t = setTimeout(() => el.classList.remove('show'), 2300);
-      } catch (e) {}
+      const el = document.getElementById('toast-box'); if (!el) return;
+      el.textContent = msg; el.classList.add('show');
+      clearTimeout(showToast._t); showToast._t = setTimeout(() => el.classList.remove('show'), 2400);
     }
 
     function launchConfetti() {
-      try {
-        const canvas = document.getElementById('confetti-canvas');
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-        const colors = ['#f43f5e', '#facc15', '#34d399', '#38bdf8', '#a855f7', '#fb923c'];
-        const pieces = Array.from({ length: 70 }, () => ({
-          x: Math.random() * canvas.width,
-          y: -10 - Math.random() * 120,
-          w: 7 + Math.random() * 6,
-          h: 5 + Math.random() * 5,
-          c: colors[Math.floor(Math.random() * colors.length)],
-          vx: (Math.random() - 0.5) * 3.5,
-          vy: 3 + Math.random() * 3.8,
-          rot: Math.random() * Math.PI
-        }));
-        let frames = 0;
-        function tick() {
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-          pieces.forEach(p => {
-            p.x += p.vx; p.y += p.vy; p.rot += 0.08;
-            ctx.save();
-            ctx.translate(p.x, p.y);
-            ctx.rotate(p.rot);
-            ctx.fillStyle = p.c;
-            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-            ctx.restore();
-          });
-          frames++;
-          if (frames < 85) requestAnimationFrame(tick);
-          else ctx.clearRect(0, 0, canvas.width, canvas.height);
-        }
-        requestAnimationFrame(tick);
-      } catch (e) {}
+      const canvas = document.getElementById('confetti-canvas'); if (!canvas) return;
+      const ctx = canvas.getContext('2d'); canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+      const colors = ['#f43f5e', '#facc15', '#34d399', '#38bdf8', '#a855f7', '#fb923c'];
+      const pieces = Array.from({ length: 70 }, () => ({
+        x: Math.random() * canvas.width, y: -10 - Math.random() * 120, w: 7 + Math.random() * 6, h: 5 + Math.random() * 5,
+        c: colors[Math.floor(Math.random() * colors.length)], vx: (Math.random() - 0.5) * 3.5, vy: 3 + Math.random() * 3.8, rot: Math.random() * Math.PI
+      }));
+      let frames = 0;
+      function tick() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => { p.x += p.vx; p.y += p.vy; p.rot += 0.08; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore(); });
+        frames++; if (frames < 85) requestAnimationFrame(tick); else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      requestAnimationFrame(tick);
     }
 
-    /* ============================================================
-       4. 寵物（一般 100 / 稀有 200）與四向頭身＋12 種全寵物配件
-       ============================================================ */
     const PETS = [
-      { id: 'calico_cat', name: '三花貓', cost: 100, rare: false, body: '#ffffff', paw: '#475569', cheer: '喵～三花好運跟著你！' },
+      { id: 'calico_cat', name: '三花貓', cost: 100, rare: false, body: '#fffaf2', paw: '#475569', cheer: '喵～三花好運跟著你！' },
       { id: 'black_cat', name: '小黑貓', cost: 100, rare: false, body: '#1e293b', paw: '#0f172a', cheer: '喵嗚！黑貓夜行最專心～' },
       { id: 'white_cat', name: '小白貓', cost: 100, rare: false, body: '#ffffff', paw: '#94a3b8', cheer: '喵～白泡泡細看每一題！' },
-      { id: 'calico_dog', name: '三花狗', cost: 100, rare: false, body: '#ffffff', paw: '#78350f', cheer: '汪！三花汪汪陪你衝刺！' },
+      { id: 'calico_dog', name: '三花狗', cost: 100, rare: false, body: '#fffaf2', paw: '#78350f', cheer: '汪！三花汪汪陪你衝刺！' },
       { id: 'black_dog', name: '小黑狗', cost: 100, rare: false, body: '#1e293b', paw: '#0f172a', cheer: '汪汪！我幫你顧好錯題本！' },
       { id: 'white_dog', name: '小白狗', cost: 100, rare: false, body: '#ffffff', paw: '#94a3b8', cheer: '汪～小白陪你一步步答對！' },
-      { id: 'bunny', name: '兔子', cost: 100, rare: false, body: '#ffffff', paw: '#94a3b8', cheer: '蹦蹦跳跳，這題一定行！' },
+      { id: 'bunny', name: '兔子', cost: 100, rare: false, body: '#fff8fb', paw: '#f472b6', cheer: '蹦蹦跳跳，這題一定行！' },
       { id: 'frog', name: '青蛙', cost: 100, rare: false, body: '#4ade80', paw: '#15803d', cheer: '呱呱！冷靜思考就對了～' },
       { id: 'shiba', name: '小柴犬', cost: 100, rare: false, body: '#f0ad5e', paw: '#7c4a12', cheer: '汪汪！我們一起把這題拿下～' },
-      { id: 'cat', name: '小橘貓', cost: 100, rare: false, body: '#fdba74', paw: '#9a3412', cheer: '喵嗚～慢慢看題目，你超聰明的！' },
+      { id: 'cat', name: '小橘貓', cost: 100, rare: false, body: '#fb923c', paw: '#9a3412', cheer: '喵嗚～慢慢看題目，你超聰明的！' },
       { id: 'capy', name: '水豚君', cost: 100, rare: false, body: '#b08968', paw: '#5c4033', cheer: '放輕鬆～深呼吸一定答得對！' },
-      { id: 'bear', name: '角落生物', cost: 100, rare: false, body: '#ffffff', paw: '#94a3b8', cheer: '我在角落默默幫你加油喔～' },
-      { id: 'chiikawa', name: '吉伊卡哇', cost: 200, rare: true, body: '#ffffff', paw: '#64748b', cheer: '哇！一起努力吧！（舉旗）' },
+      { id: 'bear', name: '角落生物', cost: 100, rare: false, body: '#f8fafc', paw: '#94a3b8', cheer: '我在角落默默幫你加油喔～' },
+      { id: 'chiikawa', name: '吉伊卡哇', cost: 200, rare: true, body: '#ffffff', paw: '#64748b', cheer: '哇！一起努力吧！' },
       { id: 'hachiware', name: '小八貓', cost: 200, rare: true, body: '#ffffff', paw: '#1d4ed8', cheer: '沒問題的！一定會變好的～' },
       { id: 'usagi', name: '烏薩奇', cost: 200, rare: true, body: '#fef08a', paw: '#a16207', cheer: '呀哈！烏拉拉～答對啦！' },
       { id: 'gengar', name: '耿鬼', cost: 200, rare: true, body: '#9333ea', paw: '#3b0764', cheer: '嘻嘻嘻～把粗心都嚇跑吧！' },
-      { id: 'pika', name: '皮卡丘', cost: 200, rare: true, body: '#fde047', paw: '#a16207', cheer: '皮卡皮卡！十萬伏特好運加持！' },
+      { id: 'pika', name: '皮卡丘', cost: 200, rare: true, body: '#fde047', paw: '#a16207', cheer: '皮卡皮卡！好運加持！' },
       { id: 'snorlax', name: '卡比獸', cost: 200, rare: true, body: '#38bdf8', paw: '#0f766e', cheer: '呼～吃飽飽，腦袋超清醒！' },
       { id: 'eevee', name: '伊布', cost: 200, rare: true, body: '#d97706', paw: '#78350f', cheer: '布伊！無限進化潛力全開！' },
-      { id: 'squirtle', name: '傑尼龜', cost: 200, rare: true, body: '#38bdf8', paw: '#78350f', cheer: '傑尼傑尼！水槍澆熄緊張！' },
+      { id: 'squirtle', name: '傑尼龜', cost: 200, rare: true, body: '#38bdf8', paw: '#78350f', cheer: '傑尼傑尼！冷靜作答！' },
       { id: 'charmander', name: '小火龍', cost: 200, rare: true, body: '#fb923c', paw: '#c2410c', cheer: '吼～尾巴火焰燃燒起來了！' },
       { id: 'bulbasaur', name: '妙蛙種子', cost: 200, rare: true, body: '#4ade80', paw: '#15803d', cheer: '種子種子！穩紮穩打最厲害！' },
       { id: 'ditto', name: '百變怪', cost: 200, rare: true, body: '#f0abfc', paw: '#a21caf', cheer: '變身！什麼題型都難不倒！' }
@@ -976,90 +861,185 @@
       { id: 'crown', name: '勇者皇冠', cost: 100 }, { id: 'bib', name: '吃貨圍兜兜', cost: 100 }
     ];
 
-    function renderPetBodyBase(petObj, dir) {
-      const bodyColor = petObj?.body || '#f0ad5e';
-      const pawColor = petObj?.paw || '#7c4a12';
-      const sideOffset = dir === 'left' ? -3 : (dir === 'right' ? 3 : 0);
-      const tail = dir === 'back'
-        ? `<path d="M${32 + sideOffset},49 Q${32 + sideOffset * 2},59 ${40 + sideOffset},55" fill="none" stroke="${pawColor}" stroke-width="3.5" stroke-linecap="round"/>`
-        : `<ellipse cx="${32 + sideOffset}" cy="58" rx="11" ry="2.6" fill="#14532d" opacity="0.2"/>`;
-      return `${tail}<rect x="${22 + sideOffset}" y="48" width="6.5" height="8" rx="3.2" fill="${pawColor}"/><rect x="${35.5 + sideOffset}" y="48" width="6.5" height="8" rx="3.2" fill="${pawColor}"/><rect x="${20 + sideOffset}" y="38" width="24" height="14.5" rx="9" fill="${bodyColor}" stroke="${pawColor}" stroke-width="2"/>${dir === 'back' ? `<rect x="${26 + sideOffset}" y="40" width="12" height="9" rx="3.5" fill="#f97316" opacity="0.88"/>` : ''}`;
+    function renderPetBodyBase(petObj, dir, walkPhase = 0) {
+      const id = petObj?.id || '';
+      const bodyColor = petObj?.body || '#f0ad5e', pawColor = petObj?.paw || '#7c4a12';
+      const s = Math.sin(walkPhase), bob = walkPhase ? -Math.abs(s) * 2.8 : 0, sideOffset = dir === 'left' ? -3 : (dir === 'right' ? 3 : 0);
+      let patch = '';
+      if (id === 'calico_cat' || id === 'calico_dog') patch = `<ellipse cx="${26 + sideOffset}" cy="46" rx="5.5" ry="4" fill="#fb923c"/><circle cx="${38 + sideOffset}" cy="48" r="3.8" fill="#1e293b"/>`;
+      else if (id === 'cat') patch = `<path d="M${25 + sideOffset},42 L${28 + sideOffset},47 L${31 + sideOffset},42 Z" fill="#c2410c"/>`;
+      else if (id === 'shiba') patch = `<ellipse cx="${32 + sideOffset}" cy="47" rx="7" ry="4.5" fill="#fef3c7"/>`;
+      const tail = dir === 'back' ? `<path d="M${32 + sideOffset},49 Q${32 + sideOffset + s * 6},59 ${40 + sideOffset},55" fill="none" stroke="${pawColor}" stroke-width="3.6" stroke-linecap="round"/>` : `<ellipse cx="${32 + sideOffset}" cy="58" rx="11" ry="2.6" fill="#14532d" opacity="0.22"/>`;
+      return `${tail}<rect x="${22 + sideOffset}" y="48" width="6.5" height="8" rx="3.2" fill="${pawColor}"/><rect x="${35.5 + sideOffset}" y="48" width="6.5" height="8" rx="3.2" fill="${pawColor}"/><g transform="translate(0, ${bob.toFixed(2)})"><rect x="${20 + sideOffset}" y="38" width="24" height="14.5" rx="9" fill="${bodyColor}" stroke="${pawColor}" stroke-width="2"/>${patch}</g>`;
     }
 
     function renderPetHeadFront(petId) {
       switch (petId) {
-        case 'calico_cat': return `<polygon points="16,25 13,9 27,19" fill="#f8fafc" stroke="#475569" stroke-width="2"/><polygon points="48,25 51,9 37,19" fill="#f97316" stroke="#9a3412" stroke-width="2"/><circle cx="32" cy="29" r="15.5" fill="#ffffff" stroke="#475569" stroke-width="2"/><path d="M32,13.5 A15.5,15.5 0 0 1 47.5,29 L34,29 Z" fill="#fb923c"/><circle cx="26" cy="28" r="2.3" fill="#1e293b"/><circle cx="38" cy="28" r="2.3" fill="#1e293b"/><path d="M29,33 Q32,36 35,33" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/>`;
-        case 'black_cat': return `<polygon points="16,25 13,9 27,19" fill="#1e293b" stroke="#0f172a" stroke-width="2"/><polygon points="48,25 51,9 37,19" fill="#1e293b" stroke="#0f172a" stroke-width="2"/><circle cx="32" cy="29" r="15.5" fill="#334155" stroke="#0f172a" stroke-width="2"/><circle cx="26" cy="28" r="2.5" fill="#facc15"/><circle cx="38" cy="28" r="2.5" fill="#facc15"/><circle cx="26" cy="28" r="1.2" fill="#0f172a"/><circle cx="38" cy="28" r="1.2" fill="#0f172a"/>`;
-        case 'white_cat': return `<polygon points="16,25 13,9 27,19" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><polygon points="48,25 51,9 37,19" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><circle cx="32" cy="29" r="15.5" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><circle cx="26" cy="28" r="2.4" fill="#0ea5e9"/><circle cx="38" cy="28" r="2.4" fill="#0ea5e9"/><circle cx="21" cy="33" r="2.6" fill="#fda4af" opacity="0.7"/><circle cx="43" cy="33" r="2.6" fill="#fda4af" opacity="0.7"/>`;
-        case 'calico_dog': return `<ellipse cx="16" cy="30" rx="6" ry="10.5" fill="#78350f"/><ellipse cx="48" cy="30" rx="6" ry="10.5" fill="#f97316"/><circle cx="32" cy="29" r="15" fill="#ffffff" stroke="#475569" stroke-width="2"/><circle cx="26" cy="28" r="2.3" fill="#1e293b"/><circle cx="38" cy="28" r="2.3" fill="#1e293b"/><circle cx="32" cy="33" r="2.2" fill="#1e293b"/>`;
-        case 'black_dog': return `<ellipse cx="16" cy="30" rx="6" ry="10.5" fill="#0f172a"/><ellipse cx="48" cy="30" rx="6" ry="10.5" fill="#0f172a"/><circle cx="32" cy="29" r="15" fill="#334155" stroke="#0f172a" stroke-width="2"/><circle cx="26" cy="28" r="2.3" fill="#ffffff"/><circle cx="38" cy="28" r="2.3" fill="#ffffff"/><circle cx="32" cy="33" r="2.2" fill="#0f172a"/>`;
-        case 'white_dog': return `<ellipse cx="16" cy="30" rx="6" ry="10.5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.8"/><ellipse cx="48" cy="30" rx="6" ry="10.5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.8"/><circle cx="32" cy="29" r="15" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><circle cx="26" cy="28" r="2.3" fill="#1e293b"/><circle cx="38" cy="28" r="2.3" fill="#1e293b"/><circle cx="32" cy="33" r="2.2" fill="#334155"/>`;
-        case 'bunny': return `<ellipse cx="24" cy="13" rx="4.8" ry="11.5" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><ellipse cx="40" cy="13" rx="4.8" ry="11.5" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><circle cx="32" cy="30" r="14.5" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><circle cx="26" cy="29" r="2.2" fill="#1e293b"/><circle cx="38" cy="29" r="2.2" fill="#1e293b"/><circle cx="32" cy="33" r="2" fill="#fb7185"/>`;
-        case 'frog': return `<circle cx="22" cy="17" r="6.5" fill="#4ade80" stroke="#15803d" stroke-width="2"/><circle cx="42" cy="17" r="6.5" fill="#4ade80" stroke="#15803d" stroke-width="2"/><circle cx="22" cy="17" r="2.8" fill="#1e293b"/><circle cx="42" cy="17" r="2.8" fill="#1e293b"/><ellipse cx="32" cy="30" rx="18" ry="12.5" fill="#4ade80" stroke="#15803d" stroke-width="2"/>`;
-        case 'shiba': return `<polygon points="16,27 12,11 26,19" fill="#e59a47" stroke="#7c4a12" stroke-width="2"/><polygon points="48,27 52,11 38,19" fill="#e59a47" stroke="#7c4a12" stroke-width="2"/><circle cx="32" cy="29" r="15.5" fill="#f0ad5e" stroke="#7c4a12" stroke-width="2"/><ellipse cx="32" cy="34" rx="10.5" ry="7.5" fill="#fef3c7"/><circle cx="26" cy="27" r="2.3" fill="#1e293b"/><circle cx="38" cy="27" r="2.3" fill="#1e293b"/>`;
-        case 'cat': return `<polygon points="16,25 14,9 27,19" fill="#fb923c" stroke="#9a3412" stroke-width="2"/><polygon points="48,25 50,9 37,19" fill="#fb923c" stroke="#9a3412" stroke-width="2"/><circle cx="32" cy="29" r="15.5" fill="#fdba74" stroke="#9a3412" stroke-width="2"/><circle cx="26" cy="28" r="2.3" fill="#1e293b"/><circle cx="38" cy="28" r="2.3" fill="#1e293b"/>`;
-        case 'capy': return `<circle cx="19" cy="17" r="4.8" fill="#9c6f44"/><circle cx="45" cy="17" r="4.8" fill="#9c6f44"/><ellipse cx="32" cy="29" rx="17" ry="13.5" fill="#b08968" stroke="#5c4033" stroke-width="2"/><circle cx="32" cy="15" r="4.2" fill="#fb923c"/>`;
-        case 'bear': return `<circle cx="19" cy="18" r="5.8" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/><circle cx="45" cy="18" r="5.8" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/><circle cx="32" cy="30" r="16" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><circle cx="25" cy="29" r="2.2" fill="#334155"/><circle cx="39" cy="29" r="2.2" fill="#334155"/>`;
-        case 'chiikawa': return `<circle cx="17" cy="22" r="6.5" fill="#ffffff" stroke="#64748b" stroke-width="2"/><circle cx="47" cy="22" r="6.5" fill="#ffffff" stroke="#64748b" stroke-width="2"/><ellipse cx="32" cy="31" rx="17" ry="14.5" fill="#ffffff" stroke="#64748b" stroke-width="2"/><circle cx="25" cy="30" r="2.2" fill="#1e293b"/><circle cx="39" cy="30" r="2.2" fill="#1e293b"/>`;
-        case 'hachiware': return `<polygon points="16,23 14,10 27,19" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2"/><polygon points="48,23 50,10 37,19" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2"/><ellipse cx="32" cy="31" rx="17" ry="14.5" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/><circle cx="25" cy="30" r="2.2" fill="#1e293b"/><circle cx="39" cy="30" r="2.2" fill="#1e293b"/>`;
-        case 'usagi': return `<ellipse cx="23" cy="13" rx="4.2" ry="11" fill="#fde047" stroke="#a16207" stroke-width="2"/><ellipse cx="41" cy="13" rx="4.2" ry="11" fill="#fde047" stroke="#a16207" stroke-width="2"/><ellipse cx="32" cy="31" rx="16.5" ry="14" fill="#fef08a" stroke="#a16207" stroke-width="2"/><circle cx="25" cy="30" r="2.2" fill="#1e293b"/><circle cx="39" cy="30" r="2.2" fill="#1e293b"/>`;
-        case 'gengar': return `<polygon points="15,22 11,7 27,17" fill="#7e22ce"/><polygon points="49,22 53,7 37,17" fill="#7e22ce"/><ellipse cx="32" cy="30" rx="18" ry="15" fill="#9333ea" stroke="#3b0764" stroke-width="2"/><polygon points="22,26 28,29 23,31" fill="#ef4444"/><polygon points="42,26 36,29 41,31" fill="#ef4444"/>`;
-        case 'pika': return `<polygon points="18,21 10,6 26,17" fill="#facc15"/><polygon points="46,21 54,6 38,17" fill="#facc15"/><circle cx="32" cy="29" r="14.5" fill="#fde047" stroke="#a16207" stroke-width="2"/><circle cx="26" cy="28" r="2.3" fill="#1e293b"/><circle cx="38" cy="28" r="2.3" fill="#1e293b"/><circle cx="20" cy="33" r="3" fill="#ef4444"/><circle cx="44" cy="33" r="3" fill="#ef4444"/>`;
-        case 'snorlax': return `<circle cx="32" cy="28" r="12.5" fill="#38bdf8" stroke="#0f766e" stroke-width="2"/><path d="M25,28 Q27.5,26 30,28 M34,28 Q36.5,26 39,28" fill="none" stroke="#1e293b" stroke-width="1.8"/>`;
-        case 'eevee': return `<circle cx="32" cy="30" r="14" fill="#d97706" stroke="#78350f" stroke-width="2"/><circle cx="26" cy="28" r="2.2" fill="#1e293b"/><circle cx="38" cy="28" r="2.2" fill="#1e293b"/>`;
-        case 'squirtle': return `<circle cx="32" cy="30" r="14.5" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/><circle cx="26" cy="29" r="2.4" fill="#1e293b"/><circle cx="38" cy="29" r="2.4" fill="#1e293b"/>`;
-        case 'charmander': return `<circle cx="32" cy="29" r="14" fill="#fb923c" stroke="#c2410c" stroke-width="2"/><circle cx="26" cy="28" r="2.3" fill="#1e293b"/><circle cx="38" cy="28" r="2.3" fill="#1e293b"/>`;
-        case 'bulbasaur': return `<path d="M17,27 Q32,8 47,27 Z" fill="#22c55e"/><ellipse cx="32" cy="33" rx="16" ry="11" fill="#4ade80" stroke="#15803d" stroke-width="2"/>`;
-        default: return `<ellipse cx="32" cy="31" rx="16.5" ry="14" fill="#f0abfc" stroke="#a21caf" stroke-width="2"/><circle cx="25" cy="30" r="2" fill="#3b0764"/><circle cx="39" cy="30" r="2" fill="#3b0764"/>`;
+        case 'calico_cat':
+          return `<polygon points="18,22 14,10 27,18" fill="#fb923c" stroke="#475569" stroke-width="1.8"/><polygon points="46,22 50,10 37,18" fill="#1e293b" stroke="#0f172a" stroke-width="1.8"/>
+            <circle cx="32" cy="29" r="15" fill="#fffaf2" stroke="#475569" stroke-width="2"/>
+            <ellipse cx="22" cy="24" rx="5.5" ry="4.5" fill="#fb923c"/><ellipse cx="42" cy="34" rx="5.5" ry="4" fill="#1e293b"/>
+            <circle cx="26" cy="28" r="2.2" fill="#1e293b"/><circle cx="38" cy="28" r="2.2" fill="#1e293b"/>
+            <polygon points="30.5,31.5 33.5,31.5 32,33.5" fill="#fb7185"/>
+            <path d="M28.5,34.5 Q32,38 35.5,34.5" fill="none" stroke="#475569" stroke-width="1.7" stroke-linecap="round"/>`;
+        case 'calico_dog':
+          return `<ellipse cx="17" cy="31" rx="5" ry="9" fill="#fb923c" stroke="#78350f" stroke-width="1.7"/><ellipse cx="47" cy="31" rx="5" ry="9" fill="#1e293b" stroke="#0f172a" stroke-width="1.7"/>
+            <circle cx="32" cy="29" r="14.5" fill="#fffaf2" stroke="#78350f" stroke-width="2"/>
+            <circle cx="26" cy="28" r="2.2" fill="#1e293b"/><circle cx="38" cy="28" r="2.2" fill="#1e293b"/>
+            <circle cx="32" cy="32.5" r="2.2" fill="#1e293b"/><path d="M28,35.5 Q32,39 36,35.5" fill="none" stroke="#78350f" stroke-width="1.8" stroke-linecap="round"/>`;
+        case 'black_cat': case 'white_cat': case 'cat': {
+          const fill = petId === 'black_cat' ? '#1e293b' : (petId === 'white_cat' ? '#ffffff' : '#fb923c');
+          const stroke = petId === 'black_cat' ? '#0f172a' : (petId === 'white_cat' ? '#64748b' : '#9a3412');
+          const eye = petId === 'black_cat' ? '#fde047' : '#1e293b';
+          return `<polygon points="18,22 14,10 27,18" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/><polygon points="46,22 50,10 37,18" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/>
+            <circle cx="32" cy="29" r="15" fill="${fill}" stroke="${stroke}" stroke-width="2"/>
+            <circle cx="26" cy="28" r="2.2" fill="${eye}"/><circle cx="38" cy="28" r="2.2" fill="${eye}"/>
+            <polygon points="30.5,31.5 33.5,31.5 32,33.5" fill="#fb7185"/>
+            <path d="M28.5,34.5 Q32,38 35.5,34.5" fill="none" stroke="${petId === 'black_cat' ? '#fde047' : stroke}" stroke-width="1.7" stroke-linecap="round"/>`;
+        }
+        case 'black_dog':
+          return `<polygon points="19,21 16,12 27,18" fill="#1e293b" stroke="#0f172a" stroke-width="1.8"/><polygon points="45,21 48,12 37,18" fill="#1e293b" stroke="#0f172a" stroke-width="1.8"/>
+            <circle cx="32" cy="29" r="14.5" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+            <circle cx="26" cy="28" r="3.4" fill="#ffffff"/><circle cx="38" cy="28" r="3.4" fill="#ffffff"/>
+            <circle cx="26" cy="28" r="1.7" fill="#0f172a"/><circle cx="38" cy="28" r="1.7" fill="#0f172a"/>
+            <circle cx="25.2" cy="27.2" r="0.8" fill="#ffffff"/><circle cx="37.2" cy="27.2" r="0.8" fill="#ffffff"/>
+            <circle cx="32" cy="32.5" r="2.2" fill="#e2e8f0"/>
+            <path d="M28.5,35.5 Q32,38.5 35.5,35.5" fill="none" stroke="#e2e8f0" stroke-width="1.8" stroke-linecap="round"/>`;
+        case 'white_dog': case 'shiba': {
+          const fill = petId === 'white_dog' ? '#ffffff' : '#f0ad5e';
+          const stroke = petId === 'white_dog' ? '#64748b' : '#7c4a12';
+          return `<polygon points="19,21 16,12 27,18" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/><polygon points="45,21 48,12 37,18" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/>
+            <circle cx="32" cy="29" r="14.5" fill="${fill}" stroke="${stroke}" stroke-width="2"/>
+            ${petId === 'shiba' ? `<ellipse cx="32" cy="35" rx="7.5" ry="4.8" fill="#fef3c7"/>` : ''}
+            <circle cx="26" cy="28" r="2.2" fill="#1e293b"/><circle cx="38" cy="28" r="2.2" fill="#1e293b"/>
+            <circle cx="32" cy="32.5" r="2.2" fill="#1e293b"/><path d="M28.5,35.5 Q32,38.5 35.5,35.5" fill="none" stroke="${stroke}" stroke-width="1.8" stroke-linecap="round"/>`;
+        }
+        case 'bunny':
+          return `<ellipse cx="23" cy="13" rx="4.5" ry="11.5" fill="#fff8fb" stroke="#f472b6" stroke-width="1.8"/><ellipse cx="41" cy="13" rx="4.5" ry="11.5" fill="#fff8fb" stroke="#f472b6" stroke-width="1.8"/>
+            <circle cx="32" cy="30" r="14.5" fill="#fff8fb" stroke="#f472b6" stroke-width="2"/>
+            <circle cx="26" cy="29" r="2.2" fill="#1e293b"/><circle cx="38" cy="29" r="2.2" fill="#1e293b"/>
+            <circle cx="32" cy="33" r="1.8" fill="#ec4899"/><path d="M29,36 Q32,38.5 35,36" fill="none" stroke="#ec4899" stroke-width="1.6" stroke-linecap="round"/>`;
+        case 'frog':
+          return `<circle cx="22" cy="18" r="6" fill="#4ade80" stroke="#15803d" stroke-width="1.8"/><circle cx="42" cy="18" r="6" fill="#4ade80" stroke="#15803d" stroke-width="1.8"/>
+            <ellipse cx="32" cy="30" rx="16.5" ry="12.5" fill="#4ade80" stroke="#15803d" stroke-width="2"/>
+            <circle cx="22" cy="18" r="2.6" fill="#1e293b"/><circle cx="42" cy="18" r="2.6" fill="#1e293b"/>
+            <circle cx="20" cy="32" r="2.6" fill="#fda4af"/><circle cx="44" cy="32" r="2.6" fill="#fda4af"/>
+            <path d="M24,34 Q32,40 40,34" fill="none" stroke="#14532d" stroke-width="2" stroke-linecap="round"/>`;
+        case 'capy':
+          return `<rect x="16" y="18" width="32" height="24" rx="12" fill="#b08968" stroke="#5c4033" stroke-width="2"/>
+            <circle cx="23" cy="27" r="2" fill="#1e293b"/><circle cx="41" cy="27" r="2" fill="#1e293b"/>
+            <rect x="27" y="29" width="10" height="7" rx="3.5" fill="#7f5539"/><path d="M29,35 Q32,37.5 35,35" fill="none" stroke="#fef3c7" stroke-width="1.5" stroke-linecap="round"/>`;
+        case 'bear':
+          return `<circle cx="20" cy="21" r="5" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.6"/><circle cx="44" cy="21" r="5" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.6"/>
+            <rect x="17" y="19" width="30" height="24" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+            <circle cx="26" cy="30" r="2" fill="#334155"/><circle cx="38" cy="30" r="2" fill="#334155"/>
+            <circle cx="32" cy="33" r="1.8" fill="#334155"/><path d="M29.5,35.5 Q32,37.5 34.5,35.5" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round"/>`;
+        case 'hachiware':
+          return `<polygon points="17,22 12,7 28,17" fill="#60a5fa" stroke="#1d4ed8" stroke-width="1.8"/>
+            <polygon points="47,22 52,7 36,17" fill="#60a5fa" stroke="#1d4ed8" stroke-width="1.8"/>
+            <circle cx="32" cy="30" r="15.5" fill="#60a5fa" stroke="#1d4ed8" stroke-width="2"/>
+            <path d="M32,16 L21,36 Q32,45 43,36 Z" fill="#ffffff"/>
+            <circle cx="26" cy="29" r="2.2" fill="#1e293b"/><circle cx="38" cy="29" r="2.2" fill="#1e293b"/>
+            <circle cx="21" cy="34" r="2.5" fill="#fda4af"/><circle cx="43" cy="34" r="2.5" fill="#fda4af"/>
+            <path d="M29,34.5 Q32,37.5 35,34.5" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/>`;
+        case 'usagi':
+          return `<ellipse cx="23" cy="12" rx="4" ry="11.5" fill="#fef08a" stroke="#a16207" stroke-width="1.8"/><ellipse cx="41" cy="12" rx="4" ry="11.5" fill="#fef08a" stroke="#a16207" stroke-width="1.8"/>
+            <ellipse cx="32" cy="31" rx="16.5" ry="13.5" fill="#fef08a" stroke="#a16207" stroke-width="2"/>
+            <circle cx="25" cy="30" r="2.2" fill="#1e293b"/><circle cx="39" cy="30" r="2.2" fill="#1e293b"/>
+            <path d="M28,35 L32,38 L36,35" fill="none" stroke="#a16207" stroke-width="1.8" stroke-linecap="round"/>`;
+        case 'pika':
+          return `<polygon points="17,21 8,5 26,17" fill="#fde047" stroke="#a16207" stroke-width="1.8"/><polygon points="11,8 8,5 14,11" fill="#1e293b"/>
+            <polygon points="47,21 56,5 38,17" fill="#fde047" stroke="#a16207" stroke-width="1.8"/><polygon points="53,8 56,5 50,11" fill="#1e293b"/>
+            <circle cx="32" cy="29" r="15" fill="#fde047" stroke="#a16207" stroke-width="2"/>
+            <circle cx="25.5" cy="27.5" r="2.6" fill="#1e293b"/><circle cx="38.5" cy="27.5" r="2.6" fill="#1e293b"/>
+            <circle cx="19.5" cy="33" r="3.4" fill="#ef4444"/><circle cx="44.5" cy="33" r="3.4" fill="#ef4444"/>
+            <path d="M29,33 Q30.5,36 32,33.5 Q33.5,36 35,33" fill="none" stroke="#1e293b" stroke-width="1.9" stroke-linecap="round"/>`;
+        case 'snorlax':
+          return `<polygon points="18,18 14,11 24,15" fill="#38bdf8" stroke="#0f766e" stroke-width="1.8"/><polygon points="46,18 50,11 40,15" fill="#38bdf8" stroke="#0f766e" stroke-width="1.8"/>
+            <circle cx="32" cy="29" r="15" fill="#38bdf8" stroke="#0f766e" stroke-width="2"/>
+            <ellipse cx="32" cy="33" rx="10.5" ry="7.5" fill="#fef9c3"/>
+            <path d="M23,28 Q26,26 29,28 M35,28 Q38,26 41,28" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M27,34 Q32,39 37,34" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+            <polygon points="29,35 31,38 33,35" fill="#ffffff"/>`;
+        case 'eevee':
+          return `<polygon points="17,22 7,7 27,18" fill="#d97706" stroke="#78350f" stroke-width="1.8"/><polygon points="10,9 7,7 13,13" fill="#451a03"/>
+            <polygon points="47,22 57,7 37,18" fill="#d97706" stroke="#78350f" stroke-width="1.8"/><polygon points="54,9 57,7 51,13" fill="#451a03"/>
+            <circle cx="32" cy="30" r="14.5" fill="#d97706" stroke="#78350f" stroke-width="2"/>
+            <ellipse cx="32" cy="40" rx="13" ry="5" fill="#fef3c7"/>
+            <circle cx="26" cy="28" r="2.5" fill="#1e293b"/><circle cx="38" cy="28" r="2.5" fill="#1e293b"/>
+            <path d="M28.5,34 Q32,38 35.5,34" fill="#f43f5e" stroke="#451a03" stroke-width="1.6"/>`;
+        case 'squirtle':
+          return `<circle cx="32" cy="30" r="14.5" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>
+            <ellipse cx="26" cy="28" rx="2.6" ry="3.4" fill="#7f1d1d"/><ellipse cx="38" cy="28" rx="2.6" ry="3.4" fill="#7f1d1d"/>
+            <path d="M25,35 Q32,40 39,35 Z" fill="#fda4af" stroke="#0369a1" stroke-width="1.5"/>`;
+        case 'charmander':
+          return `<circle cx="32" cy="29" r="14" fill="#fb923c" stroke="#c2410c" stroke-width="2"/>
+            <ellipse cx="32" cy="36" rx="9" ry="5" fill="#fef08a"/>
+            <circle cx="26" cy="27" r="2.4" fill="#1e293b"/><circle cx="38" cy="27" r="2.4" fill="#1e293b"/>
+            <path d="M27,34 Q32,39 37,34" fill="#ef4444" stroke="#7c2d12" stroke-width="1.6"/>`;
+        case 'bulbasaur':
+          return `<path d="M16,26 Q32,6 48,26 Z" fill="#22c55e" stroke="#14532d" stroke-width="1.6"/>
+            <ellipse cx="32" cy="33" rx="16" ry="11.5" fill="#4ade80" stroke="#15803d" stroke-width="2"/>
+            <polygon points="22,28 28,31 23,33" fill="#991b1b"/><polygon points="42,28 36,31 41,33" fill="#991b1b"/>
+            <path d="M25,37 Q32,42 39,37" fill="none" stroke="#14532d" stroke-width="2" stroke-linecap="round"/>`;
+        case 'gengar':
+          return `<polygon points="15,22 10,6 27,17" fill="#7e22ce"/><polygon points="49,22 54,6 37,17" fill="#7e22ce"/>
+            <ellipse cx="32" cy="30" rx="18" ry="15" fill="#9333ea" stroke="#3b0764" stroke-width="2"/>
+            <polygon points="21,25 28,29 22,31" fill="#ef4444"/><polygon points="43,25 36,29 42,31" fill="#ef4444"/>
+            <path d="M20,35 Q32,45 44,35 Q32,41 20,35 Z" fill="#ffffff" stroke="#3b0764" stroke-width="1.5"/>`;
+        case 'ditto':
+          return `<ellipse cx="32" cy="31" rx="16.5" ry="14" fill="#f0abfc" stroke="#a21caf" stroke-width="2"/>
+            <circle cx="25" cy="29" r="1.8" fill="#3b0764"/><circle cx="39" cy="29" r="1.8" fill="#3b0764"/>
+            <path d="M24,34 Q32,38 40,34" fill="none" stroke="#3b0764" stroke-width="2" stroke-linecap="round"/>`;
+        default:
+          return `<circle cx="17" cy="22" r="6.5" fill="#ffffff" stroke="#64748b" stroke-width="2"/><circle cx="47" cy="22" r="6.5" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+            <ellipse cx="32" cy="31" rx="17" ry="14.5" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+            <circle cx="25" cy="30" r="2.2" fill="#1e293b"/><circle cx="39" cy="30" r="2.2" fill="#1e293b"/>
+            <circle cx="20" cy="34" r="2.5" fill="#fda4af"/><circle cx="44" cy="34" r="2.5" fill="#fda4af"/>
+            <path d="M29,34 Q32,37 35,34" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/>`;
       }
     }
 
     function renderPetHeadBack(petObj) {
-      const body = petObj?.body || '#f0ad5e';
-      const paw = petObj?.paw || '#7c4a12';
-      return `<circle cx="32" cy="30" r="15.5" fill="${body}" stroke="${paw}" stroke-width="2"/><circle cx="20" cy="18" r="5" fill="${paw}" opacity="0.85"/><circle cx="44" cy="18" r="5" fill="${paw}" opacity="0.85"/>`;
+      const id = petObj?.id || '', body = petObj?.body || '#f0ad5e', paw = petObj?.paw || '#7c4a12';
+      let ears = `<circle cx="20" cy="18" r="5" fill="${paw}" opacity="0.85"/><circle cx="44" cy="18" r="5" fill="${paw}" opacity="0.85"/>`;
+      if (id === 'hachiware') ears = `<polygon points="17,22 12,7 28,17" fill="#60a5fa" stroke="#1d4ed8" stroke-width="1.8"/><polygon points="47,22 52,7 36,17" fill="#60a5fa" stroke="#1d4ed8" stroke-width="1.8"/>`;
+      else if (id === 'bunny' || id === 'usagi') ears = `<ellipse cx="23" cy="13" rx="4.5" ry="11.5" fill="${body}" stroke="${paw}" stroke-width="1.8"/><ellipse cx="41" cy="13" rx="4.5" ry="11.5" fill="${body}" stroke="${paw}" stroke-width="1.8"/>`;
+      return `${ears}<circle cx="32" cy="30" r="15.5" fill="${body}" stroke="${paw}" stroke-width="2"/>`;
     }
 
+    /* 12 種寵物配件全部補齊 */
     function renderPetOutfit(outfitId, dir) {
       const sideShift = dir === 'left' ? -4 : (dir === 'right' ? 4 : 0);
       let svg = '';
       switch (outfitId) {
         case 'cape': svg = `<path d="M16,41 Q32,57 48,41 L44,53 Q32,59 20,53 Z" fill="#ef4444"/>`; break;
-        case 'vest': svg = `<rect x="19" y="39" width="26" height="13" rx="5" fill="#3b82f6"/>`; break;
-        case 'ribbon': svg = `<polygon points="32,40 22,36 22,44" fill="#ec4899"/><polygon points="32,40 42,36 42,44" fill="#ec4899"/>`; break;
-        case 'scarf': svg = `<rect x="18" y="37" width="28" height="6.5" rx="3.2" fill="#0ea5e9"/>`; break;
-        case 'space': svg = `<ellipse cx="32" cy="43" rx="18" ry="10" fill="#6366f1"/>`; break;
-        case 'glasses': svg = `<circle cx="26" cy="29" r="5.2" fill="none" stroke="#0f172a" stroke-width="2"/><circle cx="38" cy="29" r="5.2" fill="none" stroke="#0f172a" stroke-width="2"/>`; break;
-        case 'gradcap': svg = `<polygon points="32,5 13,13 32,20 51,13" fill="#1e293b"/>`; break;
-        case 'backpack': svg = `<rect x="24" y="42" width="16" height="11" rx="4" fill="#f97316"/>`; break;
-        case 'sunglasses': svg = `<rect x="19" y="25" width="11" height="6.5" rx="2" fill="#0f172a"/><rect x="34" y="25" width="11" height="6.5" rx="2" fill="#0f172a"/>`; break;
-        case 'flower': svg = `<circle cx="20" cy="16" r="3.8" fill="#f472b6"/><circle cx="32" cy="13" r="3.8" fill="#facc15"/><circle cx="44" cy="16" r="3.8" fill="#38bdf8"/>`; break;
+        case 'vest': svg = `<rect x="19" y="39" width="26" height="13" rx="5" fill="#3b82f6" stroke="#ffffff" stroke-width="1.2"/>`; break;
+        case 'ribbon': svg = `<polygon points="32,40 22,36 22,44" fill="#ec4899"/><polygon points="32,40 42,36 42,44" fill="#ec4899"/><circle cx="32" cy="40" r="2.5" fill="#fde047"/>`; break;
+        case 'scarf': svg = `<rect x="18" y="37" width="28" height="6.5" rx="3.2" fill="#0ea5e9"/><path d="M38,43 L42,53 L47,52 L43,43 Z" fill="#0284c7"/>`; break;
+        case 'space': svg = `<circle cx="32" cy="30" r="19" fill="none" stroke="#38bdf8" stroke-width="2.4" opacity="0.85"/><rect x="18" y="39" width="28" height="14" rx="7" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>`; break;
+        case 'glasses': svg = `<circle cx="26" cy="28" r="5" fill="none" stroke="#0f172a" stroke-width="2"/><circle cx="38" cy="28" r="5" fill="none" stroke="#0f172a" stroke-width="2"/><line x1="31" y1="28" x2="33" y2="28" stroke="#0f172a" stroke-width="2"/>`; break;
+        case 'gradcap': svg = `<polygon points="32,4 13,13 32,21 51,13" fill="#1e293b" stroke="#0f172a" stroke-width="1.4"/><line x1="47" y1="14" x2="47" y2="25" stroke="#facc15" stroke-width="2"/>`; break;
+        case 'backpack': svg = `<rect x="23" y="39" width="18" height="12" rx="4" fill="#f97316" stroke="#ffffff" stroke-width="1.3"/><line x1="27" y1="43" x2="37" y2="43" stroke="#fff7ed" stroke-width="1.6"/>`; break;
+        case 'sunglasses': svg = `<rect x="19" y="24" width="11" height="7" rx="2.5" fill="#0f172a"/><rect x="34" y="24" width="11" height="7" rx="2.5" fill="#0f172a"/><line x1="30" y1="27" x2="34" y2="27" stroke="#0f172a" stroke-width="2.2"/><circle cx="22" cy="26.5" r="1.2" fill="#facc15"/><circle cx="37" cy="26.5" r="1.2" fill="#facc15"/>`; break;
+        case 'flower': svg = `<circle cx="20" cy="18" r="3.2" fill="#f472b6"/><circle cx="28" cy="14" r="3.2" fill="#facc15"/><circle cx="36" cy="14" r="3.2" fill="#38bdf8"/><circle cx="44" cy="18" r="3.2" fill="#fb7185"/>`; break;
         case 'crown': svg = `<polygon points="21,17 24,8 32,14 40,8 43,17" fill="#facc15" stroke="#b45309" stroke-width="1.5"/>`; break;
-        case 'bib': svg = `<path d="M22,40 Q32,55 42,40 Z" fill="#fef08a"/>`; break;
+        case 'bib': svg = `<path d="M21,39 Q32,54 43,39 Z" fill="#fef08a" stroke="#eab308" stroke-width="1.5"/><circle cx="32" cy="44" r="2.2" fill="#ef4444"/>`; break;
       }
       return svg ? `<g transform="translate(${sideShift}, 0)">${svg}</g>` : '';
     }
 
-    function renderPetSvg(petId, outfitId, dir = 'front') {
+    function renderPetSvg(petId, outfitId, dir = 'front', walkPhase = 0) {
       if (!petId) return '';
       const petObj = PETS.find(p => p.id === petId) || PETS[0];
-      const sideShift = dir === 'left' ? -4 : (dir === 'right' ? 4 : 0);
-      return `<svg viewBox="0 0 64 64" class="w-full h-full drop-shadow-sm">${renderPetBodyBase(petObj, dir)}<g transform="translate(${sideShift}, 0)">${dir === 'back' ? renderPetHeadBack(petObj) : renderPetHeadFront(petId)}</g>${outfitId ? renderPetOutfit(outfitId, dir) : ''}</svg>`;
+      const s = Math.sin(walkPhase), bob = walkPhase ? -Math.abs(s) * 2.8 : 0;
+      return `<svg viewBox="0 0 64 64" class="w-full h-full drop-shadow-sm">${renderPetBodyBase(petObj, dir, walkPhase)}<g transform="translate(0, ${bob.toFixed(2)})">${dir === 'back' ? renderPetHeadBack(petObj) : renderPetHeadFront(petId)}</g>${outfitId ? `<g transform="translate(0, ${bob.toFixed(2)})">${renderPetOutfit(outfitId, dir)}</g>` : ''}</svg>`;
     }
 
-    /* ============================================================
-       5. 角色配件目錄與四向人偶引擎（男女通用＋短裙／長裙／帽／髮型／包）
-       ============================================================ */
     const AVATAR_COLORS = [
-      { hex: '#f43f5e', name: '草莓紅' },
-      { hex: '#ec4899', name: '櫻花粉' },
-      { hex: '#a855f7', name: '葡萄紫' },
-      { hex: '#2563eb', name: '寶石藍' },
-      { hex: '#0ea5e9', name: '天空藍' },
-      { hex: '#10b981', name: '薄荷綠' },
-      { hex: '#f59e0b', name: '向日葵黃' },
-      { hex: '#f97316', name: '活力橘' },
-      { hex: '#92400e', name: '奶茶棕' },
+      { hex: '#f43f5e', name: '草莓紅' }, { hex: '#ec4899', name: '櫻花粉' }, { hex: '#a855f7', name: '葡萄紫' },
+      { hex: '#2563eb', name: '寶石藍' }, { hex: '#0ea5e9', name: '天空藍' }, { hex: '#10b981', name: '薄荷綠' },
+      { hex: '#f59e0b', name: '向日葵黃' }, { hex: '#f97316', name: '活力橘' }, { hex: '#92400e', name: '奶茶棕' },
       { hex: '#1e293b', name: '曜石黑' }
     ];
 
@@ -1068,86 +1048,59 @@
         { id: 'hair_default', name: '預設髮型', cost: 0 },
         { id: 'hair_short', name: '俐落短髮', cost: 30 },
         { id: 'hair_bob', name: '甜美妹妹頭', cost: 30 },
+        { id: 'hair_long', name: '一般長髮', cost: 40 },
+        { id: 'hair_long_wavy', name: '浪漫長捲髮', cost: 60 },
         { id: 'hair_twintails', name: '雙馬尾', cost: 50 },
         { id: 'hair_bun', name: '丸子頭', cost: 50 },
         { id: 'hair_curly', name: '蓬鬆捲髮', cost: 50 }
       ],
       hat: [
-        { id: 'hat_none', name: '不戴帽子', cost: 0 },
-        { id: 'hat_cap', name: '運動棒球帽', cost: 40 },
-        { id: 'hat_bucket', name: '郊遊漁夫帽', cost: 40 },
-        { id: 'hat_beret', name: '藝術貝雷帽', cost: 50 },
-        { id: 'hat_grad', name: '學士小方帽', cost: 60 },
-        { id: 'hat_catear', name: '貓耳帽', cost: 60 }
+        { id: 'hat_none', name: '不戴帽子', cost: 0 }, { id: 'hat_cap', name: '運動棒球帽', cost: 40 },
+        { id: 'hat_bucket', name: '郊遊漁夫帽', cost: 40 }, { id: 'hat_beret', name: '藝術貝雷帽', cost: 50 },
+        { id: 'hat_grad', name: '學士小方帽', cost: 60 }, { id: 'hat_catear', name: '貓耳帽', cost: 60 }
       ],
       bottom: [
-        { id: 'bottom_default', name: '預設下身', cost: 0 },
-        { id: 'bottom_pants', name: '校園長褲', cost: 30 },
-        { id: 'bottom_shorts', name: '運動短褲', cost: 30 },
-        { id: 'bottom_pleated', name: '百褶短裙', cost: 50 },
-        { id: 'bottom_aline', name: 'A字短裙', cost: 50 },
-        { id: 'bottom_longskirt', name: '飄逸長裙', cost: 60 }
+        { id: 'bottom_default', name: '預設下身', cost: 0 }, { id: 'bottom_pants', name: '校園長褲', cost: 30 },
+        { id: 'bottom_shorts', name: '運動短褲', cost: 30 }, { id: 'bottom_pleated', name: '百褶短裙', cost: 50 },
+        { id: 'bottom_aline', name: 'A字短裙', cost: 50 }, { id: 'bottom_longskirt', name: '飄逸長裙', cost: 60 }
       ],
       bag: [
-        { id: 'bag_none', name: '不帶包', cost: 0 },
-        { id: 'bag_backpack', name: '探險後背包', cost: 40 },
-        { id: 'bag_tote', name: '帆布提袋', cost: 40 },
-        { id: 'bag_cross', name: '斜背小包', cost: 50 }
+        { id: 'bag_none', name: '不帶包', cost: 0 }, { id: 'bag_backpack', name: '探險後背包', cost: 40 },
+        { id: 'bag_tote', name: '帆布提袋', cost: 40 }, { id: 'bag_cross', name: '斜背小包', cost: 50 }
       ]
     };
 
-    function renderAvatarHairOverlay(hairId, hairColor, dir) {
+    function renderAvatarHairOverlay(hairId, hairColor, dir = 'front') {
       if (!hairId || hairId === 'hair_default') return '';
-      if (hairId === 'hair_twintails') {
-        if (dir === 'back') return `<circle cx="-11" cy="-12" r="5.5" fill="${hairColor}"/><circle cx="11" cy="-12" r="5.5" fill="${hairColor}"/>`;
-        return `<circle cx="-11.5" cy="-12" r="4.8" fill="${hairColor}"/><circle cx="11.5" cy="-12" r="4.8" fill="${hairColor}"/>`;
-      }
-      if (hairId === 'hair_bun') {
-        return `<circle cx="0" cy="-26.5" r="5.5" fill="${hairColor}"/>`;
-      }
-      if (hairId === 'hair_curly') {
-        return `<circle cx="-10" cy="-18" r="4.2" fill="${hairColor}"/><circle cx="10" cy="-18" r="4.2" fill="${hairColor}"/><circle cx="0" cy="-24" r="4.8" fill="${hairColor}"/>`;
-      }
+      if (hairId === 'hair_short') return `<path d="M-11,-15 A11,10 0 0 1 11,-15 L10,-10 L-10,-10 Z" fill="${hairColor}"/>`;
+      if (hairId === 'hair_bob') return `<path d="M-12,-18 A12,11 0 0 1 12,-18 L12.5,-8.5 L-12.5,-8.5 Z" fill="${hairColor}"/><line x1="-8" y1="-12" x2="8" y2="-12" stroke="${hairColor}" stroke-width="2.5"/>`;
+      if (hairId === 'hair_long') return `<path d="M-12.5,-17 A12.5,12 0 0 1 12.5,-17 L13.5,12 Q0,15 -13.5,12 Z" fill="${hairColor}"/>`;
+      if (hairId === 'hair_long_wavy') return `<path d="M-12.5,-18 A12.5,12 0 0 1 12.5,-18 C16,-9 11,-2 15,6 C12,13 15,18 11,21 Q0,19 -11,21 C-15,18 -12,13 -15,6 C-11,-2 -16,-9 -12.5,-18 Z" fill="${hairColor}"/>`;
+      if (hairId === 'hair_twintails') return `<circle cx="-12.5" cy="-12" r="5.2" fill="${hairColor}"/><circle cx="12.5" cy="-12" r="5.2" fill="${hairColor}"/>`;
+      if (hairId === 'hair_bun') return `<circle cx="0" cy="-27.5" r="5.8" fill="${hairColor}"/>`;
+      if (hairId === 'hair_curly') return `<circle cx="-11" cy="-19" r="4.5" fill="${hairColor}"/><circle cx="11" cy="-19" r="4.5" fill="${hairColor}"/><circle cx="0" cy="-25" r="5" fill="${hairColor}"/>`;
       return '';
     }
 
     function renderAvatarHatOverlay(hatId, hatColor, dir) {
       if (!hatId || hatId === 'hat_none') return '';
       if (hatId === 'hat_cap') {
-        const brim = dir === 'left' ? `<rect x="-15" y="-21" width="12" height="3.5" rx="1.7" fill="${hatColor}"/>`
-          : (dir === 'right' ? `<rect x="3" y="-21" width="12" height="3.5" rx="1.7" fill="${hatColor}"/>`
-          : `<rect x="-9" y="-20" width="18" height="3.2" rx="1.6" fill="${hatColor}"/>`);
+        const brim = dir === 'left' ? `<rect x="-15" y="-21" width="12" height="3.5" rx="1.7" fill="${hatColor}"/>` : (dir === 'right' ? `<rect x="3" y="-21" width="12" height="3.5" rx="1.7" fill="${hatColor}"/>` : `<rect x="-9" y="-20" width="18" height="3.2" rx="1.6" fill="${hatColor}"/>`);
         return `<path d="M-10.5,-20 A10.5,8.5 0 0 1 10.5,-20 Z" fill="${hatColor}"/>${brim}`;
       }
-      if (hatId === 'hat_bucket') {
-        return `<rect x="-14" y="-20" width="28" height="4" rx="2" fill="${hatColor}"/><path d="M-9,-20 L-7,-28 L7,-28 L9,-20 Z" fill="${hatColor}"/>`;
-      }
-      if (hatId === 'hat_beret') {
-        return `<ellipse cx="1" cy="-24" rx="13" ry="5.5" transform="rotate(-8 1 -24)" fill="${hatColor}"/>`;
-      }
-      if (hatId === 'hat_grad') {
-        return `<polygon points="0,-34 -16,-26 0,-20 16,-26" fill="${hatColor}"/><line x1="12" y1="-25" x2="12" y2="-16" stroke="#facc15" stroke-width="1.8"/>`;
-      }
-      if (hatId === 'hat_catear') {
-        return `<polygon points="-9,-21 -12,-32 -2,-24" fill="${hatColor}"/><polygon points="9,-21 12,-32 2,-24" fill="${hatColor}"/><path d="M-10.5,-20 A10.5,8.5 0 0 1 10.5,-20 Z" fill="${hatColor}"/>`;
-      }
+      if (hatId === 'hat_bucket') return `<rect x="-14" y="-20" width="28" height="4" rx="2" fill="${hatColor}"/><path d="M-9,-20 L-7,-28 L7,-28 L9,-20 Z" fill="${hatColor}"/>`;
+      if (hatId === 'hat_beret') return `<ellipse cx="1" cy="-24" rx="13" ry="5.5" transform="rotate(-8 1 -24)" fill="${hatColor}"/>`;
+      if (hatId === 'hat_grad') return `<polygon points="0,-34 -16,-26 0,-20 16,-26" fill="${hatColor}"/><line x1="12" y1="-25" x2="12" y2="-16" stroke="#facc15" stroke-width="1.8"/>`;
+      if (hatId === 'hat_catear') return `<polygon points="-9,-21 -12,-32 -2,-24" fill="${hatColor}"/><polygon points="9,-21 12,-32 2,-24" fill="${hatColor}"/><path d="M-10.5,-20 A10.5,8.5 0 0 1 10.5,-20 Z" fill="${hatColor}"/>`;
       return '';
     }
 
-    function renderAvatarBottomOverlay(bottomId, bottomColor, dir) {
+    function renderAvatarBottomOverlay(bottomId, bottomColor) {
       if (!bottomId || bottomId === 'bottom_default') return '';
-      if (bottomId === 'bottom_pleated') {
-        return `<polygon points="-9,4 9,4 11.5,11.5 -11.5,11.5" fill="${bottomColor}" stroke="#ffffff" stroke-width="0.6"/>`;
-      }
-      if (bottomId === 'bottom_aline') {
-        return `<path d="M-8.5,4 L8.5,4 L11,11 L-11,11 Z" fill="${bottomColor}"/>`;
-      }
-      if (bottomId === 'bottom_longskirt') {
-        return `<path d="M-8.5,4 L8.5,4 L12.5,16.5 L-12.5,16.5 Z" fill="${bottomColor}" stroke="#ffffff" stroke-width="0.6"/>`;
-      }
-      if (bottomId === 'bottom_shorts') {
-        return `<rect x="-8" y="4.5" width="16" height="5.5" rx="2" fill="${bottomColor}"/>`;
-      }
+      if (bottomId === 'bottom_pleated') return `<polygon points="-9,4 9,4 11.5,11.5 -11.5,11.5" fill="${bottomColor}" stroke="#ffffff" stroke-width="0.6"/>`;
+      if (bottomId === 'bottom_aline') return `<path d="M-8.5,4 L8.5,4 L11,11 L-11,11 Z" fill="${bottomColor}"/>`;
+      if (bottomId === 'bottom_longskirt') return `<path d="M-8.5,4 L8.5,4 L12.5,16.5 L-12.5,16.5 Z" fill="${bottomColor}" stroke="#ffffff" stroke-width="0.6"/>`;
+      if (bottomId === 'bottom_shorts') return `<rect x="-8" y="4.5" width="16" height="5.5" rx="2" fill="${bottomColor}"/>`;
       return `<rect x="-7.5" y="4.5" width="15" height="9" rx="2.5" fill="${bottomColor}"/>`;
     }
 
@@ -1159,888 +1112,675 @@
         if (dir === 'right') return `<rect x="-10.5" y="-2.5" width="6" height="8.5" rx="2" fill="${bagColor}"/>`;
         return `<path d="M-8,-3 L-6,4 M8,-3 L6,4" stroke="${bagColor}" stroke-width="2.2" stroke-linecap="round"/>`;
       }
-      if (bagId === 'bag_tote') {
-        const x = dir === 'left' ? -11 : 5;
-        return `<rect x="${x}" y="4" width="6.5" height="7.5" rx="1.5" fill="${bagColor}" stroke="#ffffff" stroke-width="0.7"/>`;
-      }
+      if (bagId === 'bag_tote') { const x = dir === 'left' ? -11 : 5; return `<rect x="${x}" y="4" width="6.5" height="7.5" rx="1.5" fill="${bagColor}" stroke="#ffffff" stroke-width="0.7"/>`; }
       return `<line x1="-7" y1="-3" x2="7" y2="6" stroke="${bagColor}" stroke-width="2.4" stroke-linecap="round"/><circle cx="6.5" cy="6.5" r="3" fill="${bagColor}"/>`;
     }
 
     function renderChibiSprite(role, dir, stepPhase, customStyle = null) {
-      const s = Math.sin(stepPhase || 0);
-      const bob = stepPhase ? -Math.abs(s) * 2.2 : 0;
-      const legSwing = stepPhase ? s * 4.2 : 0;
-      const armSwing = stepPhase ? s * 3.8 : 0;
-
-      const st = customStyle || {};
-      const skin = '#fbd3b4';
-      const hair = st.hairColor || role.hair || '#2c1d11';
-      const hairId = st.hair || 'hair_default';
-      const top = role.top || '#5db2ff';
-      const sleeve = role.sleeve || '#ffd166';
-      const accent = role.accent || '#ffffff';
+      const s = Math.sin(stepPhase || 0), bob = stepPhase ? -Math.abs(s) * 2.2 : 0, legSwing = stepPhase ? s * 4.2 : 0, armSwing = stepPhase ? s * 3.8 : 0;
+      const st = customStyle || {}, skin = '#fbd3b4', hair = st.hairColor || role.hair || '#2c1d11', hairId = st.hair || 'hair_default';
+      const top = role.top || '#5db2ff', sleeve = role.sleeve || '#ffd166', accent = role.accent || '#ffffff';
       const bottom = (st.bottom && st.bottom !== 'bottom_default') ? (st.bottomColor || role.bottom) : (role.bottom || '#1e3a8a');
-      const shoe = '#334155';
-      const bagColor = (st.bag && st.bag !== 'bag_none') ? (st.bagColor || role.bag) : (role.bag || '#f97316');
+      const shoe = '#334155', bagColor = (st.bag && st.bag !== 'bag_none') ? (st.bagColor || role.bag) : (role.bag || '#f97316');
       const shadow = `<ellipse cx="0" cy="18" rx="9.5" ry="2.8" fill="#14532d" opacity="0.22"/>`;
-
-      const hairOverlay = renderAvatarHairOverlay(hairId, hair, dir);
-      const hatOverlay = renderAvatarHatOverlay(st.hat, st.hatColor, dir);
-      const bottomOverlay = renderAvatarBottomOverlay(st.bottom, bottom, dir);
-      const bagOverlay = renderAvatarBagOverlay(st.bag, bagColor, dir);
+      const hairOverlay = renderAvatarHairOverlay(hairId, hair, dir), hatOverlay = renderAvatarHatOverlay(st.hat, st.hatColor, dir);
+      const bottomOverlay = renderAvatarBottomOverlay(st.bottom, bottom), bagOverlay = renderAvatarBagOverlay(st.bag, bagColor, dir);
 
       if (dir === 'front') {
-        const lFootY = 12 + (stepPhase ? Math.max(0, -s) * 2.5 : 0);
-        const rFootY = 12 + (stepPhase ? Math.max(0, s) * 2.5 : 0);
+        const lFootY = 12 + (stepPhase ? Math.max(0, -s) * 2.5 : 0), rFootY = 12 + (stepPhase ? Math.max(0, s) * 2.5 : 0);
         let headTop = `<circle cx="0" cy="-14.5" r="10.2" fill="${skin}"/><path d="M-10.5,-16.5 A10.5,10.5 0 0 1 10.5,-16.5 Q0,-20.5 -10.5,-16.5 Z" fill="${hair}"/>`;
-        if (role.hairStyle === 'bob' || hairId === 'hair_bob') {
-          headTop = `<rect x="-11.5" y="-23" width="23" height="16" rx="8" fill="${hair}"/><circle cx="0" cy="-14.5" r="10.2" fill="${skin}"/><path d="M-10.5,-16.5 A10.5,10.5 0 0 1 10.5,-16.5 Z" fill="${hair}"/>`;
-        }
-        return `${shadow}<g transform="translate(0, ${bob.toFixed(2)})">
-          <rect x="-6.2" y="5" width="4.8" height="${(lFootY - 5).toFixed(1)}" rx="2.4" fill="${bottom}"/><rect x="-6.8" y="${lFootY.toFixed(1)}" width="6" height="3.4" rx="1.7" fill="${shoe}"/>
-          <rect x="1.4" y="5" width="4.8" height="${(rFootY - 5).toFixed(1)}" rx="2.4" fill="${bottom}"/><rect x="0.8" y="${rFootY.toFixed(1)}" width="6" height="3.4" rx="1.7" fill="${shoe}"/>
-          <rect x="-11.2" y="${(-4.2 + armSwing * 0.35).toFixed(1)}" width="4" height="8.5" rx="2" fill="${sleeve}"/><circle cx="-9.2" cy="${(4.6 + armSwing * 0.35).toFixed(1)}" r="2.1" fill="${skin}"/>
-          <rect x="7.2" y="${(-4.2 - armSwing * 0.35).toFixed(1)}" width="4" height="8.5" rx="2" fill="${sleeve}"/><circle cx="9.2" cy="${(4.6 - armSwing * 0.35).toFixed(1)}" r="2.1" fill="${skin}"/>
-          <rect x="-8" y="-5" width="16" height="12.5" rx="4.5" fill="${top}"/><rect x="-8" y="0.5" width="16" height="3.2" fill="${accent}" opacity="0.9"/>
-          ${bottomOverlay}
-          ${hairOverlay}
-          ${headTop}
-          ${hatOverlay}
-          <circle cx="-3.5" cy="-13.6" r="1.35" fill="#1e293b"/><circle cx="3.5" cy="-13.6" r="1.35" fill="#1e293b"/>
-          <ellipse cx="-5.8" cy="-11" rx="2" ry="1.05" fill="#f472b6" opacity="0.5"/><ellipse cx="5.8" cy="-11" rx="2" ry="1.05" fill="#f472b6" opacity="0.5"/>
-          <path d="M-2,-10 Q0,-8.3 2,-10" fill="none" stroke="#92400e" stroke-width="1.15" stroke-linecap="round"/>
-          ${bagOverlay}
-        </g>`;
+        if (role.hairStyle === 'bob' && hairId === 'hair_default') headTop = `<rect x="-11.5" y="-23" width="23" height="16" rx="8" fill="${hair}"/><circle cx="0" cy="-14.5" r="10.2" fill="${skin}"/><path d="M-10.5,-16.5 A10.5,10.5 0 0 1 10.5,-16.5 Z" fill="${hair}"/>`;
+        const backHair = (hairId === 'hair_long' || hairId === 'hair_long_wavy') ? hairOverlay : '';
+        const frontHair = backHair ? '' : hairOverlay;
+        return `${shadow}<g transform="translate(0, ${bob.toFixed(2)})">${backHair}<rect x="-6.2" y="5" width="4.8" height="${(lFootY - 5).toFixed(1)}" rx="2.4" fill="${bottom}"/><rect x="-6.8" y="${lFootY.toFixed(1)}" width="6" height="3.4" rx="1.7" fill="${shoe}"/><rect x="1.4" y="5" width="4.8" height="${(rFootY - 5).toFixed(1)}" rx="2.4" fill="${bottom}"/><rect x="0.8" y="${rFootY.toFixed(1)}" width="6" height="3.4" rx="1.7" fill="${shoe}"/><rect x="-11.2" y="${(-4.2 + armSwing * 0.35).toFixed(1)}" width="4" height="8.5" rx="2" fill="${sleeve}"/><circle cx="-9.2" cy="${(4.6 + armSwing * 0.35).toFixed(1)}" r="2.1" fill="${skin}"/><rect x="7.2" y="${(-4.2 - armSwing * 0.35).toFixed(1)}" width="4" height="8.5" rx="2" fill="${sleeve}"/><circle cx="9.2" cy="${(4.6 - armSwing * 0.35).toFixed(1)}" r="2.1" fill="${skin}"/><rect x="-8" y="-5" width="16" height="12.5" rx="4.5" fill="${top}"/><rect x="-8" y="0.5" width="16" height="3.2" fill="${accent}" opacity="0.9"/>${bottomOverlay}${headTop}${frontHair}${hatOverlay}<circle cx="-3.5" cy="-13.6" r="1.35" fill="#1e293b"/><circle cx="3.5" cy="-13.6" r="1.35" fill="#1e293b"/><ellipse cx="-5.8" cy="-11" rx="2" ry="1.05" fill="#f472b6" opacity="0.5"/><ellipse cx="5.8" cy="-11" rx="2" ry="1.05" fill="#f472b6" opacity="0.5"/><path d="M-2,-10 Q0,-8.3 2,-10" fill="none" stroke="#92400e" stroke-width="1.15" stroke-linecap="round"/>${bagOverlay}</g>`;
       }
-
       if (dir === 'back') {
-        const lFootY = 12 + (stepPhase ? Math.max(0, -s) * 2.5 : 0);
-        const rFootY = 12 + (stepPhase ? Math.max(0, s) * 2.5 : 0);
-        return `${shadow}<g transform="translate(0, ${bob.toFixed(2)})">
-          <rect x="-6.2" y="5" width="4.8" height="${(lFootY - 5).toFixed(1)}" rx="2.4" fill="${bottom}"/><rect x="-6.8" y="${lFootY.toFixed(1)}" width="6" height="3.4" rx="1.7" fill="${shoe}"/>
-          <rect x="1.4" y="5" width="4.8" height="${(rFootY - 5).toFixed(1)}" rx="2.4" fill="${bottom}"/><rect x="0.8" y="${rFootY.toFixed(1)}" width="6" height="3.4" rx="1.7" fill="${shoe}"/>
-          <rect x="-11.2" y="${(-4.2 - armSwing * 0.35).toFixed(1)}" width="4" height="8.5" rx="2" fill="${sleeve}"/><circle cx="-9.2" cy="${(4.6 - armSwing * 0.35).toFixed(1)}" r="2.1" fill="${skin}"/>
-          <rect x="7.2" y="${(-4.2 + armSwing * 0.35).toFixed(1)}" width="4" height="8.5" rx="2" fill="${sleeve}"/><circle cx="9.2" cy="${(4.6 + armSwing * 0.35).toFixed(1)}" r="2.1" fill="${skin}"/>
-          <rect x="-8" y="-5" width="16" height="12.5" rx="4.5" fill="${top}"/>
-          ${bottomOverlay}
-          ${hairOverlay}
-          <circle cx="0" cy="-14.5" r="10.4" fill="${hair}"/>
-          ${(role.hairStyle === 'bob' || hairId === 'hair_bob') ? `<rect x="-11.2" y="-17" width="22.4" height="10" rx="5" fill="${hair}"/>` : ''}
-          ${hatOverlay}
-          ${bagOverlay}
-        </g>`;
+        const lFootY = 12 + (stepPhase ? Math.max(0, -s) * 2.5 : 0), rFootY = 12 + (stepPhase ? Math.max(0, s) * 2.5 : 0);
+        return `${shadow}<g transform="translate(0, ${bob.toFixed(2)})">${hairOverlay}<rect x="-6.2" y="5" width="4.8" height="${(lFootY - 5).toFixed(1)}" rx="2.4" fill="${bottom}"/><rect x="-6.8" y="${lFootY.toFixed(1)}" width="6" height="3.4" rx="1.7" fill="${shoe}"/><rect x="1.4" y="5" width="4.8" height="${(rFootY - 5).toFixed(1)}" rx="2.4" fill="${bottom}"/><rect x="0.8" y="${rFootY.toFixed(1)}" width="6" height="3.4" rx="1.7" fill="${shoe}"/><rect x="-11.2" y="${(-4.2 - armSwing * 0.35).toFixed(1)}" width="4" height="8.5" rx="2" fill="${sleeve}"/><rect x="7.2" y="${(-4.2 + armSwing * 0.35).toFixed(1)}" width="4" height="8.5" rx="2" fill="${sleeve}"/><rect x="-8" y="-5" width="16" height="12.5" rx="4.5" fill="${top}"/>${bottomOverlay}<circle cx="0" cy="-14.5" r="10.4" fill="${hair}"/>${hatOverlay}${bagOverlay}</g>`;
       }
-
-      const isRight = dir === 'right';
-      const faceSign = isRight ? 1 : -1;
-      const eyeX = 4.6 * faceSign;
-      const blushX = 3.2 * faceSign;
-      const earX = -2.2 * faceSign;
-      const sideHair = (role.hairStyle === 'bob' || hairId === 'hair_bob')
-        ? (isRight
-          ? `<path d="M10.1,-16.4 C10.4,-22.2 5.4,-25.4 0,-25.4 C-6.4,-25.4 -11.3,-20.6 -11.3,-13.8 C-11.3,-8.8 -9.2,-5.6 -5.2,-5.4 L-2.2,-5.4 Z" fill="${hair}"/>`
-          : `<path d="M-10.1,-16.4 C-10.4,-22.2 -5.4,-25.4 0,-25.4 C6.4,-25.4 11.3,-20.6 11.3,-13.8 C11.3,-8.8 9.2,-5.6 5.2,-5.4 L2.2,-5.4 Z" fill="${hair}"/>`)
-        : (isRight
-          ? `<path d="M10.1,-16.4 C10.2,-22.1 5.4,-25.2 0,-25.2 C-6.1,-25.2 -10.8,-20.6 -10.8,-14.5 Z" fill="${hair}"/>`
-          : `<path d="M-10.1,-16.4 C-10.2,-22.1 -5.4,-25.2 0,-25.2 C6.1,-25.2 10.8,-20.6 10.8,-14.5 Z" fill="${hair}"/>`);
-
-      return `${shadow}<g transform="translate(0, ${bob.toFixed(2)})">
-        <rect x="${(-2.4 - legSwing).toFixed(2)}" y="5" width="4.8" height="8" rx="2.4" fill="${bottom}" opacity="0.82"/><rect x="${(-2.6 - legSwing).toFixed(2)}" y="12.2" width="6" height="3.4" rx="1.7" fill="${shoe}"/>
-        <rect x="${(-2.4 + legSwing).toFixed(2)}" y="5" width="4.8" height="8" rx="2.4" fill="${bottom}"/><rect x="${(-2.6 + legSwing).toFixed(2)}" y="12.2" width="6" height="3.4" rx="1.7" fill="${shoe}"/>
-        <rect x="-6.2" y="-5" width="12.4" height="12.5" rx="4.5" fill="${top}"/><rect x="-6.2" y="0.5" width="12.4" height="3.2" fill="${accent}" opacity="0.9"/>
-        ${bottomOverlay}
-        <rect x="${(-2 - armSwing * 0.7).toFixed(2)}" y="-3.5" width="4" height="8.5" rx="2" fill="${sleeve}"/><circle cx="${(-armSwing * 0.7).toFixed(2)}" cy="5.4" r="2.1" fill="${skin}"/>
-        ${hairOverlay}
-        <circle cx="0" cy="-14.5" r="10.2" fill="${skin}"/>${sideHair}
-        ${hatOverlay}
-        <circle cx="${earX}" cy="-13.5" r="2.3" fill="${skin}"/><circle cx="${eyeX}" cy="-13.8" r="1.4" fill="#1e293b"/><ellipse cx="${blushX}" cy="-11" rx="2" ry="1.05" fill="#f472b6" opacity="0.5"/>
-        ${bagOverlay}
-      </g>`;
+      const isRight = dir === 'right', faceSign = isRight ? 1 : -1, eyeX = 4.6 * faceSign, blushX = 3.2 * faceSign, earX = -2.2 * faceSign;
+      const sideHair = isRight ? `<path d="M10.1,-16.4 C10.2,-22.1 5.4,-25.2 0,-25.2 C-6.1,-25.2 -10.8,-20.6 -10.8,-14.5 Z" fill="${hair}"/>` : `<path d="M-10.1,-16.4 C-10.2,-22.1 -5.4,-25.2 0,-25.2 C6.1,-25.2 10.8,-20.6 10.8,-14.5 Z" fill="${hair}"/>`;
+      return `${shadow}<g transform="translate(0, ${bob.toFixed(2)})">${hairOverlay}<rect x="${(-2.4 - legSwing).toFixed(2)}" y="5" width="4.8" height="8" rx="2.4" fill="${bottom}" opacity="0.82"/><rect x="${(-2.4 + legSwing).toFixed(2)}" y="5" width="4.8" height="8" rx="2.4" fill="${bottom}"/><rect x="-6.2" y="-5" width="12.4" height="12.5" rx="4.5" fill="${top}"/>${bottomOverlay}<rect x="${(-2 - armSwing * 0.7).toFixed(2)}" y="-3.5" width="4" height="8.5" rx="2" fill="${sleeve}"/><circle cx="0" cy="-14.5" r="10.2" fill="${skin}"/>${sideHair}${hatOverlay}<circle cx="${earX}" cy="-13.5" r="2.3" fill="${skin}"/><circle cx="${eyeX}" cy="-13.8" r="1.4" fill="#1e293b"/><ellipse cx="${blushX}" cy="-11" rx="2" ry="1.05" fill="#f472b6" opacity="0.5"/>${bagOverlay}</g>`;
     }
 
-    /* ============================================================
-       6. 校園靜態圖層（無帳篷＋房子屋頂造型升級）
-       ============================================================ */
     function renderGrassDecor() {
-      const g = document.getElementById('grass-decor');
-      if (!g) return;
-      const tufts = [
-        [80, 90], [220, 65], [340, 88], [670, 80], [890, 95],
-        [42, 270], [955, 290], [72, 495], [240, 490], [790, 510],
-        [920, 495], [160, 120], [500, 92], [750, 125], [310, 492]
-      ];
-      g.innerHTML = tufts.map(([x, y], i) => {
-        const flower = i % 2 === 0 ? `<circle cx="${x + 12}" cy="${y - 4}" r="3.5" fill="${i % 4 === 0 ? '#fef08a' : '#ffffff'}"/><circle cx="${x + 12}" cy="${y - 4}" r="1.4" fill="#f97316"/>` : '';
-        return `<path d="M${x-5},${y} L${x},${y+6} L${x+5},${y}" fill="none" stroke="#4ea832" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>${flower}`;
-      }).join('');
+      const g = document.getElementById('grass-decor'); if (!g) return;
+      const tufts = [[80, 90], [220, 65], [340, 88], [670, 80], [890, 95], [42, 270], [955, 290], [72, 495], [240, 490], [820, 510], [920, 495]];
+      g.innerHTML = tufts.map(([x, y]) => `<path d="M${x-5},${y} L${x},${y+6} L${x+5},${y}" fill="none" stroke="#4ea832" stroke-width="2.2" stroke-linecap="round"/>`).join('');
     }
 
+    /* 樹木位置微調，與跳遠沙坑完全分開 */
     function renderTrees() {
-      const layer = document.getElementById('trees-layer');
-      if (!layer) return;
-      const trees = [
-        [42, 118, 0.95], [246, 54, 0.85], [408, 48, 0.8], [610, 50, 0.82],
-        [756, 56, 0.85], [960, 120, 0.95], [36, 300, 0.95], [962, 305, 0.95],
-        [165, 485, 1.05], [278, 488, 1.0], [365, 498, 0.9], [635, 498, 0.9],
-        [735, 498, 1.0], [848, 492, 1.05]
-      ];
-      layer.innerHTML = trees.map(([x, y, s]) => `
-        <g transform="translate(${x}, ${y}) scale(${s})" filter="url(#soft-shadow)">
-          <ellipse cx="0" cy="24" rx="22" ry="7" fill="#14532d" opacity="0.18"/><rect x="-6" y="0" width="12" height="26" rx="4" fill="#8d5524"/>
-          <circle cx="-12" cy="-6" r="17" fill="#2f9e44"/><circle cx="12" cy="-6" r="17" fill="#37b24d"/><circle cx="0" cy="-18" r="20" fill="#40c057"/><circle cx="-6" cy="-24" r="6" fill="#8ce99a" opacity="0.55"/>
-        </g>
-      `).join('');
+      const layer = document.getElementById('trees-layer'); if (!layer) return;
+      const trees = [[42, 118, 0.92], [246, 54, 0.82], [380, 48, 0.78], [650, 50, 0.78], [760, 56, 0.82], [960, 120, 0.92], [36, 300, 0.92], [175, 492, 0.95], [320, 496, 0.9], [840, 496, 0.9]];
+      layer.innerHTML = trees.map(([x, y, s]) => `<g transform="translate(${x}, ${y}) scale(${s})" filter="url(#soft-shadow)"><rect x="-6" y="0" width="12" height="26" rx="4" fill="#8d5524"/><circle cx="-12" cy="-6" r="17" fill="#2f9e44"/><circle cx="12" cy="-6" r="17" fill="#37b24d"/><circle cx="0" cy="-18" r="20" fill="#40c057"/></g>`).join('');
     }
 
     function renderGateBalloons() {
-      const g = document.getElementById('gate-balloons');
-      if (!g) return;
+      const g = document.getElementById('gate-balloons'); if (!g) return;
       const colors = ['#ef4444', '#f97316', '#facc15', '#22c55e', '#06b6d4', '#3b82f6', '#a855f7', '#ec4899'];
       let html = '';
       for (let i = 0; i < 15; i++) {
-        const angle = Math.PI + (i / 14) * Math.PI;
-        const bx = Math.cos(angle) * 86, by = Math.sin(angle) * 66 - 26, c = colors[i % colors.length];
-        html += `<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="15" fill="${c}" stroke="#ffffff" stroke-width="1.8"/><ellipse cx="${(bx - 4.2).toFixed(1)}" cy="${(by - 4.8).toFixed(1)}" rx="4.2" ry="3.2" fill="#ffffff" opacity="0.65" transform="rotate(-25 ${(bx - 4.2).toFixed(1)} ${(by - 4.8).toFixed(1)})"/>`;
+        const angle = Math.PI + (i / 14) * Math.PI, bx = Math.cos(angle) * 86, by = Math.sin(angle) * 66 - 26;
+        html += `<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="15" fill="${colors[i % colors.length]}" stroke="#ffffff" stroke-width="1.8"/>`;
       }
       g.innerHTML = html;
     }
 
-    function renderRoofOrnament(id, roofDark) {
-      if (id === 'social') return `<rect x="-14" y="-73" width="28" height="16" rx="4" fill="#ffffff" stroke="${roofDark}" stroke-width="2"/><polygon points="-18,-73 18,-73 0,-86" fill="#facc15" stroke="${roofDark}" stroke-width="2"/><circle cx="0" cy="-65" r="4" fill="#2563eb"/>`;
-      if (id === 'science') return `<path d="M-26,-59 Q0,-78 26,-59 Z" fill="#bae6fd" stroke="${roofDark}" stroke-width="2"/><line x1="0" y1="-70" x2="0" y2="-59" stroke="${roofDark}" stroke-width="2"/>`;
-      if (id === 'chinese') return `<path d="M-66,-59 Q0,-74 66,-59 L62,-53 Q0,-66 -62,-53 Z" fill="#e9d5ff" stroke="${roofDark}" stroke-width="2"/><circle cx="0" cy="-67" r="5.5" fill="#facc15"/>`;
-      if (id === 'math') return `<polygon points="0,-84 -24,-59 24,-59" fill="#5eead4" stroke="${roofDark}" stroke-width="2"/><circle cx="0" cy="-68" r="4" fill="#0f766e"/>`;
-      return `<rect x="28" y="-76" width="14" height="20" rx="3" fill="#fef08a" stroke="${roofDark}" stroke-width="2"/><circle cx="0" cy="-71" r="8" fill="#facc15" stroke="${roofDark}" stroke-width="2"/>`;
-    }
-
+    /* 建築名稱拿掉前方 emoji，純白邊文字 */
     function renderBuildings() {
-      const layer = document.getElementById('buildings-layer');
-      if (!layer) return;
+      const layer = document.getElementById('buildings-layer'); if (!layer) return;
       const list = [
-        { id: 'social', name: '社會館', sub: '點我挑戰', x: 136, y: 120, roof: '#2563eb', roofDark: '#1d4ed8', wall: '#fffdf7', door: '#1e40af', badge: '📘' },
-        { id: 'science', name: '自然館', sub: '點我挑戰', x: 136, y: 382, roof: '#f43f5e', roofDark: '#be123c', wall: '#fffdf7', door: '#be123c', badge: '🔬' },
-        { id: 'chinese', name: '國文館', sub: '點我挑戰', x: 864, y: 120, roof: '#9333ea', roofDark: '#6b21a8', wall: '#fffdf7', door: '#6b21a8', badge: '📖' },
-        { id: 'math', name: '數學館', sub: '點我挑戰', x: 864, y: 382, roof: '#0d9488', roofDark: '#0f766e', wall: '#fffdf7', door: '#0f766e', badge: '📐' },
-        { id: 'shop', name: '許願兌換屋', sub: '更衣室/許願', x: 500, y: 104, roof: '#f59e0b', roofDark: '#b45309', wall: '#fffbeb', door: '#b45309', badge: '🎁' }
+        { id: 'social', name: '社會館', x: 118, y: 120, roof: '#2563eb', roofDark: '#1d4ed8', wall: '#fffdf7', door: '#1e40af', scale: 1.12 },
+        { id: 'science', name: '自然館', x: 118, y: 382, roof: '#f43f5e', roofDark: '#be123c', wall: '#fffdf7', door: '#be123c', scale: 1.12 },
+        { id: 'chinese', name: '國文館', x: 874, y: 108, roof: '#9333ea', roofDark: '#6b21a8', wall: '#fffdf7', door: '#6b21a8', scale: 1.12 },
+        { id: 'math', name: '數學館', x: 528, y: 104, roof: '#0d9488', roofDark: '#0f766e', wall: '#fffdf7', door: '#0f766e', scale: 1.12 },
+        { id: 'shop', name: '許願兌換屋', x: 908, y: 274, roof: '#f59e0b', roofDark: '#b45309', wall: '#fffbeb', door: '#b45309', scale: 0.84 },
+        { id: 'gym', name: '體育館', x: 908, y: 422, roof: '#0284c7', roofDark: '#0369a1', wall: '#f0f9ff', door: '#0369a1', scale: 0.84 }
       ];
       layer.innerHTML = list.map(b => `
-        <g class="bldg-group" transform="translate(${b.x}, ${b.y}) scale(1.16)" onclick="handleBuildingClick(event, '${b.id}')" filter="url(#soft-shadow)">
+        <g class="bldg-group" transform="translate(${b.x}, ${b.y}) scale(${b.scale})" onclick="handleBuildingClick(event, '${b.id}')" filter="url(#soft-shadow)">
           <rect x="-74" y="54" width="148" height="10" rx="5" fill="#14532d" opacity="0.22"/>
-          ${renderRoofOrnament(b.id, b.roofDark)}
+          <!-- 煙囪與飄煙 -->
+          <rect x="38" y="-76" width="14" height="24" rx="2.5" fill="#94a3b8" stroke="#475569" stroke-width="2"/>
+          <rect x="36" y="-79" width="18" height="5" rx="2" fill="#64748b"/>
+          <circle cx="45" cy="-88" r="5.5" fill="#ffffff" class="smoke-puff-1"/>
+          <circle cx="49" cy="-96" r="7" fill="#f1f5f9" class="smoke-puff-2"/>
+          <circle cx="53" cy="-104" r="8.5" fill="#e2e8f0" class="smoke-puff-3"/>
+          <!-- 牆體與屋頂 -->
           <rect x="-66" y="-14" width="132" height="70" rx="8" fill="${b.wall}" stroke="${b.roofDark}" stroke-width="2.5"/>
           <polygon points="-84,-10 84,-10 64,-54 -64,-54" fill="${b.roof}" stroke="${b.roofDark}" stroke-width="2.5" stroke-linejoin="round"/>
+          <!-- 屋頂橫線條裝飾 -->
+          <g stroke="#ffffff" stroke-width="2" opacity="0.62">
+            <line x1="-74" y1="-22" x2="74" y2="-22"/>
+            <line x1="-69" y1="-35" x2="69" y2="-35"/>
+            <line x1="-65" y1="-47" x2="65" y2="-47"/>
+          </g>
           <rect x="-62" y="-59" width="124" height="8" rx="4" fill="${b.roofDark}"/>
-          <g fill="#bae6fd" stroke="${b.roofDark}" stroke-width="2">
-            <rect x="-54" y="2" width="24" height="24" rx="4"/>
-            <rect x="30" y="2" width="24" height="24" rx="4"/>
+          <!-- 田字格窗戶 -->
+          <g stroke="${b.roofDark}" stroke-width="1.8">
+            <rect x="-54" y="2" width="26" height="26" rx="3" fill="#bae6fd"/>
+            <line x1="-41" y1="2" x2="-41" y2="28"/>
+            <line x1="-54" y1="15" x2="-28" y2="15"/>
+            <rect x="28" y="2" width="26" height="26" rx="3" fill="#bae6fd"/>
+            <line x1="41" y1="2" x2="41" y2="28"/>
+            <line x1="28" y1="15" x2="54" y2="15"/>
           </g>
           <path d="M-16,56 L-16,20 A16,16 0 0 1 16,20 L16,56 Z" fill="${b.door}" stroke="${b.roofDark}" stroke-width="2"/>
-          <circle cx="9" cy="37" r="2.2" fill="#facc15"/>
-          <rect x="-54" y="-44" width="108" height="24" rx="12" fill="#ffffff" stroke="${b.roofDark}" stroke-width="2.5"/>
-          <text x="0" y="-27" text-anchor="middle" font-size="13" font-weight="900" fill="${b.roofDark}">${b.badge} ${b.name}</text>
-          <rect x="-30" y="51" width="60" height="14" rx="7" fill="${b.roof}" stroke="#ffffff" stroke-width="1.2"/>
-          <text x="0" y="61" text-anchor="middle" font-size="8.5" font-weight="900" fill="#ffffff">${b.sub}</text>
+          <!-- 純文字白描邊（無 emoji、無白底） -->
+          <text x="0" y="-30" text-anchor="middle" font-size="16" font-weight="900" fill="${b.roofDark}" class="bldg-title-stroke">${b.name}</text>
         </g>
       `).join('');
     }
 
-    /* ============================================================
-       7. 動態角色主迴圈（含人物配件渲染＋寵物四向＋走路音效）
-       ============================================================ */
+    const GREETINGS = ['加油！今天也超棒～', '你好呀！一起衝刺吧！', '早安！答題順利喔～', '看到你真開心！', '錯題本也別怕，慢慢來！'];
     const DIRS_ALL = ['front', 'back', 'left', 'right'];
     const CLASSMATES = [
-      { role: { top: '#facc15', sleeve: '#ffffff', accent: '#eab308', bottom: '#2563eb', hair: '#2c1d11', hairStyle: 'short', bag: '#3b82f6' }, waypoints: [[230, 172], [320, 172]], speed: 0.42, seg: 0, t: 0, x: 230, y: 172, dir: 'right', mode: 'walk', timer: 3.1, phase: 0 },
-      { role: { top: '#10b981', sleeve: '#fef9c3', accent: '#047857', bottom: '#065f46', hair: '#3b2416', hairStyle: 'bob', bag: '#fb7185' }, waypoints: [[690, 172], [780, 172]], speed: 0.38, seg: 0, t: 0.3, x: 720, y: 172, dir: 'right', mode: 'pause', timer: 2.0, phase: 0 },
-      { role: { top: '#fb7185', sleeve: '#fff1f2', accent: '#f43f5e', bottom: '#be123c', hair: '#1e293b', hairStyle: 'bob', bag: '#fde047' }, waypoints: [[94, 240], [94, 310]], speed: 0.36, seg: 0, t: 0.1, x: 94, y: 248, dir: 'front', mode: 'walk', timer: 3.6, phase: 0 },
-      { role: { top: '#1e3a8a', sleeve: '#e2e8f0', accent: '#ef4444', bottom: '#475569', hair: '#2c1d11', hairStyle: 'short', bag: '#facc15' }, waypoints: [[906, 240], [906, 310]], speed: 0.36, seg: 0, t: 0.6, x: 906, y: 280, dir: 'front', mode: 'pause', timer: 2.6, phase: 0 },
-      { role: { top: '#9333ea', sleeve: '#faf5ff', accent: '#c084fc', bottom: '#334155', hair: '#3b2416', hairStyle: 'bob', bag: '#38bdf8' }, waypoints: [[205, 318], [265, 318]], speed: 0.34, seg: 0, t: 0.2, x: 215, y: 318, dir: 'right', mode: 'walk', timer: 2.8, phase: 0 },
-      { role: { top: '#f97316', sleeve: '#fff7ed', accent: '#ea580c', bottom: '#1d4ed8', hair: '#1e293b', hairStyle: 'short', bag: '#22c55e' }, waypoints: [[735, 318], [795, 318]], speed: 0.34, seg: 0, t: 0.5, x: 765, y: 318, dir: 'left', mode: 'pause', timer: 1.9, phase: 0 },
-      { role: { top: '#0d9488', sleeve: '#ecfeff', accent: '#2dd4bf', bottom: '#1e293b', hair: '#2c1d11', hairStyle: 'bob', bag: '#f472b6' }, waypoints: [[295, 452], [385, 452]], speed: 0.4, seg: 0, t: 0.15, x: 310, y: 452, dir: 'right', mode: 'walk', timer: 4.1, phase: 0 },
-      { role: { top: '#e11d48', sleeve: '#fef2f2', accent: '#fda4af', bottom: '#334155', hair: '#3b2416', hairStyle: 'bob', bag: '#fbbf24' }, waypoints: [[620, 464], [690, 464]], speed: 0.36, seg: 0, t: 0.4, x: 648, y: 464, dir: 'right', mode: 'walk', timer: 3.3, phase: 0 }
+      { role: { top: '#facc15', sleeve: '#ffffff', accent: '#eab308', bottom: '#2563eb', hair: '#2c1d11', hairStyle: 'short', bag: '#3b82f6' }, waypoints: [[268, 172], [358, 172]], speed: 0.42, seg: 0, t: 0, x: 268, y: 172, dir: 'right', mode: 'walk', timer: 3.1, phase: 0, say: '', sayTimer: 0, cd: 0 },
+      { role: { top: '#10b981', sleeve: '#fef9c3', accent: '#047857', bottom: '#065f46', hair: '#3b2416', hairStyle: 'bob', bag: '#fb7185' }, waypoints: [[690, 172], [780, 172]], speed: 0.38, seg: 0, t: 0.3, x: 720, y: 172, dir: 'right', mode: 'pause', timer: 2.0, phase: 0, say: '', sayTimer: 0, cd: 0 },
+      { role: { top: '#fb7185', sleeve: '#fff1f2', accent: '#f43f5e', bottom: '#be123c', hair: '#1e293b', hairStyle: 'bob', bag: '#fde047' }, waypoints: [[112, 240], [112, 310]], speed: 0.36, seg: 0, t: 0.1, x: 112, y: 248, dir: 'front', mode: 'walk', timer: 3.6, phase: 0, say: '', sayTimer: 0, cd: 0 },
+      { role: { top: '#9333ea', sleeve: '#faf5ff', accent: '#c084fc', bottom: '#334155', hair: '#3b2416', hairStyle: 'bob', bag: '#38bdf8' }, waypoints: [[255, 318], [315, 318]], speed: 0.34, seg: 0, t: 0.2, x: 265, y: 318, dir: 'right', mode: 'walk', timer: 2.8, phase: 0, say: '', sayTimer: 0, cd: 0 },
+      { role: { top: '#f97316', sleeve: '#fff7ed', accent: '#ea580c', bottom: '#1d4ed8', hair: '#1e293b', hairStyle: 'short', bag: '#22c55e' }, waypoints: [[710, 318], [780, 318]], speed: 0.34, seg: 0, t: 0.5, x: 740, y: 318, dir: 'left', mode: 'pause', timer: 1.9, phase: 0, say: '', sayTimer: 0, cd: 0 },
+      { role: { top: '#0d9488', sleeve: '#ecfeff', accent: '#2dd4bf', bottom: '#1e293b', hair: '#2c1d11', hairStyle: 'bob', bag: '#f472b6' }, waypoints: [[345, 452], [435, 452]], speed: 0.4, seg: 0, t: 0.15, x: 360, y: 452, dir: 'right', mode: 'walk', timer: 4.1, phase: 0, say: '', sayTimer: 0, cd: 0 }
     ];
 
-    const player = { x: 500, y: 455, tx: 500, ty: 455, dir: 'front', phase: 0, moving: false };
+    const player = { x: 528, y: 455, tx: 528, ty: 455, dir: 'front', phase: 0, moving: false };
+    let pendingBuildingId = null;
+    const petTrail = [{ x: player.x, y: player.y }];
+    const petState = { x: player.x + 54, y: player.y + 4, dir: 'front', phase: 0, moving: false };
 
     function getProtagonistRole() {
       if (state.avatar === 'freddy') return { top: '#5db2ff', sleeve: '#ffd166', accent: '#ffffff', bottom: '#1e3a8a', hair: '#2c1d11', hairStyle: 'short', bag: '#f97316' };
       return { top: '#d8a7f5', sleeve: '#ff9ec4', accent: '#f472b6', bottom: '#7c3aed', hair: '#3b2416', hairStyle: 'bob', bag: '#fb7185' };
     }
 
-    function updatePetFollowerDom() {
-      try {
-        const fEl = document.getElementById('pet-follower');
-        if (!fEl) return;
-        if (state.equippedPet && Array.isArray(state.ownedPets) && state.ownedPets.includes(state.equippedPet)) {
-          const dir = player.dir || 'front';
-          const offsetX = dir === 'left' ? 5.2 : (dir === 'right' ? -5.2 : 0);
-          const offsetY = dir === 'back' ? -2.2 : 0;
-          const outfitId = getPetOutfit(state.equippedPet);
-          fEl.style.left = Math.max(6, Math.min(94, (player.x / 1000) * 100 + offsetX)) + '%';
-          fEl.style.top = ((player.y / 620) * 100 + offsetY) + '%';
-          fEl.style.display = 'block';
-          const key = `${state.equippedPet}|${outfitId}|${dir}`;
-          if (fEl.dataset.petKey !== key) {
-            fEl.innerHTML = `<div class="w-full h-full pet-hop">${renderPetSvg(state.equippedPet, outfitId, dir)}</div>`;
-            fEl.dataset.petKey = key;
-          }
-        } else {
-          fEl.style.display = 'none';
-          fEl.innerHTML = '';
-          fEl.dataset.petKey = '';
-        }
-      } catch (e) {}
+    function updatePetFollowerDom(dt) {
+      const fEl = document.getElementById('pet-follower'); if (!fEl) return;
+      if (!state.equippedPet || !state.ownedPets.includes(state.equippedPet)) { fEl.style.display = 'none'; return; }
+      const lastPt = petTrail[petTrail.length - 1];
+      if (Math.hypot(player.x - lastPt.x, player.y - lastPt.y) > 4) { petTrail.push({ x: player.x, y: player.y }); if (petTrail.length > 26) petTrail.shift(); }
+      const restX = Math.min(945, player.x + 54), restY = player.y + 4;
+      const targetPt = player.moving ? (petTrail[Math.max(0, petTrail.length - 10)] || { x: restX, y: restY }) : { x: restX, y: restY };
+      const dx = targetPt.x - petState.x, dy = targetPt.y - petState.y, dist = Math.hypot(dx, dy);
+      if (dist > 5) {
+        const step = Math.min(dist, Math.max(125, dist * 5.2) * dt);
+        petState.x += (dx / dist) * step; petState.y += (dy / dist) * step; petState.moving = true; petState.phase += dt * 13;
+        petState.dir = Math.abs(dx) > Math.abs(dy) * 1.15 ? (dx >= 0 ? 'right' : 'left') : (dy >= 0 ? 'front' : 'back');
+      } else { petState.moving = false; petState.phase = 0; petState.dir = player.dir || 'front'; }
+      fEl.style.left = Math.max(6, Math.min(94, (petState.x / 1000) * 100)) + '%';
+      fEl.style.top = ((petState.y / 620) * 100) + '%';
+      fEl.style.display = 'block';
+      const key = `${state.equippedPet}|${getPetOutfit(state.equippedPet)}|${petState.dir}|${petState.moving ? Math.floor(petState.phase * 5) : 0}`;
+      if (fEl.dataset.petKey !== key) {
+        fEl.innerHTML = `<div class="w-full h-full ${petState.moving ? '' : 'pet-idle'}">${renderPetSvg(state.equippedPet, getPetOutfit(state.equippedPet), petState.dir, petState.phase)}</div>`;
+        fEl.dataset.petKey = key;
+      }
     }
 
     let lastTs = 0, simPhase = 0, lastWalkSfxTs = 0;
     function animationTick(ts) {
-      try {
-        const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0.016;
-        lastTs = ts;
-        simPhase += dt * 7.2;
-
-        const dx = player.tx - player.x, dy = player.ty - player.y, dist = Math.hypot(dx, dy);
-        if (dist > 2.5) {
-          const step = Math.min(dist, 155 * dt);
-          player.x += (dx / dist) * step; player.y += (dy / dist) * step;
-          if (Math.abs(dx) >= Math.abs(dy)) player.dir = dx >= 0 ? 'right' : 'left';
-          else player.dir = dy >= 0 ? 'front' : 'back';
-          player.moving = true; player.phase += dt * 13.5;
-          if (ts - lastWalkSfxTs > 260) {
-            lastWalkSfxTs = ts;
-            sfxWalkTick();
-          }
-        } else { player.moving = false; player.phase = 0; }
-
-        CLASSMATES.forEach((m, i) => {
-          m.timer -= dt;
-          if (m.mode === 'pause') {
-            m.phase = 0;
-            if (m.timer <= 0) { m.mode = 'walk'; m.timer = 2.5 + Math.random() * 2.0; }
-          } else {
-            const a = m.waypoints[m.seg], b = m.waypoints[(m.seg + 1) % m.waypoints.length];
-            const mdist = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
-            m.t += (m.speed * dt * 55) / mdist;
-            if (m.t >= 1) { m.t = 0; m.seg = (m.seg + 1) % m.waypoints.length; }
-            const na = m.waypoints[m.seg], nb = m.waypoints[(m.seg + 1) % m.waypoints.length];
-            const vx = nb[0] - na[0], vy = nb[1] - na[1];
-            m.x = na[0] + vx * m.t; m.y = na[1] + vy * m.t;
-            if (Math.abs(vx) >= Math.abs(vy)) m.dir = vx >= 0 ? 'right' : 'left';
-            else m.dir = vy >= 0 ? 'front' : 'back';
-            m.phase = simPhase + i * 0.9;
-            if (m.timer <= 0) { m.mode = 'pause'; m.phase = 0; m.timer = 1.5 + Math.random() * 1.7; m.dir = DIRS_ALL[Math.floor(Math.random() * DIRS_ALL.length)]; }
-          }
-        });
-
-        const layer = document.getElementById('characters-layer');
-        if (layer) {
-          const drawList = CLASSMATES.map(m => ({ y: m.y, svg: `<g transform="translate(${m.x.toFixed(1)}, ${m.y.toFixed(1)}) scale(1.06)">${renderChibiSprite(m.role, m.dir, m.phase)}</g>` }));
-          const label = state.avatar === 'kylie' ? 'KYLIE' : 'FREDDY';
-          drawList.push({
-            y: player.y,
-            svg: `<g transform="translate(${player.x.toFixed(1)}, ${player.y.toFixed(1)}) scale(1.22)">${renderChibiSprite(getProtagonistRole(), player.dir, player.moving ? player.phase : 0, state.avatarStyle)}<rect x="-19" y="-38" width="38" height="11.5" rx="5.75" fill="#1e293b" opacity="0.9"/><text x="0" y="-29.5" text-anchor="middle" font-size="7.2" font-weight="900" fill="#facc15">${label}</text></g>`
-          });
-          drawList.sort((p, q) => p.y - q.y);
-          layer.innerHTML = drawList.map(item => item.svg).join('');
-        }
-        updatePetFollowerDom();
-      } catch (e) {}
-      requestAnimationFrame(animationTick);
-    }
-
-    /* ============================================================
-       8. 角色衣櫃 UI 邏輯
-       ============================================================ */
-    let wardrobeCat = 'hair';
-    let wardrobeDir = 'front';
-
-    function openAvatarWardrobeModal() {
-      openModal('avatar-wardrobe-modal');
-      renderAvatarWardrobe();
-    }
-
-    function switchWardrobeCat(cat) {
-      wardrobeCat = cat;
-      renderAvatarWardrobe();
-    }
-
-    function setWardrobeDir(dir) {
-      wardrobeDir = dir;
-      renderAvatarWardrobe();
-    }
-
-    function selectWardrobeColor(hex) {
-      const key = wardrobeCat + 'Color';
-      state.avatarStyle[key] = hex;
-      saveState();
-      renderAvatarWardrobe();
-    }
-
-    function handleWardrobeItemClick(itemId, cost) {
-      if (!state.ownedAvatarItems.includes(itemId)) {
-        if (state.normalStars < cost) {
-          sfxWrong();
-          showToast(`還差 ${cost - state.normalStars} 顆 ⭐ 普通星喔！`);
-          return;
-        }
-        state.normalStars -= cost;
-        state.ownedAvatarItems.push(itemId);
-        sfxWin();
-        showToast('✨ 配件解鎖並穿戴完成！');
+      const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0.016;
+      lastTs = ts; simPhase += dt * 7.2;
+      const dx = player.tx - player.x, dy = player.ty - player.y, dist = Math.hypot(dx, dy);
+      if (dist > 3.5) {
+        const step = Math.min(dist, 165 * dt);
+        player.x += (dx / dist) * step; player.y += (dy / dist) * step;
+        player.dir = Math.abs(dx) >= Math.abs(dy) ? (dx >= 0 ? 'right' : 'left') : (dy >= 0 ? 'front' : 'back');
+        player.moving = true; player.phase += dt * 13.5;
+        if (ts - lastWalkSfxTs > 260) { lastWalkSfxTs = ts; sfxWalkTick(); }
       } else {
-        sfxCorrect();
+        player.moving = false; player.phase = 0;
+        /* 真的走到房子門口才開視窗 */
+        if (pendingBuildingId) {
+          const targetId = pendingBuildingId;
+          pendingBuildingId = null;
+          if (targetId === 'shop') openShopModal('pets');
+          else if (targetId === 'gym') openGymModal();
+          else openSubjectMenu(targetId);
+        }
       }
-      state.avatarStyle[wardrobeCat] = itemId;
-      saveState();
-      renderAvatarWardrobe();
-    }
 
-    function renderAvatarWardrobe() {
-      const roleName = state.avatar === 'freddy' ? 'FREDDY' : 'KYLIE';
-      const rEl = document.getElementById('wardrobe-role-name');
-      const sEl = document.getElementById('wardrobe-stars');
-      if (rEl) rEl.textContent = roleName;
-      if (sEl) sEl.textContent = state.normalStars;
-
-      ['hair', 'hat', 'bottom', 'bag'].forEach(c => {
-        const btn = document.getElementById('wcat-' + c);
-        if (btn) {
-          btn.className = c === wardrobeCat
-            ? 'px-3 py-1.5 rounded-full text-xs font-black bg-fuchsia-600 text-white shadow-sm'
-            : 'px-3 py-1.5 rounded-full text-xs font-black bg-fuchsia-50 text-fuchsia-900 border border-fuchsia-200';
+      const bubbles = [];
+      CLASSMATES.forEach((m, i) => {
+        m.timer -= dt; m.cd = Math.max(0, m.cd - dt); m.sayTimer = Math.max(0, m.sayTimer - dt);
+        if (m.mode === 'pause') { m.phase = 0; if (m.timer <= 0) { m.mode = 'walk'; m.timer = 2.5 + Math.random() * 2.0; } }
+        else {
+          const a = m.waypoints[m.seg], b = m.waypoints[(m.seg + 1) % m.waypoints.length], mdist = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+          m.t += (m.speed * dt * 55) / mdist;
+          if (m.t >= 1) { m.t = 0; m.seg = (m.seg + 1) % m.waypoints.length; }
+          const na = m.waypoints[m.seg], nb = m.waypoints[(m.seg + 1) % m.waypoints.length], vx = nb[0] - na[0], vy = nb[1] - na[1];
+          m.x = na[0] + vx * m.t; m.y = na[1] + vy * m.t;
+          m.dir = Math.abs(vx) >= Math.abs(vy) ? (vx >= 0 ? 'right' : 'left') : (vy >= 0 ? 'front' : 'back');
+          m.phase = simPhase + i * 0.9;
+          if (m.timer <= 0) { m.mode = 'pause'; m.phase = 0; m.timer = 1.5 + Math.random() * 1.7; m.dir = DIRS_ALL[Math.floor(Math.random() * DIRS_ALL.length)]; }
+        }
+        if (Math.hypot(player.x - m.x, player.y - m.y) < 95 && m.cd <= 0) {
+          m.say = GREETINGS[Math.floor(Math.random() * GREETINGS.length)];
+          m.sayTimer = 2.8; m.cd = 8.0;
+        }
+        if (m.sayTimer > 0 && m.say) {
+          const w = Math.max(84, m.say.length * 10.5 + 18);
+          bubbles.push(`<g transform="translate(${m.x.toFixed(1)}, ${(m.y - 54).toFixed(1)})"><rect x="${-w/2}" y="-14" width="${w}" height="24" rx="12" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/><text x="0" y="2" text-anchor="middle" font-size="10.5" font-weight="900" fill="#0f172a">${m.say}</text></g>`);
         }
       });
 
-      const activeColor = state.avatarStyle[wardrobeCat + 'Color'] || '#f43f5e';
-      const swatchBox = document.getElementById('wardrobe-color-swatches');
-      if (swatchBox) {
-        swatchBox.innerHTML = AVATAR_COLORS.map(c => `<button type="button" title="${c.name}" onclick="selectWardrobeColor('${c.hex}')" class="w-7 h-7 rounded-full border-2 ${activeColor === c.hex ? 'border-slate-900 scale-110' : 'border-white shadow'}" style="background:${c.hex}"></button>`).join('');
-      }
+      const speechLayer = document.getElementById('speech-bubbles-layer');
+      if (speechLayer) speechLayer.innerHTML = bubbles.join('');
 
-      const items = AVATAR_CATALOG[wardrobeCat] || [];
-      const currentId = state.avatarStyle[wardrobeCat];
-      const grid = document.getElementById('wardrobe-items-grid');
-      if (grid) {
-        grid.innerHTML = items.map(it => {
-          const owned = state.ownedAvatarItems.includes(it.id);
-          const equipped = currentId === it.id;
-          return `<button type="button" onclick="handleWardrobeItemClick('${it.id}', ${it.cost})" class="p-3 rounded-2xl border-2 text-left transition shadow-sm ${equipped ? 'border-fuchsia-500 bg-fuchsia-50' : 'border-slate-200 bg-white hover:bg-slate-50'}">
-            <div class="font-black text-sm text-slate-800">${it.name}</div>
-            <div class="text-xs font-bold mt-1 ${equipped ? 'text-fuchsia-700' : (owned ? 'text-emerald-700' : 'text-amber-700')}">${equipped ? '穿戴中 ✓' : (owned ? '點擊穿戴' : `⭐ ${it.cost} 解鎖`)}</div>
-          </button>`;
-        }).join('');
+      const layer = document.getElementById('characters-layer');
+      if (layer) {
+        const drawList = CLASSMATES.map(m => ({ y: m.y, svg: `<g transform="translate(${m.x.toFixed(1)}, ${m.y.toFixed(1)}) scale(1.06)">${renderChibiSprite(m.role, m.dir, m.phase)}</g>` }));
+        const label = state.avatar === 'kylie' ? 'KYLIE' : 'FREDDY';
+        drawList.push({
+          y: player.y,
+          svg: `<g transform="translate(${player.x.toFixed(1)}, ${player.y.toFixed(1)}) scale(1.22)">${renderChibiSprite(getProtagonistRole(), player.dir, player.moving ? player.phase : 0, state.avatarStyle)}<rect x="-19" y="-38" width="38" height="11.5" rx="5.75" fill="#1e293b" opacity="0.9"/><text x="0" y="-29.5" text-anchor="middle" font-size="7.2" font-weight="900" fill="#facc15">${label}</text></g>`
+        });
+        drawList.sort((p, q) => p.y - q.y);
+        layer.innerHTML = drawList.map(item => item.svg).join('');
       }
+      updatePetFollowerDom(dt);
+      requestAnimationFrame(animationTick);
+    }
 
-      const svg = document.getElementById('wardrobe-preview-svg');
-      if (svg) {
-        svg.innerHTML = `<g transform="scale(1.45)">${renderChibiSprite(getProtagonistRole(), wardrobeDir, 0, state.avatarStyle)}</g>`;
+    /* ================= 角色衣櫃 ================= */
+    let wardrobeCat = 'hair', wardrobeDir = 'front', wardrobeDraftStyle = null;
+    function openAvatarWardrobeModal() { wardrobeDraftStyle = Object.assign({}, state.avatarStyle); openModal('avatar-wardrobe-modal'); renderAvatarWardrobe(); }
+    function cancelAndCloseWardrobe() { wardrobeDraftStyle = null; closeModal('avatar-wardrobe-modal'); }
+    function resetWardrobeDraft() { wardrobeDraftStyle = Object.assign({}, state.avatarStyle); sfxStep(); renderAvatarWardrobe(); }
+    function switchWardrobeCat(cat) { wardrobeCat = cat; renderAvatarWardrobe(); }
+    function setWardrobeDir(dir) { wardrobeDir = dir; renderAvatarWardrobe(); }
+    function selectWardrobeColor(hex) { if (!wardrobeDraftStyle) wardrobeDraftStyle = Object.assign({}, state.avatarStyle); wardrobeDraftStyle[wardrobeCat + 'Color'] = hex; sfxStep(); renderAvatarWardrobe(); }
+    function handleWardrobeItemClick(itemId) { if (!wardrobeDraftStyle) wardrobeDraftStyle = Object.assign({}, state.avatarStyle); wardrobeDraftStyle[wardrobeCat] = itemId; sfxStep(); renderAvatarWardrobe(); }
+    function getWardrobeDraftCost() {
+      if (!wardrobeDraftStyle) return 0;
+      let total = 0;
+      ['hair', 'hat', 'bottom', 'bag'].forEach(c => {
+        const id = wardrobeDraftStyle[c];
+        if (!id || state.ownedAvatarItems.includes(id)) return;
+        const found = (AVATAR_CATALOG[c] || []).find(it => it.id === id);
+        if (found) total += found.cost;
+      });
+      return total;
+    }
+    function confirmWardrobeOutfit() {
+      if (!wardrobeDraftStyle) return;
+      const cost = getWardrobeDraftCost();
+      if (state.normalStars < cost) { sfxWrong(); showToast(`還差 ${cost - state.normalStars} 顆 ⭐ 普通星才能兌換喔！`); return; }
+      ['hair', 'hat', 'bottom', 'bag'].forEach(c => { const id = wardrobeDraftStyle[c]; if (id && !state.ownedAvatarItems.includes(id)) state.ownedAvatarItems.push(id); });
+      state.normalStars -= cost; state.avatarStyle = Object.assign({}, wardrobeDraftStyle); saveState();
+      if (cost > 0) { sfxWin(); launchConfetti(); showToast(`✨ 已兌換並穿戴（花費 ⭐ ${cost}）！`); } else { sfxCorrect(); showToast('👗 已更新穿搭！'); }
+      renderAvatarWardrobe();
+    }
+    function renderAvatarWardrobe() {
+      if (!wardrobeDraftStyle) wardrobeDraftStyle = Object.assign({}, state.avatarStyle);
+      document.getElementById('wardrobe-role-name').textContent = state.avatar === 'freddy' ? 'FREDDY' : 'KYLIE';
+      document.getElementById('wardrobe-stars').textContent = state.normalStars;
+      ['hair', 'hat', 'bottom', 'bag'].forEach(c => {
+        const btn = document.getElementById('wcat-' + c);
+        if (btn) btn.className = c === wardrobeCat ? 'px-3 py-1.5 rounded-full text-xs font-black bg-fuchsia-600 text-white shadow-sm' : 'px-3 py-1.5 rounded-full text-xs font-black bg-fuchsia-50 text-fuchsia-900 border border-fuchsia-200';
+      });
+      const activeColor = wardrobeDraftStyle[wardrobeCat + 'Color'] || '#f43f5e';
+      document.getElementById('wardrobe-color-swatches').innerHTML = AVATAR_COLORS.map(c => `<button type="button" title="${c.name}" onclick="selectWardrobeColor('${c.hex}')" class="w-7 h-7 rounded-full border-2 ${activeColor === c.hex ? 'border-slate-900 scale-110' : 'border-white shadow'}" style="background:${c.hex}"></button>`).join('');
+      const items = AVATAR_CATALOG[wardrobeCat] || [], currentId = wardrobeDraftStyle[wardrobeCat];
+      document.getElementById('wardrobe-items-grid').innerHTML = items.map(it => {
+        const owned = state.ownedAvatarItems.includes(it.id), trying = currentId === it.id;
+        return `<button type="button" onclick="handleWardrobeItemClick('${it.id}')" class="p-3 rounded-2xl border-2 text-left transition shadow-sm ${trying ? 'border-fuchsia-500 bg-fuchsia-50' : 'border-slate-200 bg-white hover:bg-slate-50'}"><div class="font-black text-sm text-slate-800">${it.name}</div><div class="text-xs font-bold mt-1 ${trying ? 'text-fuchsia-700' : (owned ? 'text-emerald-700' : 'text-amber-700')}">${trying ? '試穿中 👁️' : (owned ? '已擁有' : `⭐ ${it.cost}`)}</div></button>`;
+      }).join('');
+      const cost = getWardrobeDraftCost();
+      document.getElementById('wardrobe-tryon-summary').textContent = cost > 0 ? `試穿中：需花費 ⭐ ${cost}` : '試穿中：已擁有／無新增花費';
+      document.getElementById('btn-confirm-wardrobe').textContent = cost > 0 ? `確認兌換 (⭐ ${cost})` : '確認穿戴';
+      document.getElementById('wardrobe-preview-svg').innerHTML = `<g transform="scale(1.38)">${renderChibiSprite(getProtagonistRole(), wardrobeDir, 0, wardrobeDraftStyle)}</g>`;
+    }
+
+    /* ================= 體育館 ================= */
+    let gymMode = 'swim', swimStroke = 'butterfly', swimProgress = 0, swimPhase = 0;
+    let danceBeatTimer = null, danceStep = 0, danceRounds = 0;
+    let jumpRun = 0, jumpState = 'run', jumpDist = 0;
+
+    function openGymModal() { openModal('gym-modal'); switchGymMode(gymMode || 'swim'); }
+    function syncGymHud() {
+      const petObj = state.equippedPet ? PETS.find(p => p.id === state.equippedPet) : null;
+      document.getElementById('gym-pet-name').textContent = petObj ? petObj.name : '尚未裝備寵物（仍可運動）';
+      document.getElementById('gym-pet-affection').textContent = petObj ? getPetAffection(petObj.id) : 0;
+    }
+    function stopDanceLoop() { if (danceBeatTimer) { clearInterval(danceBeatTimer); danceBeatTimer = null; } }
+    function stopGymAudioAndClose() { stopDanceLoop(); closeModal('gym-modal'); }
+
+    function switchGymMode(mode) {
+      stopDanceLoop(); gymMode = mode;
+      ['swim', 'dance', 'jump'].forEach(m => {
+        const btn = document.getElementById('gym-tab-' + m);
+        if (btn) btn.className = m === mode ? 'px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-black bg-cyan-600 text-white shadow-sm' : 'px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-black bg-white text-cyan-900 border border-cyan-200';
+      });
+      document.getElementById('gym-swim-controls').classList.toggle('hidden', mode !== 'swim');
+      syncGymHud();
+      if (mode === 'swim') { swimProgress = 0; swimPhase = 0; setSwimStroke(swimStroke); }
+      else if (mode === 'dance') { danceStep = 0; danceRounds = 0; startDanceLoop(); renderGymStage(); }
+      else { jumpRun = 0; jumpState = 'run'; jumpDist = 0; renderGymStage(); }
+    }
+
+    function setSwimStroke(stroke) {
+      swimStroke = stroke;
+      ['butterfly', 'freestyle', 'breaststroke', 'backstroke'].forEach(s => {
+        const b = document.getElementById('stroke-' + s);
+        if (b) b.className = s === stroke ? 'px-2.5 py-1 rounded-full text-xs font-black bg-sky-600 text-white' : 'px-2.5 py-1 rounded-full text-xs font-black bg-white text-sky-900 border border-sky-200';
+      });
+      renderGymStage();
+    }
+
+    function renderSwimmerTopDown(role, style, stroke, phase, isPet = false, petId = null, petOutfit = '') {
+      const s = Math.sin(phase), c = Math.cos(phase);
+      const skin = '#fbd3b4', cap = role.top || '#2563eb', suit = role.accent || '#38bdf8';
+      let arms = '', legs = '', bodyTransform = '';
+      if (stroke === 'butterfly') {
+        const wave = s * 8;
+        bodyTransform = `translate(0, ${wave.toFixed(1)})`;
+        const armAngle = c * 55;
+        arms = `<g transform="rotate(${armAngle.toFixed(1)} 16 0)"><path d="M16,0 Q36,-24 44,-6" fill="none" stroke="${skin}" stroke-width="6.5" stroke-linecap="round"/></g><g transform="rotate(${(-armAngle).toFixed(1)} 16 0)"><path d="M16,0 Q36,24 44,6" fill="none" stroke="${skin}" stroke-width="6.5" stroke-linecap="round"/></g>`;
+        legs = `<path d="M-24,0 Q-38,${(s * 12).toFixed(1)} -50,${(-s * 8).toFixed(1)}" fill="none" stroke="${skin}" stroke-width="8" stroke-linecap="round"/>`;
+      } else if (stroke === 'freestyle') {
+        const lArm = Math.sin(phase) * 58, rArm = Math.sin(phase + Math.PI) * 58;
+        arms = `<g transform="rotate(${lArm.toFixed(1)} 14 0)"><path d="M14,0 L42,-16" stroke="${skin}" stroke-width="6" stroke-linecap="round"/></g><g transform="rotate(${rArm.toFixed(1)} 14 0)"><path d="M14,0 L42,16" stroke="${skin}" stroke-width="6" stroke-linecap="round"/></g>`;
+        legs = `<line x1="-24" y1="-5" x2="${-46 + s * 6}" y2="${-6 + c * 9}" stroke="${skin}" stroke-width="5.5" stroke-linecap="round"/><line x1="-24" y1="5" x2="${-46 - s * 6}" y2="${6 - c * 9}" stroke="${skin}" stroke-width="5.5" stroke-linecap="round"/>`;
+      } else if (stroke === 'breaststroke') {
+        const spread = Math.max(0, s) * 18;
+        arms = `<path d="M14,0 Q${30 + spread * 0.4},${-14 - spread} 42,-3" fill="none" stroke="${skin}" stroke-width="6" stroke-linecap="round"/><path d="M14,0 Q${30 + spread * 0.4},${14 + spread} 42,3" fill="none" stroke="${skin}" stroke-width="6" stroke-linecap="round"/>`;
+        legs = `<path d="M-24,-4 Q-36,${-12 - spread * 0.6} -46,-3" fill="none" stroke="${skin}" stroke-width="5.5" stroke-linecap="round"/><path d="M-24,4 Q-36,${12 + spread * 0.6} -46,3" fill="none" stroke="${skin}" stroke-width="5.5" stroke-linecap="round"/>`;
+      } else {
+        const lArm = Math.cos(phase) * 62, rArm = Math.cos(phase + Math.PI) * 62;
+        bodyTransform = `rotate(${(s * 6).toFixed(1)})`;
+        arms = `<g transform="rotate(${lArm.toFixed(1)} 12 0)"><path d="M12,0 L-22,-22" stroke="${skin}" stroke-width="6" stroke-linecap="round"/></g><g transform="rotate(${rArm.toFixed(1)} 12 0)"><path d="M12,0 L-22,22" stroke="${skin}" stroke-width="6" stroke-linecap="round"/></g>`;
+        legs = `<line x1="-24" y1="-5" x2="-48" y2="${-6 + s * 8}" stroke="${skin}" stroke-width="5.5" stroke-linecap="round"/><line x1="-24" y1="5" x2="-48" y2="${6 - s * 8}" stroke="${skin}" stroke-width="5.5" stroke-linecap="round"/>`;
+      }
+      const splash = `<ellipse cx="-32" cy="0" rx="${18 + Math.abs(s) * 10}" ry="7" fill="none" stroke="#ffffff" stroke-width="2.4" opacity="0.78"/>`;
+      if (isPet && petId) {
+        const petObj = PETS.find(p => p.id === petId) || PETS[0];
+        return `<g transform="${bodyTransform}">${splash}${legs}<ellipse cx="0" cy="0" rx="18" ry="12" fill="${petObj.body}" stroke="${petObj.paw}" stroke-width="2"/>${arms}<circle cx="15" cy="0" r="9.5" fill="${petObj.body}" stroke="${petObj.paw}" stroke-width="1.8"/>${stroke === 'backstroke' ? `<circle cx="18" cy="-3.5" r="1.7" fill="#1e293b"/><circle cx="18" cy="3.5" r="1.7" fill="#1e293b"/>` : ''}</g>`;
+      }
+      return `<g transform="${bodyTransform}">${splash}${legs}<rect x="-24" y="-11" width="38" height="22" rx="10" fill="${suit}" stroke="#ffffff" stroke-width="1.8"/>${arms}<circle cx="18" cy="0" r="10.5" fill="${cap}" stroke="#ffffff" stroke-width="1.8"/>${stroke === 'backstroke' ? `<circle cx="21" cy="-3.8" r="1.7" fill="#1e293b"/><circle cx="21" cy="3.8" r="1.7" fill="#1e293b"/>` : ''}</g>`;
+    }
+
+    function startDanceLoop() {
+      const notes = [523.25, 659.25, 783.99, 659.25, 880, 783.99, 659.25, 587.33];
+      let idx = 0;
+      danceBeatTimer = setInterval(() => { if (!state.soundOn) return; playTone(notes[idx % notes.length], 0.14, 'triangle', 0, 0.25); idx++; }, 280);
+    }
+
+    function handleGymStageClick() {
+      if (gymMode === 'swim') {
+        swimPhase += 1.25; swimProgress += 14; sfxStep();
+        if (swimProgress >= 100) {
+          swimProgress = 0;
+          const gain = state.equippedPet ? 5 : 0;
+          if (gain) addPetAffection(state.equippedPet, gain);
+          sfxWin(); launchConfetti();
+          showToast(gain ? `🏊 游完一趟！寵物親密度 +${gain}` : '🏊 游完一趟！');
+        }
+        renderGymStage();
+      } else if (gymMode === 'dance') {
+        danceStep = (danceStep + 1) % 4; danceRounds++;
+        playTone([523, 659, 784, 1046][danceStep], 0.12, 'sine', 0, 0.35);
+        if (danceRounds % 8 === 0) {
+          const gain = state.equippedPet ? 4 : 0;
+          if (gain) addPetAffection(state.equippedPet, gain);
+          sfxCorrect();
+          showToast(gain ? `💃 跳完一段節奏！寵物親密度 +${gain}` : '💃 跳得好棒！');
+        }
+        renderGymStage();
+      } else {
+        if (jumpState === 'run') {
+          jumpRun = Math.min(100, jumpRun + 18); sfxWalkTick();
+          if (jumpRun >= 100) { triggerLongJumpLaunch(); return; }
+          renderGymStage();
+        } else if (jumpState === 'done') {
+          jumpRun = 0; jumpState = 'run'; jumpDist = 0; sfxStep(); renderGymStage();
+        }
       }
     }
 
-    function movePlayerTo(nx, ny) {
-      player.tx = Math.max(55, Math.min(945, nx));
-      player.ty = Math.max(95, Math.min(545, ny));
-      sfxStep();
+    function triggerLongJumpLaunch() {
+      jumpState = 'air'; jumpDist = Math.round(280 + jumpRun * 2.4);
+      const gain = state.equippedPet ? 6 : 0;
+      if (gain) addPetAffection(state.equippedPet, gain);
+      sfxWin(); launchConfetti();
+      setTimeout(() => { jumpState = 'done'; renderGymStage(); }, 550);
+      showToast(gain ? `🏃 跳出 ${jumpDist} 公分！寵物親密度 +${gain}` : `🏃 跳出 ${jumpDist} 公分！`);
+      renderGymStage();
     }
 
+    function renderGymStage() {
+      const stage = document.getElementById('gym-stage'), status = document.getElementById('gym-status-text'), extra = document.getElementById('gym-extra-actions');
+      if (!stage) return;
+      const petId = state.equippedPet && state.ownedPets.includes(state.equippedPet) ? state.equippedPet : null;
+      const petOutfit = petId ? getPetOutfit(petId) : '';
+      const strokeLabels = { butterfly: '蝶式', freestyle: '自由式', breaststroke: '蛙式', backstroke: '仰式' };
+
+      if (gymMode === 'swim') {
+        const px = 110 + (swimProgress / 100) * 510;
+        stage.className = 'relative w-full h-72 sm:h-80 rounded-3xl overflow-hidden border-4 border-sky-300 bg-gradient-to-b from-sky-200 via-cyan-400 to-blue-600 cursor-pointer select-none';
+        stage.innerHTML = `
+          <svg viewBox="0 0 800 320" class="w-full h-full">
+            <rect x="0" y="55" width="800" height="225" fill="#06b6d4" opacity="0.45"/>
+            <line x1="0" y1="168" x2="800" y2="168" stroke="#ffffff" stroke-dasharray="18,12" stroke-width="4" opacity="0.85"/>
+            <line x1="0" y1="55" x2="800" y2="55" stroke="#ffffff" stroke-width="5"/>
+            <line x1="0" y1="280" x2="800" y2="280" stroke="#ffffff" stroke-width="5"/>
+            <g transform="translate(${px}, 122) scale(1.42)">${renderSwimmerTopDown(getProtagonistRole(), state.avatarStyle, swimStroke, swimPhase, false)}</g>
+            ${petId ? `<g transform="translate(${px + 18}, 228) scale(1.38)">${renderSwimmerTopDown(getProtagonistRole(), state.avatarStyle, swimStroke, swimPhase, true, petId, petOutfit)}</g>` : ''}
+          </svg>
+          <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 text-sky-900 text-xs font-black">🏊 ${strokeLabels[swimStroke]}泳道 · 進度 ${swimProgress}%</div>
+        `;
+        status.textContent = `俯視泳道：${strokeLabels[swimStroke]}划水前進中！一直點畫面游完一趟加親密度。`;
+        extra.innerHTML = '';
+      } else if (gymMode === 'dance') {
+        const tilt = [-10, 10, -6, 6][danceStep], hop = danceStep % 2 === 0 ? -16 : 0;
+        stage.className = 'relative w-full h-72 sm:h-80 rounded-3xl overflow-hidden border-4 border-fuchsia-300 bg-gradient-to-b from-purple-900 via-fuchsia-800 to-indigo-950 cursor-pointer select-none';
+        stage.innerHTML = `
+          <svg viewBox="0 0 800 320" class="w-full h-full">
+            <ellipse cx="400" cy="260" rx="280" ry="30" fill="#ffffff" opacity="0.18"/>
+            <g transform="translate(360, ${215 + hop}) rotate(${tilt}) scale(2.4)">${renderChibiSprite(getProtagonistRole(), 'front', danceRounds * 0.8, state.avatarStyle)}</g>
+            ${petId ? `<g transform="translate(475, ${225 - hop}) rotate(${-tilt}) scale(1.5)">${renderPetSvg(petId, petOutfit, 'front', danceRounds * 0.8)}</g>` : ''}
+          </svg>
+          <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 text-fuchsia-900 text-xs font-black">🎵 節奏舞步 #${danceStep + 1} · 已跳 ${danceRounds} 拍</div>
+        `;
+        status.textContent = '音樂播放中！一直點舞台或人物一起跳舞，每 8 拍加親密度！';
+        extra.innerHTML = '';
+      } else {
+        const runX = 90 + (jumpRun / 100) * (jumpState === 'run' ? 430 : 590);
+        const airY = jumpState === 'air' ? -85 : 0;
+        stage.className = 'relative w-full h-72 sm:h-80 rounded-3xl overflow-hidden border-4 border-amber-300 bg-gradient-to-b from-sky-200 via-emerald-200 to-amber-200 cursor-pointer select-none';
+        stage.innerHTML = `
+          <svg viewBox="0 0 800 320" class="w-full h-full">
+            <rect x="0" y="245" width="800" height="75" fill="#f59e0b"/>
+            <rect x="520" y="245" width="240" height="75" fill="#fde68a"/>
+            <g transform="translate(${runX}, ${215 + airY}) scale(2.2)">${renderChibiSprite(getProtagonistRole(), 'right', jumpRun * 0.25, state.avatarStyle)}</g>
+            ${petId ? `<g transform="translate(${runX + 75}, ${225 + airY * 0.85}) scale(1.35)">${renderPetSvg(petId, petOutfit, 'right', jumpRun * 0.25)}</g>` : ''}
+          </svg>
+          <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 text-amber-900 text-xs font-black">🏃 助跑 ${jumpRun}% ${jumpDist ? `· 成績 ${jumpDist}cm` : ''}</div>
+        `;
+        status.textContent = jumpState === 'run' ? '一直點畫面跑跑跑，或按「起跳！」飛出沙坑！' : (jumpState === 'done' ? '跳完囉！再點一下重新助跑～' : '飛起來啦！');
+        extra.innerHTML = jumpState === 'run' ? `<button type="button" onclick="event.stopPropagation(); triggerLongJumpLaunch();" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-black shadow">起跳！</button>` : '';
+      }
+    }
+
+    function movePlayerTo(nx, ny) { player.tx = Math.max(55, Math.min(945, nx)); player.ty = Math.max(95, Math.min(545, ny)); sfxStep(); }
     function handleCampusClick(ev) {
-      try {
-        const svg = document.getElementById('campus-svg');
-        if (!svg) return;
-        const rect = svg.getBoundingClientRect();
-        movePlayerTo(((ev.clientX - rect.left) / rect.width) * 1000, ((ev.clientY - rect.top) / rect.height) * 620);
-      } catch (e) {}
+      pendingBuildingId = null; // 改點草地就取消進房指令
+      const svg = document.getElementById('campus-svg'); if (!svg) return;
+      const rect = svg.getBoundingClientRect();
+      movePlayerTo(((ev.clientX - rect.left) / rect.width) * 1000, ((ev.clientY - rect.top) / rect.height) * 620);
     }
 
     async function selectAvatar(type) {
       const nextAvatar = type === 'freddy' ? 'freddy' : 'kylie';
       if (state.avatar === nextAvatar) return;
-      saveState();
-      state = loadState(nextAvatar);
-      saveState();
-      const isFallback = await loadAllBanksForAvatar(nextAvatar);
-      updateBankPill(isFallback);
-      showToast(state.avatar === 'kylie' ? '👧 已切換為 KYLIE（專屬題庫與獨立穿搭）' : '👦 已切換為 FREDDY（專屬題庫與獨立穿搭）');
+      saveState(); state = loadState(nextAvatar); saveState();
+      wardrobeDraftStyle = Object.assign({}, state.avatarStyle);
+      const isFallback = await loadAllBanksForAvatar(nextAvatar); updateBankPill(isFallback);
+      showToast(state.avatar === 'kylie' ? '👧 已切換為 KYLIE' : '👦 已切換為 FREDDY');
     }
 
     function updateBankPill(isFallback) {
-      const pill = document.getElementById('bank-status-pill');
-      if (!pill) return;
-      if (isFallback) pill.textContent = `📚 示範題庫 ${questionBank.length} 題（未偵測到外部 .js）`;
-      else pill.textContent = `📚 已載入 ${questionBank.length} 題（${loadedFileSummary.join('、') || state.avatar}）`;
+      const pill = document.getElementById('bank-status-pill'); if (!pill) return;
+      pill.textContent = isFallback ? `📚 示範題庫 ${questionBank.length} 題` : `📚 已載入 ${questionBank.length} 題（${loadedFileSummary.join('、') || state.avatar}）`;
     }
 
-    /* ============================================================
-       9. 建築互動、作答草稿與答題系統
-       ============================================================ */
-    let activeQuestions = [], currentIdx = 0, userAnswers = [], isRebirthMode = false, activeSubject = 'social', currentWrongTab = 'social';
-    let activeQuizKey = '';
-
-    function getQuizDraftKey(gradeId, subjectId, unitFilter, rebirth) {
-      return `dongmen_rpg_v6_draft_${state.avatar}_${gradeId}_${subjectId}_${rebirth ? 'rebirth' : 'normal'}_${unitFilter || 'all'}`;
-    }
-
-    function saveQuizDraft() {
-      if (!activeQuizKey || !activeQuestions.length) return;
-      try {
-        localStorage.setItem(activeQuizKey, JSON.stringify({
-          ids: activeQuestions.map(q => q.id),
-          currentIdx,
-          userAnswers,
-          updatedAt: Date.now()
-        }));
-      } catch (e) {}
-    }
-
-    function clearQuizDraft(key) {
-      try { if (key) localStorage.removeItem(key); } catch (e) {}
-    }
+    let activeQuestions = [], currentIdx = 0, userAnswers = [], isRebirthMode = false, activeSubject = 'social', currentWrongTab = 'social', activeQuizKey = '', quizStreak = 0;
+    function getQuizDraftKey(gradeId, subjectId, unitFilter, rebirth) { return `dongmen_rpg_v6_draft_${state.avatar}_${gradeId}_${subjectId}_${rebirth ? 'rebirth' : 'normal'}_${unitFilter || 'all'}`; }
+    function saveQuizDraft() { if (!activeQuizKey || !activeQuestions.length) return; try { localStorage.setItem(activeQuizKey, JSON.stringify({ ids: activeQuestions.map(q => q.id), currentIdx, userAnswers, quizStreak, updatedAt: Date.now() })); } catch (e) {} }
+    function clearQuizDraft(key) { try { if (key) localStorage.removeItem(key); } catch (e) {} }
 
     const SUBJECT_NAMES = { social: '社會科', science: '自然科', chinese: '國文科', math: '數學科' };
-    const GRADE_LIST = [
-      { id: 'g4a', label: '四上' }, { id: 'g4b', label: '四下' },
-      { id: 'g5a', label: '五上' }, { id: 'g5b', label: '五下' },
-      { id: 'g6a', label: '六上' }, { id: 'g6b', label: '六下' }
-    ];
-
+    const GRADE_LIST = [{ id: 'g4a', label: '四上' }, { id: 'g4b', label: '四下' }, { id: 'g5a', label: '五上' }, { id: 'g5b', label: '五下' }, { id: 'g6a', label: '六上' }, { id: 'g6b', label: '六下' }];
     const SUBJECT_UNITS = {
       chinese: { prefix: 'l', count: 12, midMax: 6, label: (n) => `第${n}課`, midLabel: '期中（1～6課）', finalLabel: '期末（7～12課）' },
-      math:    { prefix: 'u', count: 6,  midMax: 3, label: (n) => `單元 ${n}`, midLabel: '期中（單元1～3）', finalLabel: '期末（單元4～6）' },
-      social:  { prefix: 'u', count: 4,  midMax: 2, label: (n) => `單元 ${n}`, midLabel: '期中（單元1～2）', finalLabel: '期末（單元3～4）' },
-      science: { prefix: 'u', count: 4,  midMax: 2, label: (n) => `單元 ${n}`, midLabel: '期中（單元1～2）', finalLabel: '期末（單元3～4）' }
+      math: { prefix: 'u', count: 6, midMax: 3, label: (n) => `單元 ${n}`, midLabel: '期中（單元1～3）', finalLabel: '期末（單元4～6）' },
+      social: { prefix: 'u', count: 4, midMax: 2, label: (n) => `單元 ${n}`, midLabel: '期中（單元1～2）', finalLabel: '期末（單元3～4）' },
+      science: { prefix: 'u', count: 4, midMax: 2, label: (n) => `單元 ${n}`, midLabel: '期中（單元1～2）', finalLabel: '期末（單元3～4）' }
     };
 
-    function getExamPart(subjectId, unitCode) {
-      const cfg = SUBJECT_UNITS[subjectId] || SUBJECT_UNITS.social;
-      const num = parseInt(String(unitCode || '').replace(/\D+/g, ''), 10);
-      if (!num || Number.isNaN(num)) return 'mid';
-      return num <= cfg.midMax ? 'mid' : 'final';
-    }
-
-    function getWrongExamKey(subjectId, gradeId, examPart) {
-      return `${state.avatar}_${subjectId}_${gradeId}_${examPart}`;
-    }
-
-    function getSubjectQuestions(subjectId, gradeId) {
-      const targetGrade = gradeId || state.selectedGrade || 'g6a';
-      return questionBank.filter(q => (q.subject || 'social') === subjectId && (!q.grade || q.grade === targetGrade));
-    }
+    function getExamPart(subjectId, unitCode) { const cfg = SUBJECT_UNITS[subjectId] || SUBJECT_UNITS.social, num = parseInt(String(unitCode || '').replace(/\D+/g, ''), 10); return (!num || Number.isNaN(num)) ? 'mid' : (num <= cfg.midMax ? 'mid' : 'final'); }
+    function getWrongExamKey(subjectId, gradeId, examPart) { return `${state.avatar}_${subjectId}_${gradeId}_${examPart}`; }
+    function getSubjectQuestions(subjectId, gradeId) { const targetGrade = gradeId || state.selectedGrade || 'g6a'; return questionBank.filter(q => (q.subject || 'social') === subjectId && (!q.grade || q.grade === targetGrade)); }
 
     const BLDG_META = {
-      social: { title: '📘 社會館', pos: [180, 190] },
-      science: { title: '🔬 自然館', pos: [180, 390] },
-      chinese: { title: '📖 國文館', pos: [820, 190] },
-      math: { title: '📐 數學館', pos: [820, 390] },
-      shop: { title: '🎁 許願兌換屋', pos: [500, 168] }
+      social: { title: '社會館', pos: [118, 194] }, science: { title: '自然館', pos: [118, 456] },
+      chinese: { title: '國文館', pos: [874, 182] }, math: { title: '數學館', pos: [528, 178] },
+      shop: { title: '許願兌換屋', pos: [908, 330] }, gym: { title: '體育館', pos: [908, 478] }
     };
 
-    let enterBuildingTimer = null;
+    /* 點建築：只設定目標與 pendingBuildingId，走到門口才觸發開窗 */
     function handleBuildingClick(ev, id) {
-      if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
-      const meta = BLDG_META[id];
-      if (!meta) return;
+      if (ev && ev.stopPropagation) ev.stopPropagation();
+      const meta = BLDG_META[id]; if (!meta) return;
+      pendingBuildingId = id;
       movePlayerTo(meta.pos[0], meta.pos[1]);
-      if (enterBuildingTimer) { clearTimeout(enterBuildingTimer); enterBuildingTimer = null; }
-      enterBuildingTimer = setTimeout(() => {
-        enterBuildingTimer = null;
-        if (id === 'shop') openShopModal('pets');
-        else openSubjectMenu(id);
-      }, 280);
     }
 
     function openSubjectMenu(subjectId) {
       activeSubject = subjectId || 'social';
-      const curGrade = state.selectedGrade || 'g6a';
-      const curGradeLabel = (GRADE_LIST.find(g => g.id === curGrade) || {}).label || '六上';
-      const cfg = SUBJECT_UNITS[activeSubject] || SUBJECT_UNITS.social;
-      const roleName = state.avatar === 'freddy' ? 'FREDDY' : 'KYLIE';
-      const titleEl = document.getElementById('subject-menu-title');
-      if (titleEl) titleEl.textContent = `${BLDG_META[activeSubject]?.title || '📘 學科挑戰'}（${roleName} · ${curGradeLabel}）`;
-
+      const curGrade = state.selectedGrade || 'g6a', curGradeLabel = (GRADE_LIST.find(g => g.id === curGrade) || {}).label || '六上';
+      const cfg = SUBJECT_UNITS[activeSubject] || SUBJECT_UNITS.social, roleName = state.avatar === 'freddy' ? 'FREDDY' : 'KYLIE';
+      document.getElementById('subject-menu-title').textContent = `${BLDG_META[activeSubject]?.title || '學科挑戰'}（${roleName} · ${curGradeLabel}）`;
       const subjectQs = getSubjectQuestions(activeSubject, curGrade);
       const midWrongIds = state.wrongByExam?.[getWrongExamKey(activeSubject, curGrade, 'mid')] || [];
       const finalWrongIds = state.wrongByExam?.[getWrongExamKey(activeSubject, curGrade, 'final')] || [];
-
       const gradeBtns = `<div class="col-span-1 sm:col-span-2 flex flex-wrap gap-1.5 pb-2 border-b border-slate-200"><span class="text-xs font-black text-slate-500 self-center mr-1">年級：</span>${GRADE_LIST.map(g => `<button type="button" onclick="selectGradeAndRefresh('${g.id}')" class="px-2.5 py-1 rounded-full text-xs font-black transition ${g.id === curGrade ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-indigo-50'}">${g.label}</button>`).join('')}</div>`;
-
       let unitBtns = '';
       for (let i = 1; i <= cfg.count; i++) {
-        const uCode = cfg.prefix + i;
-        const cnt = subjectQs.filter(q => q.unit === uCode).length;
+        const uCode = cfg.prefix + i, cnt = subjectQs.filter(q => q.unit === uCode).length;
         unitBtns += `<button type="button" onclick="closeModal('subject-menu-modal'); startQuiz(false, '${activeSubject}', '${uCode}')" class="p-2.5 rounded-2xl border-2 text-left transition shadow-sm ${cnt > 0 ? 'bg-sky-50 hover:bg-sky-100 border-sky-200' : 'bg-slate-50 border-slate-200 opacity-70'}"><div class="text-sm font-black text-slate-800">${cfg.label(i)}</div><div class="text-[11px] font-bold text-slate-500">${cnt} 題</div></button>`;
       }
-
-      const midCount = subjectQs.filter(q => getExamPart(activeSubject, q.unit) === 'mid').length;
-      const finalCount = subjectQs.filter(q => getExamPart(activeSubject, q.unit) === 'final').length;
-      const expectedFile = `${state.avatar}_${activeSubject}.js`;
-
-      const box = document.getElementById('subject-menu-options');
-      if (box) {
-        box.innerHTML = `${gradeBtns}<div class="col-span-1 sm:col-span-2 grid grid-cols-2 sm:grid-cols-3 gap-2">${unitBtns}</div><div class="col-span-1 sm:col-span-2 pt-2 border-t border-slate-200 grid grid-cols-2 gap-2"><button type="button" onclick="closeModal('subject-menu-modal'); startQuiz(false, '${activeSubject}', 'mid')" class="p-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-200 text-left shadow-sm"><div class="text-sm font-black text-emerald-900">📝 ${cfg.midLabel}</div><div class="text-[11px] font-bold text-emerald-700">${midCount} 題</div></button><button type="button" onclick="closeModal('subject-menu-modal'); startQuiz(false, '${activeSubject}', 'final')" class="p-3 rounded-2xl bg-indigo-50 hover:bg-indigo-100 border-2 border-indigo-200 text-left shadow-sm"><div class="text-sm font-black text-indigo-900">🏁 ${cfg.finalLabel}</div><div class="text-[11px] font-bold text-indigo-700">${finalCount} 題</div></button><button type="button" onclick="closeModal('subject-menu-modal'); startQuiz(true, '${activeSubject}', 'mid')" class="p-3 rounded-2xl bg-rose-50 hover:bg-rose-100 border-2 border-rose-200 text-left shadow-sm"><div class="text-sm font-black text-rose-800">🔄 期中錯題</div><div class="text-[11px] font-bold text-rose-600">${midWrongIds.length} 題待重練</div></button><button type="button" onclick="closeModal('subject-menu-modal'); startQuiz(true, '${activeSubject}', 'final')" class="p-3 rounded-2xl bg-pink-50 hover:bg-pink-100 border-2 border-pink-200 text-left shadow-sm"><div class="text-sm font-black text-pink-800">🔄 期末錯題</div><div class="text-[11px] font-bold text-pink-600">${finalWrongIds.length} 題待重練</div></button></div>${subjectQs.length === 0 ? `<div class="col-span-1 sm:col-span-2 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-900 text-center">尚未偵測到 <code>${expectedFile}</code>（或 <code>questions.js</code> 備援）</div>` : ''}`;
-      }
+      document.getElementById('subject-menu-options').innerHTML = `${gradeBtns}<div class="col-span-1 sm:col-span-2 grid grid-cols-2 sm:grid-cols-3 gap-2">${unitBtns}</div><div class="col-span-1 sm:col-span-2 pt-2 border-t border-slate-200 grid grid-cols-2 gap-2"><button type="button" onclick="closeModal('subject-menu-modal'); startQuiz(false, '${activeSubject}', 'mid')" class="p-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-200 text-left shadow-sm"><div class="text-sm font-black text-emerald-900">📝 ${cfg.midLabel}</div></button><button type="button" onclick="closeModal('subject-menu-modal'); startQuiz(false, '${activeSubject}', 'final')" class="p-3 rounded-2xl bg-indigo-50 hover:bg-indigo-100 border-2 border-indigo-200 text-left shadow-sm"><div class="text-sm font-black text-indigo-900">🏁 ${cfg.finalLabel}</div></button><button type="button" onclick="closeModal('subject-menu-modal'); startQuiz(true, '${activeSubject}', 'mid')" class="p-3 rounded-2xl bg-rose-50 hover:bg-rose-100 border-2 border-rose-200 text-left shadow-sm"><div class="text-sm font-black text-rose-800">🔄 期中錯題 (${midWrongIds.length})</div></button><button type="button" onclick="closeModal('subject-menu-modal'); startQuiz(true, '${activeSubject}', 'final')" class="p-3 rounded-2xl bg-pink-50 hover:bg-pink-100 border-2 border-pink-200 text-left shadow-sm"><div class="text-sm font-black text-pink-800">🔄 期末錯題 (${finalWrongIds.length})</div></button></div>`;
       openModal('subject-menu-modal');
     }
 
     function selectGradeAndRefresh(gradeId) { state.selectedGrade = gradeId; saveState(); openSubjectMenu(activeSubject); }
 
     function startQuiz(rebirth, subjectId, unitFilter) {
-      isRebirthMode = !!rebirth;
-      activeSubject = subjectId || 'social';
-      const curGrade = state.selectedGrade || 'g6a';
-      const subjectQs = getSubjectQuestions(activeSubject, curGrade);
-      if (subjectQs.length === 0) { showToast(`尚未載入 ${state.avatar}_${activeSubject}.js 題庫喔！`); return; }
-
+      isRebirthMode = !!rebirth; activeSubject = subjectId || 'social';
+      const curGrade = state.selectedGrade || 'g6a', subjectQs = getSubjectQuestions(activeSubject, curGrade);
+      if (!subjectQs.length) { showToast(`尚未載入 ${state.avatar}_${activeSubject}.js 題庫喔！`); return; }
       if (isRebirthMode) {
-        if (unitFilter === 'wrong') {
-          const ids = state.wrongBySubject[activeSubject] || [];
-          activeQuestions = subjectQs.filter(q => ids.includes(q.id));
-        } else {
-          const examPart = (unitFilter === 'final') ? 'final' : 'mid';
-          const wrongIds = state.wrongByExam?.[getWrongExamKey(activeSubject, curGrade, examPart)] || [];
-          activeQuestions = subjectQs.filter(q => wrongIds.includes(q.id));
-        }
-        if (activeQuestions.length === 0) { showToast(`🎉 太棒了！${SUBJECT_NAMES[activeSubject]}目前沒有錯題喔～`); return; }
+        const ids = unitFilter === 'wrong' ? (state.wrongBySubject[activeSubject] || []) : (state.wrongByExam?.[getWrongExamKey(activeSubject, curGrade, unitFilter === 'final' ? 'final' : 'mid')] || []);
+        activeQuestions = subjectQs.filter(q => ids.includes(q.id));
+        if (!activeQuestions.length) { showToast(`🎉 ${SUBJECT_NAMES[activeSubject]}目前沒有錯題喔～`); return; }
       } else if (unitFilter === 'mid' || unitFilter === 'final') {
         activeQuestions = subjectQs.filter(q => getExamPart(activeSubject, q.unit) === unitFilter);
-        if (activeQuestions.length === 0) { showToast(`此範圍（${unitFilter === 'mid' ? '期中' : '期末'}）目前尚無題目喔！`); return; }
       } else if (unitFilter && unitFilter !== 'all') {
         activeQuestions = subjectQs.filter(q => q.unit === unitFilter);
-        if (activeQuestions.length === 0) { showToast('此單元／課次目前尚無題目喔！'); return; }
-      } else {
-        activeQuestions = subjectQs;
-      }
+      } else activeQuestions = subjectQs;
+      if (!activeQuestions.length) { showToast('此範圍目前尚無題目喔！'); return; }
 
       activeQuizKey = getQuizDraftKey(curGrade, activeSubject, unitFilter, isRebirthMode);
-      currentIdx = 0;
-      userAnswers = activeQuestions.map(() => null);
-
-      try {
-        const rawDraft = localStorage.getItem(activeQuizKey);
-        if (rawDraft) {
-          const draft = JSON.parse(rawDraft);
-          const sameSet = Array.isArray(draft.ids) && draft.ids.length === activeQuestions.length && draft.ids.every((id, idx) => id === activeQuestions[idx].id);
-          if (sameSet && Array.isArray(draft.userAnswers)) {
-            userAnswers = activeQuestions.map((_, idx) => typeof draft.userAnswers[idx] === 'number' ? draft.userAnswers[idx] : null);
-            const firstUnanswered = userAnswers.findIndex(v => v === null);
-            const savedIdx = Number.isInteger(draft.currentIdx) ? draft.currentIdx : 0;
-            currentIdx = firstUnanswered >= 0 ? firstUnanswered : Math.min(savedIdx, activeQuestions.length - 1);
-            showToast(`↩️ 已接續作答（第 ${currentIdx + 1} 題）`);
-          }
-        }
-      } catch (e) {}
-
-      const subName = SUBJECT_NAMES[activeSubject] || '綜合科';
-      let titleText = BLDG_META[activeSubject]?.title || '📘 綜合挑戰';
-      if (isRebirthMode) titleText = `🔄 ${subName}・錯題重練`;
-      else if (unitFilter === 'mid') titleText += '｜期中範圍';
-      else if (unitFilter === 'final') titleText += '｜期末範圍';
-      else titleText += `｜${unitFilter}`;
-
-      document.getElementById('quiz-title').textContent = titleText;
-      document.getElementById('quiz-mode-badge').textContent = isRebirthMode ? `${subName} 補救星模式` : `共 ${activeQuestions.length} 題`;
-      openModal('quiz-modal');
-      renderQuestion();
+      currentIdx = 0; userAnswers = activeQuestions.map(() => null); quizStreak = 0;
+      document.getElementById('quiz-title').textContent = `${BLDG_META[activeSubject]?.title || '挑戰'}｜${unitFilter}`;
+      document.getElementById('quiz-mode-badge').textContent = isRebirthMode ? '錯題重練' : `共 ${activeQuestions.length} 題`;
+      openModal('quiz-modal'); renderQuestion();
     }
 
     function openWrongRebirth() { openModal('wrong-modal'); switchWrongTab(currentWrongTab || 'social'); }
-
     function switchWrongTab(sub) {
       currentWrongTab = sub || 'social';
       ['social', 'science', 'chinese', 'math'].forEach(k => {
         const btn = document.getElementById('wtab-' + k);
-        if (!btn) return;
-        const cnt = (state.wrongBySubject[k] || []).length;
-        btn.textContent = `${SUBJECT_NAMES[k]} (${cnt})`;
-        btn.className = k === currentWrongTab ? 'px-3 py-1.5 rounded-full text-xs sm:text-sm font-black bg-rose-500 text-white shadow-sm' : 'px-3 py-1.5 rounded-full text-xs sm:text-sm font-black bg-white text-rose-800 border border-rose-200 hover:bg-rose-100';
+        if (btn) { btn.textContent = `${SUBJECT_NAMES[k]} (${(state.wrongBySubject[k] || []).length})`; btn.className = k === currentWrongTab ? 'px-3 py-1.5 rounded-full text-xs sm:text-sm font-black bg-rose-500 text-white shadow-sm' : 'px-3 py-1.5 rounded-full text-xs sm:text-sm font-black bg-white text-rose-800 border border-rose-200'; }
       });
       renderWrongTabContent();
     }
-
     function renderWrongTabContent() {
-      const box = document.getElementById('wrong-modal-content');
-      if (!box) return;
-      const ids = state.wrongBySubject[currentWrongTab] || [];
-      const list = questionBank.filter(q => (q.subject || 'social') === currentWrongTab && ids.includes(q.id));
-      if (list.length === 0) {
-        box.innerHTML = `<div class="p-8 text-center rounded-2xl bg-emerald-50 border-2 border-emerald-200 text-emerald-800 font-black">🎉 ${SUBJECT_NAMES[currentWrongTab]}目前沒有錯題，繼續保持！</div>`;
-        return;
-      }
-      box.innerHTML = `<div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-200"><span class="text-sm font-black text-slate-700">${SUBJECT_NAMES[currentWrongTab]} 共有 ${list.length} 題待重練</span><button type="button" onclick="closeModal('wrong-modal'); startQuiz(true, '${currentWrongTab}', 'wrong')" class="px-4 py-2 rounded-full bg-rose-500 hover:bg-rose-600 text-white text-xs sm:text-sm font-black shadow-sm">開始重練此科錯題 →</button></div><div class="space-y-2">${list.map((q, idx) => `<div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><div class="text-sm font-bold text-slate-800">${idx + 1}. ${q.question}</div></div>`).join('')}</div>`;
-    }
-
-    function getTypeBadge(type) {
-      if (type === 'tf') return { label: '是非題', cls: 'bg-purple-100 text-purple-800 border-purple-200' };
-      if (type === 'logic') return { label: '邏輯情境題', cls: 'bg-orange-100 text-orange-800 border-orange-200' };
-      return { label: '選擇題', cls: 'bg-sky-100 text-sky-800 border-sky-200' };
+      const box = document.getElementById('wrong-modal-content'), ids = state.wrongBySubject[currentWrongTab] || [], list = questionBank.filter(q => (q.subject || 'social') === currentWrongTab && ids.includes(q.id));
+      if (!list.length) { box.innerHTML = `<div class="p-8 text-center rounded-2xl bg-emerald-50 border-2 border-emerald-200 text-emerald-800 font-black">🎉 ${SUBJECT_NAMES[currentWrongTab]}目前沒有錯題！</div>`; return; }
+      box.innerHTML = `<div class="flex justify-between items-center pb-2 border-b"><span class="text-sm font-black">${SUBJECT_NAMES[currentWrongTab]} 共有 ${list.length} 題</span><button type="button" onclick="closeModal('wrong-modal'); startQuiz(true, '${currentWrongTab}', 'wrong')" class="px-4 py-2 rounded-full bg-rose-500 text-white text-xs font-black">開始重練 →</button></div>` + list.map((q, i) => `<div class="p-3 rounded-2xl bg-slate-50 border text-sm font-bold">${i + 1}. ${q.question}</div>`).join('');
     }
 
     function renderQuestion() {
-      try {
-        const q = activeQuestions[currentIdx];
-        if (!q) return;
-        const petObj = state.equippedPet ? PETS.find(p => p.id === state.equippedPet) : null;
-        document.getElementById('q-index').textContent = currentIdx + 1;
-        document.getElementById('q-total').textContent = activeQuestions.length;
-        document.getElementById('q-topic').textContent = q.unitName || q.topic || '綜合科';
-        const tb = getTypeBadge(q.type);
-        document.getElementById('q-meta-badges').innerHTML = `<span class="px-2.5 py-0.5 rounded-full border text-xs font-black ${tb.cls}">${tb.label}</span>${q.unitName ? `<span class="px-2.5 py-0.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-800 text-xs font-black">${q.unitName}</span>` : ''}${q.tag ? `<span class="px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-black">${q.tag}</span>` : ''}`;
-        document.getElementById('q-text').textContent = q.question;
-        document.getElementById('quiz-pet-icon').innerHTML = petObj ? renderPetSvg(state.equippedPet, getPetOutfit(state.equippedPet), 'front') : '<div class="w-full h-full rounded-full bg-amber-200 flex items-center justify-center text-2xl shadow-sm">⭐</div>';
-
-        const chosen = userAnswers[currentIdx];
-        document.getElementById('q-options').innerHTML = q.options.map((opt, idx) => {
-          let cls = 'bg-white hover:bg-sky-50 border-slate-300 text-slate-800';
-          if (chosen !== null) {
-            if (idx === q.answer) cls = 'bg-emerald-100 border-emerald-500 text-emerald-950';
-            else if (idx === chosen && idx !== q.answer) cls = 'bg-rose-50 border-rose-400 text-rose-900';
-            else cls = 'bg-slate-50 border-slate-200 text-slate-400';
-          }
-          const label = q.type === 'tf' ? (idx === 0 ? '⭕' : '❌') : String.fromCharCode(65 + idx);
-          return `<button type="button" ${chosen !== null ? 'disabled' : ''} onclick="answerQuestion(${idx})" class="w-full text-left px-4 py-3 rounded-2xl border-2 font-black text-sm sm:text-base transition flex items-center gap-3 ${cls}"><span class="w-7 h-7 rounded-full bg-slate-100 text-slate-700 text-xs flex items-center justify-center shrink-0">${label}</span><span>${opt}</span></button>`;
-        }).join('');
-
-        const expBox = document.getElementById('q-explain-box'), tipBox = document.getElementById('q-tip-box');
-        if (chosen !== null) {
-          const ok = chosen === q.answer;
-          expBox.classList.remove('hidden');
-          document.getElementById('q-explain-title').textContent = ok ? '🎉 答對了！你超厲害～' : '💡 差一點點！我們一起看重點：';
-          document.getElementById('q-explain-title').className = ok ? 'text-base font-black text-emerald-700' : 'text-base font-black text-amber-800';
-          document.getElementById('q-explain-text').innerHTML = q.whyWrong || q.explanation || '';
-          if (q.tip) { tipBox.classList.remove('hidden'); tipBox.innerHTML = `✨ 破題小撇步：${q.tip}`; }
-          else { tipBox.classList.add('hidden'); tipBox.innerHTML = ''; }
-          document.getElementById('quiz-pet-msg').textContent = ok ? (petObj ? `太棒了！${petObj.name}為你歡呼～` : '太棒了！再接再厲存星星換寵物喔～') : '沒關係！這題超容易混淆，看完重點下次一定會！';
-        } else {
-          expBox.classList.add('hidden'); tipBox.classList.add('hidden');
-          document.getElementById('quiz-pet-msg').textContent = petObj ? petObj.cheer : '存滿 ⭐ 100 就能到許願屋兌換可愛寵物陪你走喔！';
-        }
-
-        document.getElementById('btn-prev-q').disabled = currentIdx === 0;
-        document.getElementById('btn-prev-q').style.opacity = currentIdx === 0 ? '0.45' : '1';
-        document.getElementById('btn-next-q').textContent = currentIdx === activeQuestions.length - 1 ? '完成挑戰 🎉' : '下一題 →';
-      } catch (e) {}
+      const q = activeQuestions[currentIdx]; if (!q) return;
+      const petObj = state.equippedPet ? PETS.find(p => p.id === state.equippedPet) : null;
+      document.getElementById('q-index').textContent = currentIdx + 1;
+      document.getElementById('q-total').textContent = activeQuestions.length;
+      document.getElementById('q-topic').textContent = q.unitName || q.topic || '綜合科';
+      document.getElementById('q-streak').textContent = quizStreak;
+      document.getElementById('q-meta-badges').innerHTML = state.masteredIds.includes(q.id) ? `<span class="px-2.5 py-0.5 rounded-full bg-slate-100 border text-slate-600 text-xs font-black">已拿過⭐</span>` : '';
+      document.getElementById('q-text').textContent = q.question;
+      document.getElementById('quiz-pet-icon').innerHTML = petObj ? renderPetSvg(state.equippedPet, getPetOutfit(state.equippedPet), 'front', 0) : '<div class="w-full h-full rounded-full bg-amber-200 flex items-center justify-center text-2xl">⭐</div>';
+      const chosen = userAnswers[currentIdx];
+      document.getElementById('q-options').innerHTML = q.options.map((opt, idx) => {
+        let cls = 'bg-white hover:bg-sky-50 border-slate-300 text-slate-800';
+        if (chosen !== null) cls = idx === q.answer ? 'bg-emerald-100 border-emerald-500 text-emerald-950' : (idx === chosen ? 'bg-rose-50 border-rose-400 text-rose-900' : 'bg-slate-50 border-slate-200 text-slate-400');
+        return `<button type="button" ${chosen !== null ? 'disabled' : ''} onclick="answerQuestion(${idx})" class="w-full text-left px-4 py-3 rounded-2xl border-2 font-black text-sm flex items-center gap-3 ${cls}"><span class="w-7 h-7 rounded-full bg-slate-100 text-slate-700 text-xs flex items-center justify-center shrink-0">${String.fromCharCode(65 + idx)}</span><span>${opt}</span></button>`;
+      }).join('');
+      const expBox = document.getElementById('q-explain-box');
+      if (chosen !== null) { expBox.classList.remove('hidden'); document.getElementById('q-explain-title').textContent = chosen === q.answer ? '🎉 答對了！' : '💡 重點解析：'; document.getElementById('q-explain-text').innerHTML = q.whyWrong || q.explanation || ''; }
+      else expBox.classList.add('hidden');
+      document.getElementById('btn-prev-q').disabled = currentIdx === 0;
+      document.getElementById('btn-next-q').textContent = currentIdx === activeQuestions.length - 1 ? '完成挑戰 🎉' : '下一題 →';
     }
 
     function answerQuestion(idx) {
       if (userAnswers[currentIdx] !== null) return;
       userAnswers[currentIdx] = idx;
-      const q = activeQuestions[currentIdx];
-      const sub = q.subject || activeSubject || 'social';
-      const gradeId = q.grade || state.selectedGrade || 'g6a';
-      const examPart = getExamPart(sub, q.unit);
-      const exKey = getWrongExamKey(sub, gradeId, examPart);
-      const ok = idx === q.answer;
-
-      if (!state.wrongBySubject[sub]) state.wrongBySubject[sub] = [];
-      if (!state.wrongByExam) state.wrongByExam = {};
-      if (!state.wrongByExam[exKey]) state.wrongByExam[exKey] = [];
-
-      const t = q.unitName || q.topic || SUBJECT_NAMES[sub] || '綜合科';
+      const q = activeQuestions[currentIdx], sub = q.subject || activeSubject || 'social', exKey = getWrongExamKey(sub, q.grade || state.selectedGrade || 'g6a', getExamPart(sub, q.unit)), ok = idx === q.answer;
+      const t = q.unitName || SUBJECT_NAMES[sub];
       if (!state.topicStats[t]) state.topicStats[t] = { right: 0, total: 0 };
       state.topicStats[t].total += 1;
-
       if (ok) {
-        state.topicStats[t].right += 1; state.normalStars += 1; sfxCorrect();
-        if (isRebirthMode) {
-          state.wrongBySubject[sub] = state.wrongBySubject[sub].filter(id => id !== q.id);
-          state.wrongByExam[exKey] = state.wrongByExam[exKey].filter(id => id !== q.id);
-          showToast('🎉 錯題重生成功！獲得 ⭐ 補救星 +1');
-        } else showToast('⭐ 答對了！獲得普通星 +1');
+        state.topicStats[t].right += 1; quizStreak += 1;
+        let msg = '';
+        if (quizStreak % 10 === 0) { state.rainbowStars += 1; msg = '＋🌈 連對 10 題獎勵！'; launchConfetti(); }
+        if (!state.masteredIds.includes(q.id)) { state.masteredIds.push(q.id); state.normalStars += 1; sfxCorrect(); showToast(`⭐ 首次答對 +1 ${msg}`); }
+        else { sfxCorrect(); showToast(`✅ 答對了（此題已拿過 ⭐，連對 ${quizStreak}）${msg}`); }
+        if (isRebirthMode) { state.wrongBySubject[sub] = (state.wrongBySubject[sub] || []).filter(id => id !== q.id); state.wrongByExam[exKey] = (state.wrongByExam[exKey] || []).filter(id => id !== q.id); }
       } else {
-        sfxWrong();
+        quizStreak = 0; sfxWrong();
         if (!state.wrongBySubject[sub].includes(q.id)) state.wrongBySubject[sub].push(q.id);
+        if (!state.wrongByExam[exKey]) state.wrongByExam[exKey] = [];
         if (!state.wrongByExam[exKey].includes(q.id)) state.wrongByExam[exKey].push(q.id);
-        showToast(`💡 已收進【${SUBJECT_NAMES[sub]} · ${examPart === 'mid' ? '期中' : '期末'}】錯題本！`);
+        showToast('💡 連對歸零，已收進錯題本！');
       }
-      saveState();
-      renderQuestion();
-      saveQuizDraft();
+      saveState(); renderQuestion(); saveQuizDraft();
     }
 
-    function prevQuestion() { if (currentIdx > 0) { currentIdx -= 1; renderQuestion(); saveQuizDraft(); } }
-    function nextQuestion() {
-      if (currentIdx < activeQuestions.length - 1) { currentIdx += 1; renderQuestion(); saveQuizDraft(); }
-      else { clearQuizDraft(activeQuizKey); activeQuizKey = ''; sfxWin(); launchConfetti(); closeModal('quiz-modal'); showToast('🎊 挑戰完成！繼續加油存星星～'); }
-    }
+    function prevQuestion() { if (currentIdx > 0) { currentIdx -= 1; renderQuestion(); } }
+    function nextQuestion() { if (currentIdx < activeQuestions.length - 1) { currentIdx += 1; renderQuestion(); } else { clearQuizDraft(activeQuizKey); sfxWin(); launchConfetti(); closeModal('quiz-modal'); } }
 
-    /* ============================================================
-       10. 許願兌換屋 / 弱點分析 / 爸媽加碼星（密碼 825982）
-       ============================================================ */
     let currentShopTab = 'pets';
     function openShopModal(tab) { currentShopTab = tab || 'pets'; openModal('shop-modal'); switchShopTab(currentShopTab); }
     function switchShopTab(tab) {
       currentShopTab = tab;
       ['pets', 'wardrobe', 'dressing', 'wishes'].forEach(t => {
         const btn = document.getElementById('tab-' + t);
-        if (btn) btn.className = t === tab ? 'px-3 py-1.5 rounded-full text-xs sm:text-sm font-black bg-amber-500 text-white shadow-sm' : 'px-3 py-1.5 rounded-full text-xs sm:text-sm font-black bg-white text-amber-900 border border-amber-200 hover:bg-amber-100';
+        if (btn) btn.className = t === tab ? 'px-3 py-1.5 rounded-full text-xs sm:text-sm font-black bg-amber-500 text-white shadow-sm' : 'px-3 py-1.5 rounded-full text-xs sm:text-sm font-black bg-white text-amber-900 border border-amber-200';
       });
       renderShopContent();
     }
-
     function renderShopContent() {
       const box = document.getElementById('shop-content');
-      if (!box) return;
       document.getElementById('shop-normal').textContent = state.normalStars;
       document.getElementById('shop-rainbow').textContent = state.rainbowStars;
-
       if (currentShopTab === 'pets') {
-        box.innerHTML = `<p class="text-xs sm:text-sm font-bold text-slate-600 mb-3">一般夥伴 <b>⭐ 100</b>、稀有夥伴（吉伊卡哇／寶可夢）<b>⭐ 200</b>！</p><div class="grid grid-cols-2 sm:grid-cols-4 gap-3">${PETS.map(p => {
+        box.innerHTML = `<div class="grid grid-cols-2 sm:grid-cols-4 gap-3">${PETS.map(p => {
           const owned = state.ownedPets.includes(p.id), eq = state.equippedPet === p.id;
-          const outfitId = owned ? getPetOutfit(p.id) : '';
-          return `<div class="p-3 rounded-2xl border-2 ${eq ? 'border-amber-400 bg-amber-50' : (p.rare ? 'border-purple-200 bg-purple-50/40' : 'border-slate-200 bg-white')} text-center shadow-sm"><div class="text-[10px] font-black mb-1 ${p.rare ? 'text-purple-700' : 'text-emerald-700'}">${p.rare ? '✨ 稀有款' : '🐾 一般款'}</div><div class="w-16 h-16 mx-auto">${renderPetSvg(p.id, outfitId, 'front')}</div><div class="font-black text-sm mt-1">${p.name}</div><button type="button" onclick="${owned ? `equipPet('${p.id}')` : `buyPet('${p.id}', ${p.cost})`}" class="mt-2 w-full py-1.5 rounded-xl text-xs font-black ${eq ? 'bg-emerald-500 text-white' : (owned ? 'bg-sky-500 text-white' : 'bg-amber-400 hover:bg-amber-500 text-amber-950')}">${eq ? '跟隨中 ✓' : (owned ? '換牠陪我走' : `⭐ ${p.cost} 兌換`)}</button></div>`;
+          return `<div class="p-3 rounded-2xl border-2 ${eq ? 'border-amber-400 bg-amber-50' : 'border-slate-200 bg-white'} text-center"><div class="w-16 h-16 mx-auto">${renderPetSvg(p.id, owned ? getPetOutfit(p.id) : '', 'front', 0)}</div><div class="font-black text-sm mt-1">${p.name}</div>${owned ? `<div class="text-[11px] font-black text-rose-600">❤️ 親密度 ${getPetAffection(p.id)}</div>` : ''}<button type="button" onclick="${owned ? `equipPet('${p.id}')` : `buyPet('${p.id}', ${p.cost})`}" class="mt-2 w-full py-1.5 rounded-xl text-xs font-black ${eq ? 'bg-emerald-500 text-white' : (owned ? 'bg-sky-500 text-white' : 'bg-amber-400 text-amber-950')}">${eq ? '跟隨中 ✓' : (owned ? '換牠陪我走' : `⭐ ${p.cost} 兌換`)}</button></div>`;
         }).join('')}</div>`;
       } else if (currentShopTab === 'wardrobe') {
-        const previewPet = state.equippedPet || 'chiikawa';
-        box.innerHTML = `<h3 class="font-black text-sm text-slate-700 mb-2">🎀 12 種配件（每件 ⭐ 100，解鎖後所有寵物都能穿戴）</h3><div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">${OUTFITS.map(o => {
-          const owned = state.ownedOutfits.includes(o.id);
-          return `<div class="p-3 rounded-2xl border-2 border-slate-200 bg-white text-center shadow-sm"><div class="w-16 h-16 mx-auto">${renderPetSvg(previewPet, o.id, 'front')}</div><div class="font-black text-xs mt-1">${o.name}</div><button type="button" onclick="buyOutfit('${o.id}',${o.cost})" class="mt-2 w-full py-1.5 rounded-xl text-xs font-black ${owned ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-400 hover:bg-amber-500 text-amber-950'}">${owned ? '已擁有 ✓' : `⭐ ${o.cost} 兌換`}</button></div>`;
-        }).join('')}</div>`;
+        const previewPet = state.equippedPet || 'pika';
+        box.innerHTML = `<div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">${OUTFITS.map(o => `<div class="p-3 rounded-2xl border-2 bg-white text-center"><div class="w-16 h-16 mx-auto">${renderPetSvg(previewPet, o.id, 'front', 0)}</div><div class="font-black text-xs mt-1">${o.name}</div><button type="button" onclick="buyOutfit('${o.id}',${o.cost})" class="mt-2 w-full py-1.5 rounded-xl text-xs font-black ${state.ownedOutfits.includes(o.id) ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-400 text-amber-950'}">${state.ownedOutfits.includes(o.id) ? '已擁有 ✓' : `⭐ ${o.cost}`}</button></div>`).join('')}</div>`;
       } else if (currentShopTab === 'dressing') {
         const ownedPetList = PETS.filter(p => state.ownedPets.includes(p.id));
-        if (!ownedPetList.length) {
-          box.innerHTML = `<div class="p-6 rounded-2xl bg-amber-50 border-2 border-amber-200 text-center"><div class="text-4xl mb-2">🐾</div><p class="font-black text-amber-900">先到寵物店兌換一隻夥伴，就能來更衣室幫牠穿搭喔！</p></div>`;
-          return;
-        }
+        if (!ownedPetList.length) { box.innerHTML = `<div class="p-6 text-center font-black text-amber-900">先到寵物店兌換一隻夥伴吧！</div>`; return; }
         const activePetId = state.equippedPet && state.ownedPets.includes(state.equippedPet) ? state.equippedPet : ownedPetList[0].id;
-        const activeOutfitId = getPetOutfit(activePetId);
-        box.innerHTML = `<div class="flex flex-col sm:flex-row gap-4 items-start"><div class="w-44 h-44 mx-auto sm:mx-0 rounded-3xl bg-gradient-to-b from-sky-50 to-emerald-50 border-2 border-emerald-200 p-3 shrink-0 flex flex-col items-center justify-center"><div class="w-28 h-28">${renderPetSvg(activePetId, activeOutfitId, 'front')}</div><div class="text-xs font-black text-slate-700 mt-1">${(PETS.find(p => p.id === activePetId) || {}).name || ''}</div></div><div class="flex-1 space-y-3 w-full"><div><div class="text-xs font-black text-slate-500 mb-1.5">選擇要穿搭的寵物：</div><div class="flex flex-wrap gap-1.5">${ownedPetList.map(p => `<button type="button" onclick="equipPet('${p.id}')" class="px-2.5 py-1 rounded-xl text-xs font-black ${activePetId === p.id ? 'bg-amber-500 text-white' : 'bg-slate-100 text-slate-700'}">${p.name}</button>`).join('')}</div></div><div><div class="text-xs font-black text-slate-500 mb-1.5">套用配件（每隻寵物各自記住穿搭）：</div><div class="flex flex-wrap gap-1.5"><button type="button" onclick="equipOutfitForPet('${activePetId}', '')" class="px-2.5 py-1 rounded-xl text-xs font-black ${!activeOutfitId ? 'bg-emerald-500 text-white' : 'bg-slate-100 text-slate-700'}">無配件</button>${OUTFITS.filter(o => state.ownedOutfits.includes(o.id)).map(o => `<button type="button" onclick="equipOutfitForPet('${activePetId}', '${o.id}')" class="px-2.5 py-1 rounded-xl text-xs font-black ${activeOutfitId === o.id ? 'bg-emerald-500 text-white' : 'bg-slate-100 text-slate-700'}">${o.name}</button>`).join('')}</div></div></div></div>`;
+        box.innerHTML = `<div class="flex flex-col sm:flex-row gap-4 items-start"><div class="w-48 rounded-3xl bg-sky-50 border-2 border-emerald-200 p-3 text-center"><div class="w-28 h-28 mx-auto">${renderPetSvg(activePetId, getPetOutfit(activePetId), 'front', 0)}</div><div class="text-xs font-black text-rose-600 mt-1">❤️ 親密度 ${getPetAffection(activePetId)}</div></div><div class="flex-1 space-y-3"><div class="flex flex-wrap gap-1.5">${ownedPetList.map(p => `<button type="button" onclick="equipPet('${p.id}')" class="px-2.5 py-1 rounded-xl text-xs font-black ${activePetId === p.id ? 'bg-amber-500 text-white' : 'bg-slate-100'}">${p.name} (❤️${getPetAffection(p.id)})</button>`).join('')}</div><div class="flex flex-wrap gap-1.5"><button type="button" onclick="equipOutfitForPet('${activePetId}', '')" class="px-2.5 py-1 rounded-xl text-xs font-black bg-slate-100">無配件</button>${OUTFITS.filter(o => state.ownedOutfits.includes(o.id)).map(o => `<button type="button" onclick="equipOutfitForPet('${activePetId}', '${o.id}')" class="px-2.5 py-1 rounded-xl text-xs font-black ${getPetOutfit(activePetId) === o.id ? 'bg-emerald-500 text-white' : 'bg-slate-100'}">${o.name}</button>`).join('')}</div></div></div>`;
       } else {
-        box.innerHTML = `<div class="p-4 rounded-2xl bg-gradient-to-r from-pink-50 via-amber-50 to-sky-50 border-2 border-pink-300"><h3 class="font-black text-pink-800 text-base">🌈 彩虹星許願盒</h3><div class="mt-3 flex gap-2"><input id="wish-input" type="text" placeholder="輸入你想要的小願望（消耗 50 顆 🌈）" class="flex-1 px-3 py-2 rounded-xl border-2 border-pink-200 text-sm font-bold"/><button type="button" onclick="submitWish()" class="px-4 py-2 rounded-xl bg-pink-500 hover:bg-pink-600 text-white font-black text-sm shrink-0">送出心願</button></div></div><div class="mt-4 space-y-2">${state.wishes.length ? state.wishes.map(w => `<div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex justify-between text-sm font-bold"><span>🌈 ${w.text}</span><span class="text-xs text-slate-400">${w.date}</span></div>`).join('') : '<p class="text-xs font-bold text-slate-400">還沒有許願紀錄喔～</p>'}</div>`;
+        box.innerHTML = `<div class="flex gap-2"><input id="wish-input" type="text" placeholder="輸入心願（50 🌈）" class="flex-1 px-3 py-2 rounded-xl border-2 text-sm font-bold"/><button type="button" onclick="submitWish()" class="px-4 py-2 rounded-xl bg-pink-500 text-white font-black text-sm">送出</button></div><div class="mt-3 space-y-1.5">${state.wishes.map(w => `<div class="p-2 rounded-xl bg-slate-50 border text-sm font-bold">🌈 ${w.text}</div>`).join('')}</div>`;
       }
     }
 
-    function buyPet(id, cost) {
-      if (state.ownedPets.includes(id)) return;
-      if (state.normalStars < cost) { sfxWrong(); showToast(`還差 ${cost - state.normalStars} 顆 ⭐ 普通星喔！`); return; }
-      state.normalStars -= cost; state.ownedPets.push(id); state.equippedPet = id;
-      sfxWin(); launchConfetti(); saveState(); renderShopContent(); showToast('🎉 恭喜解鎖新夥伴！');
-    }
-
-    function equipPet(id) {
-      if (!state.ownedPets.includes(id)) return;
-      state.equippedPet = id; state.equippedOutfit = getPetOutfit(id);
-      sfxCorrect(); saveState(); renderShopContent(); showToast('🐾 已切換跟隨寵物！');
-    }
-
-    function buyOutfit(id, cost) {
-      if (state.ownedOutfits.includes(id)) return;
-      if (state.normalStars < cost) { sfxWrong(); showToast(`還差 ${cost - state.normalStars} 顆 ⭐ 普通星喔！`); return; }
-      state.normalStars -= cost; state.ownedOutfits.push(id);
-      if (state.equippedPet) { state.petOutfits[state.equippedPet] = id; state.equippedOutfit = id; }
-      sfxWin(); saveState(); renderShopContent(); showToast('✨ 配件解鎖成功！');
-    }
-
-    function equipOutfitForPet(petId, outfitId) {
-      if (!state.petOutfits) state.petOutfits = {};
-      state.petOutfits[petId] = outfitId;
-      if (state.equippedPet === petId) state.equippedOutfit = outfitId;
-      sfxCorrect(); saveState(); renderShopContent();
-    }
-
-    function submitWish() {
-      const inp = document.getElementById('wish-input');
-      const txt = inp ? (inp.value || '').trim() : '';
-      if (!txt) { showToast('請先輸入你的心願喔！'); return; }
-      if (state.rainbowStars < 50) { sfxWrong(); showToast('需要 50 顆 🌈 彩虹星！'); return; }
-      state.rainbowStars -= 50; state.wishes.unshift({ text: txt, date: new Date().toLocaleDateString('zh-TW') });
-      sfxWin(); launchConfetti(); showToast('🌈 心願已送出！'); saveState(); renderShopContent();
-    }
+    function buyPet(id, cost) { if (state.normalStars < cost) { sfxWrong(); showToast('⭐ 不夠喔！'); return; } state.normalStars -= cost; state.ownedPets.push(id); state.equippedPet = id; sfxWin(); launchConfetti(); saveState(); renderShopContent(); }
+    function equipPet(id) { state.equippedPet = id; state.equippedOutfit = getPetOutfit(id); sfxCorrect(); saveState(); renderShopContent(); syncGymHud(); }
+    function buyOutfit(id, cost) { if (state.normalStars < cost) { sfxWrong(); showToast('⭐ 不夠喔！'); return; } state.normalStars -= cost; state.ownedOutfits.push(id); if (state.equippedPet) state.petOutfits[state.equippedPet] = id; sfxWin(); launchConfetti(); saveState(); renderShopContent(); }
+    function equipOutfitForPet(petId, outfitId) { state.petOutfits[petId] = outfitId; if (state.equippedPet === petId) state.equippedOutfit = outfitId; sfxCorrect(); saveState(); renderShopContent(); }
+    function submitWish() { const txt = (document.getElementById('wish-input')?.value || '').trim(); if (!txt) return; if (state.rainbowStars < 50) { sfxWrong(); showToast('需要 50 🌈！'); return; } state.rainbowStars -= 50; state.wishes.unshift({ text: txt, date: new Date().toLocaleDateString('zh-TW') }); sfxWin(); launchConfetti(); saveState(); renderShopContent(); }
 
     function openAnalyticsModal() {
-      const box = document.getElementById('analytics-content');
-      const keys = Object.keys(state.topicStats);
-      box.innerHTML = !keys.length ? `<div class="p-6 text-center text-slate-500 font-bold">目前還沒有答題紀錄喔！</div>` : keys.map(k => {
-        const st = state.topicStats[k], pct = st.total > 0 ? Math.round((st.right / st.total) * 100) : 0;
-        const color = pct >= 80 ? 'bg-emerald-500' : (pct >= 50 ? 'bg-amber-400' : 'bg-rose-400');
-        return `<div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><div class="flex justify-between text-sm font-black mb-1"><span>${k}</span><span>${pct}% (${st.right}/${st.total})</span></div><div class="w-full h-3 rounded-full bg-slate-200 overflow-hidden"><div class="h-full ${color} rounded-full" style="width:${pct}%"></div></div></div>`;
-      }).join('');
+      const box = document.getElementById('analytics-content'), keys = Object.keys(state.topicStats);
+      box.innerHTML = !keys.length ? `<div class="p-6 text-center text-slate-500 font-bold">目前還沒有答題紀錄喔！</div>` : keys.map(k => { const st = state.topicStats[k], pct = st.total ? Math.round((st.right / st.total) * 100) : 0; return `<div class="p-3 rounded-2xl bg-slate-50 border"><div class="flex justify-between text-sm font-black mb-1"><span>${k}</span><span>${pct}%</span></div><div class="w-full h-3 rounded-full bg-slate-200 overflow-hidden"><div class="h-full bg-emerald-500" style="width:${pct}%"></div></div></div>`; }).join('');
       openModal('analytics-modal');
     }
 
     function syncParentModalLockUi() {
-      const lockBox = document.getElementById('parent-lock-box');
-      const bonusBox = document.getElementById('parent-bonus-box');
-      const errEl = document.getElementById('parent-pin-error');
-      const inp = document.getElementById('parent-pin-input');
-      if (lockBox) lockBox.classList.toggle('hidden', parentUnlocked);
-      if (bonusBox) bonusBox.classList.toggle('hidden', !parentUnlocked);
-      if (errEl) errEl.classList.add('hidden');
-      if (inp && !parentUnlocked) inp.value = '';
+      document.getElementById('parent-lock-box').classList.toggle('hidden', parentUnlocked);
+      document.getElementById('parent-bonus-box').classList.toggle('hidden', !parentUnlocked);
+      document.getElementById('parent-pin-error').classList.add('hidden');
+      if (!parentUnlocked) document.getElementById('parent-pin-input').value = '';
     }
-
-    function openParentModal() {
-      parentUnlocked = false;
-      syncParentModalLockUi();
-      openModal('parent-modal');
-      setTimeout(() => { const inp = document.getElementById('parent-pin-input'); if (inp) inp.focus(); }, 60);
-    }
-
+    function openParentModal() { parentUnlocked = false; syncParentModalLockUi(); openModal('parent-modal'); }
     function verifyParentPin() {
-      const inp = document.getElementById('parent-pin-input');
-      const errEl = document.getElementById('parent-pin-error');
-      const val = inp ? (inp.value || '').trim() : '';
-      if (val === PARENT_PIN) {
-        parentUnlocked = true; sfxCorrect(); syncParentModalLockUi(); showToast('🔓 已解鎖爸媽加碼星');
-      } else {
-        sfxWrong(); if (errEl) errEl.classList.remove('hidden'); if (inp) { inp.value = ''; inp.focus(); }
-      }
+      if ((document.getElementById('parent-pin-input').value || '').trim() === PARENT_PIN) { parentUnlocked = true; sfxCorrect(); syncParentModalLockUi(); }
+      else { sfxWrong(); document.getElementById('parent-pin-error').classList.remove('hidden'); }
     }
+    function grantStar(type, amount) { if (!parentUnlocked) return; if (type === 'rainbow') state.rainbowStars += amount; else state.normalStars += amount; sfxWin(); launchConfetti(); saveState(); }
 
-    function grantStar(type, amount) {
-      if (!parentUnlocked) { showToast('請先輸入密碼解鎖喔！'); return; }
-      if (type === 'rainbow') state.rainbowStars += amount; else state.normalStars += amount;
-      sfxWin(); launchConfetti(); saveState();
-      showToast(type === 'rainbow' ? `🌈 已加碼 +${amount} 顆彩虹星！` : `⭐ 已加碼 +${amount} 顆普通星！`);
-    }
-
-    function openModal(id) { const el = document.getElementById(id); if (el) el.classList.remove('hidden'); }
-    function closeModal(id) {
-      const el = document.getElementById(id);
-      if (el) el.classList.add('hidden');
-      if (id === 'parent-modal') { parentUnlocked = false; syncParentModalLockUi(); }
-    }
+    function openModal(id) { document.getElementById(id)?.classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id)?.classList.add('hidden'); if (id === 'parent-modal') { parentUnlocked = false; syncParentModalLockUi(); } if (id === 'gym-modal') stopDanceLoop(); }
 
     function updateHud() {
-      try {
-        document.getElementById('stat-normal-stars').textContent = state.normalStars;
-        document.getElementById('stat-rainbow-stars').textContent = state.rainbowStars;
-        document.getElementById('stat-wrong-count').textContent = getWrongCountTotal();
-        document.getElementById('btn-sound-toggle').textContent = state.soundOn ? '🔊 音效開' : '🔇 音效關';
-        const bk = document.getElementById('btn-avatar-kylie'), bf = document.getElementById('btn-avatar-freddy');
-        if (bk && bf) {
-          bk.className = state.avatar === 'kylie' ? 'px-3 py-1 rounded-full text-xs sm:text-sm font-black transition bg-indigo-600 text-white shadow-sm' : 'px-3 py-1 rounded-full text-xs sm:text-sm font-black transition text-indigo-700 hover:bg-indigo-100';
-          bf.className = state.avatar === 'freddy' ? 'px-3 py-1 rounded-full text-xs sm:text-sm font-black transition bg-indigo-600 text-white shadow-sm' : 'px-3 py-1 rounded-full text-xs sm:text-sm font-black transition text-indigo-700 hover:bg-indigo-100';
-        }
-      } catch (e) {}
+      document.getElementById('stat-normal-stars').textContent = state.normalStars;
+      document.getElementById('stat-rainbow-stars').textContent = state.rainbowStars;
+      document.getElementById('stat-wrong-count').textContent = getWrongCountTotal();
+      document.getElementById('btn-sound-toggle').textContent = state.soundOn ? '🔊 音效開' : '🔇 音效關';
+      document.getElementById('btn-avatar-kylie').className = state.avatar === 'kylie' ? 'px-3 py-1 rounded-full text-xs sm:text-sm font-black bg-indigo-600 text-white shadow-sm' : 'px-3 py-1 rounded-full text-xs sm:text-sm font-black text-indigo-700';
+      document.getElementById('btn-avatar-freddy').className = state.avatar === 'freddy' ? 'px-3 py-1 rounded-full text-xs sm:text-sm font-black bg-indigo-600 text-white shadow-sm' : 'px-3 py-1 rounded-full text-xs sm:text-sm font-black text-indigo-700';
     }
-
-    window.addEventListener('keydown', (e) => {
-      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'w', 'a', 's', 'd', 'W', 'A', 'S', 'D'].includes(e.key)) {
-        const anyOpen = ['quiz-modal', 'subject-menu-modal', 'wrong-modal', 'shop-modal', 'analytics-modal', 'parent-modal', 'avatar-wardrobe-modal'].some(id => {
-          const el = document.getElementById(id);
-          return el && !el.classList.contains('hidden');
-        });
-        if (anyOpen) return;
-        const step = 36;
-        let dx = 0, dy = 0;
-        if (e.key === 'ArrowLeft' || e.key.toLowerCase() === 'a') dx = -step;
-        if (e.key === 'ArrowRight' || e.key.toLowerCase() === 'd') dx = step;
-        if (e.key === 'ArrowUp' || e.key.toLowerCase() === 'w') dy = -step;
-        if (e.key === 'ArrowDown' || e.key.toLowerCase() === 's') dy = step;
-        if (dx || dy) movePlayerTo(player.tx + dx, player.ty + dy);
-      }
-    });
 
     async function initApp() {
-      try {
-        state = loadState(); saveState();
-        renderGrassDecor(); renderTrees(); renderGateBalloons(); renderBuildings();
-        updateHud(); requestAnimationFrame(animationTick);
-        const isFallback = await loadAllBanksForAvatar(state.avatar);
-        updateBankPill(isFallback);
-      } catch (e) { console.error('Init error:', e); }
+      state = loadState(); saveState();
+      renderGrassDecor(); renderTrees(); renderGateBalloons(); renderBuildings();
+      updateHud(); requestAnimationFrame(animationTick);
+      const isFallback = await loadAllBanksForAvatar(state.avatar);
+      updateBankPill(isFallback);
     }
 
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initApp);
-    else initApp();
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initApp); else initApp();
   </script>
 </body>
 </html>
