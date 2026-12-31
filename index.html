@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>六上學習大冒險｜東門風校園操場 RPG 總部</title>
+  <title>學習大冒險｜讀書是唯一不會背叛妳的事。</title>
   <!-- Google Fonts: Zen Maru Gothic + Noto Sans TC fallback -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -72,6 +72,10 @@
       stroke-width: 5.5px;
       stroke-linejoin: round;
       stroke-linecap: round;
+    }
+
+    #balloon-gate {
+      transition: opacity 0.28s ease;
     }
 
     @keyframes smokeDrift {
@@ -159,8 +163,8 @@
             東
           </div>
           <div>
-            <h1 class="text-base sm:text-lg font-black text-slate-800 leading-tight">六上學習大冒險</h1>
-            <p class="text-[11px] sm:text-xs font-bold text-emerald-700 leading-tight">東門風校園操場 RPG 總部</p>
+            <h1 class="text-base sm:text-lg font-black text-slate-800 leading-tight">學習大冒險</h1>
+            <p class="text-[11px] sm:text-xs font-bold text-emerald-700 leading-tight">讀書是唯一不會背叛妳的事。</p>
           </div>
         </div>
 
@@ -241,7 +245,7 @@
           </defs>
 
           <rect x="0" y="0" width="1000" height="620" fill="url(#grass-stripes)" />
-          <g id="grass-decor" opacity="0.9"></g>
+          <g id="grass-decor" opacity="0.95"></g>
 
           <!-- 步道往右對齊操場中心 (528) -->
           <g fill="#f3e5c3" stroke="#e2cfa0" stroke-width="2">
@@ -281,6 +285,7 @@
             <text x="107" y="-2" text-anchor="middle" font-size="11.5" font-weight="900" fill="#78350f" class="bldg-title-stroke">跳遠沙坑</text>
           </g>
 
+          <!-- 校門外道路 -->
           <g>
             <rect x="0" y="544" width="1000" height="76" fill="#e2e8f0" />
             <rect x="0" y="536" width="1000" height="10" fill="#1e3a8a" />
@@ -288,10 +293,13 @@
             <rect x="0" y="560" width="1000" height="60" fill="#f1e4c8" />
           </g>
 
-          <g id="trees-layer"></g>
+          <!-- 建築層（有碰撞阻擋） -->
           <g id="buildings-layer"></g>
 
-          <!-- 學習冒險門對齊操場中心 (528) -->
+          <!-- 動態前後排序層：樹木＋同學＋主角 -->
+          <g id="world-sort-layer"></g>
+
+          <!-- 氣球拱門（經過時自動變半透明） -->
           <g id="balloon-gate" transform="translate(528, 548) scale(1.38)" filter="url(#soft-shadow)">
             <rect x="-92" y="-52" width="18" height="66" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
             <rect x="74" y="-52" width="18" height="66" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
@@ -300,7 +308,6 @@
             <text x="0" y="-17" text-anchor="middle" font-size="14.5" font-weight="900" fill="#ffffff" letter-spacing="1.8">學習冒險門</text>
           </g>
 
-          <g id="characters-layer"></g>
           <g id="speech-bubbles-layer"></g>
         </svg>
 
@@ -1008,7 +1015,6 @@
       return `${ears}<circle cx="32" cy="30" r="15.5" fill="${body}" stroke="${paw}" stroke-width="2"/>`;
     }
 
-    /* 12 種寵物配件全部補齊 */
     function renderPetOutfit(outfitId, dir) {
       const sideShift = dir === 'left' ? -4 : (dir === 'right' ? 4 : 0);
       let svg = '';
@@ -1146,14 +1152,33 @@
     function renderGrassDecor() {
       const g = document.getElementById('grass-decor'); if (!g) return;
       const tufts = [[80, 90], [220, 65], [340, 88], [670, 80], [890, 95], [42, 270], [955, 290], [72, 495], [240, 490], [820, 510], [920, 495]];
-      g.innerHTML = tufts.map(([x, y]) => `<path d="M${x-5},${y} L${x},${y+6} L${x+5},${y}" fill="none" stroke="#4ea832" stroke-width="2.2" stroke-linecap="round"/>`).join('');
+      const flowers = [
+        [205, 92, '#ffffff', '#facc15'], [312, 62, '#fbcfe8', '#f472b6'], [696, 98, '#fef08a', '#f97316'],
+        [778, 86, '#ffffff', '#fb7185'], [58, 250, '#fbcfe8', '#ec4899'], [80, 472, '#ffffff', '#facc15'],
+        [262, 502, '#bae6fd', '#0284c7'], [412, 488, '#fbcfe8', '#f43f5e'], [862, 520, '#fef08a', '#eab308']
+      ];
+      const tuftSvg = tufts.map(([x, y]) => `<path d="M${x-5},${y} L${x},${y+6} L${x+5},${y}" fill="none" stroke="#4ea832" stroke-width="2.2" stroke-linecap="round"/>`).join('');
+      const flowerSvg = flowers.map(([x, y, petal, center]) => `<g transform="translate(${x},${y})"><circle cx="0" cy="-3.5" r="2.8" fill="${petal}"/><circle cx="3.5" cy="0" r="2.8" fill="${petal}"/><circle cx="0" cy="3.5" r="2.8" fill="${petal}"/><circle cx="-3.5" cy="0" r="2.8" fill="${petal}"/><circle cx="0" cy="0" r="2.2" fill="${center}"/></g>`).join('');
+      g.innerHTML = tuftSvg + flowerSvg;
     }
 
-    /* 樹木位置微調，與跳遠沙坑完全分開 */
-    function renderTrees() {
-      const layer = document.getElementById('trees-layer'); if (!layer) return;
-      const trees = [[42, 118, 0.92], [246, 54, 0.82], [380, 48, 0.78], [650, 50, 0.78], [760, 56, 0.82], [960, 120, 0.92], [36, 300, 0.92], [175, 492, 0.95], [320, 496, 0.9], [840, 496, 0.9]];
-      layer.innerHTML = trees.map(([x, y, s]) => `<g transform="translate(${x}, ${y}) scale(${s})" filter="url(#soft-shadow)"><rect x="-6" y="0" width="12" height="26" rx="4" fill="#8d5524"/><circle cx="-12" cy="-6" r="17" fill="#2f9e44"/><circle cx="12" cy="-6" r="17" fill="#37b24d"/><circle cx="0" cy="-18" r="20" fill="#40c057"/></g>`).join('');
+    /* 樹木清單（用來同時做樹幹碰撞與 Y 軸遮擋排序） */
+    const TREES = [
+      { x: 42, y: 118, s: 0.92 }, { x: 246, y: 54, s: 0.82 }, { x: 380, y: 48, s: 0.78 },
+      { x: 650, y: 50, s: 0.78 }, { x: 760, y: 56, s: 0.82 }, { x: 960, y: 120, s: 0.92 },
+      { x: 36, y: 300, s: 0.92 }, { x: 175, y: 492, s: 0.95 }, { x: 320, y: 496, s: 0.9 },
+      { x: 840, y: 496, s: 0.9 }
+    ];
+
+    function renderTreeSprite(t) {
+      return `<g transform="translate(${t.x}, ${t.y}) scale(${t.s})" filter="url(#soft-shadow)">
+        <ellipse cx="0" cy="24" rx="18" ry="5" fill="#14532d" opacity="0.18"/>
+        <rect x="-6" y="0" width="12" height="26" rx="4" fill="#8d5524" stroke="#5c3317" stroke-width="1.4"/>
+        <circle cx="-12" cy="-6" r="17" fill="#2f9e44"/>
+        <circle cx="12" cy="-6" r="17" fill="#37b24d"/>
+        <circle cx="0" cy="-18" r="20" fill="#40c057"/>
+        <circle cx="-6" cy="-24" r="6" fill="#69db7c" opacity="0.65"/>
+      </g>`;
     }
 
     function renderGateBalloons() {
@@ -1167,47 +1192,70 @@
       g.innerHTML = html;
     }
 
-    /* 建築名稱拿掉前方 emoji，純白邊文字 */
+    /* 建築：可愛精緻層次屋簷＋瓦紋＋門框＋踏墊，保留煙囪與飄煙，無前方 emoji */
+    const BLDG_LIST = [
+      { id: 'social', name: '社會館', x: 118, y: 120, roof: '#2563eb', roofDark: '#1d4ed8', wall: '#fffdf7', door: '#1e40af', mat: '#fde68a', scale: 1.12 },
+      { id: 'science', name: '自然館', x: 118, y: 382, roof: '#f43f5e', roofDark: '#be123c', wall: '#fffdf7', door: '#be123c', mat: '#fecdd3', scale: 1.12 },
+      { id: 'chinese', name: '國文館', x: 874, y: 108, roof: '#9333ea', roofDark: '#6b21a8', wall: '#fffdf7', door: '#6b21a8', mat: '#e9d5ff', scale: 1.12 },
+      { id: 'math', name: '數學館', x: 528, y: 104, roof: '#0d9488', roofDark: '#0f766e', wall: '#fffdf7', door: '#0f766e', mat: '#99f6e4', scale: 1.12 },
+      { id: 'shop', name: '許願兌換屋', x: 908, y: 274, roof: '#f59e0b', roofDark: '#b45309', wall: '#fffbeb', door: '#b45309', mat: '#fde68a', scale: 0.84 },
+      { id: 'gym', name: '體育館', x: 908, y: 422, roof: '#0284c7', roofDark: '#0369a1', wall: '#f0f9ff', door: '#0369a1', mat: '#bae6fd', scale: 0.84 }
+    ];
+
+    /* 建築碰撞盒（不可穿過牆體與屋頂） */
+    const BLDG_COLLIDERS = BLDG_LIST.map(b => ({
+      id: b.id,
+      x1: b.x - 74 * b.scale,
+      x2: b.x + 74 * b.scale,
+      y1: b.y - 54 * b.scale,
+      y2: b.y + 52 * b.scale
+    }));
+
     function renderBuildings() {
       const layer = document.getElementById('buildings-layer'); if (!layer) return;
-      const list = [
-        { id: 'social', name: '社會館', x: 118, y: 120, roof: '#2563eb', roofDark: '#1d4ed8', wall: '#fffdf7', door: '#1e40af', scale: 1.12 },
-        { id: 'science', name: '自然館', x: 118, y: 382, roof: '#f43f5e', roofDark: '#be123c', wall: '#fffdf7', door: '#be123c', scale: 1.12 },
-        { id: 'chinese', name: '國文館', x: 874, y: 108, roof: '#9333ea', roofDark: '#6b21a8', wall: '#fffdf7', door: '#6b21a8', scale: 1.12 },
-        { id: 'math', name: '數學館', x: 528, y: 104, roof: '#0d9488', roofDark: '#0f766e', wall: '#fffdf7', door: '#0f766e', scale: 1.12 },
-        { id: 'shop', name: '許願兌換屋', x: 908, y: 274, roof: '#f59e0b', roofDark: '#b45309', wall: '#fffbeb', door: '#b45309', scale: 0.84 },
-        { id: 'gym', name: '體育館', x: 908, y: 422, roof: '#0284c7', roofDark: '#0369a1', wall: '#f0f9ff', door: '#0369a1', scale: 0.84 }
-      ];
-      layer.innerHTML = list.map(b => `
+      layer.innerHTML = BLDG_LIST.map(b => `
         <g class="bldg-group" transform="translate(${b.x}, ${b.y}) scale(${b.scale})" onclick="handleBuildingClick(event, '${b.id}')" filter="url(#soft-shadow)">
+          <!-- 陰影與門前可愛踏墊 -->
           <rect x="-74" y="54" width="148" height="10" rx="5" fill="#14532d" opacity="0.22"/>
-          <!-- 煙囪與飄煙 -->
+          <ellipse cx="0" cy="64" rx="22" ry="7" fill="${b.mat}" stroke="${b.roofDark}" stroke-width="1.5" opacity="0.92"/>
+          <!-- 煙囪與飄煙（完整保留） -->
           <rect x="38" y="-76" width="14" height="24" rx="2.5" fill="#94a3b8" stroke="#475569" stroke-width="2"/>
           <rect x="36" y="-79" width="18" height="5" rx="2" fill="#64748b"/>
           <circle cx="45" cy="-88" r="5.5" fill="#ffffff" class="smoke-puff-1"/>
           <circle cx="49" cy="-96" r="7" fill="#f1f5f9" class="smoke-puff-2"/>
           <circle cx="53" cy="-104" r="8.5" fill="#e2e8f0" class="smoke-puff-3"/>
-          <!-- 牆體與屋頂 -->
-          <rect x="-66" y="-14" width="132" height="70" rx="8" fill="${b.wall}" stroke="${b.roofDark}" stroke-width="2.5"/>
-          <polygon points="-84,-10 84,-10 64,-54 -64,-54" fill="${b.roof}" stroke="${b.roofDark}" stroke-width="2.5" stroke-linejoin="round"/>
-          <!-- 屋頂橫線條裝飾 -->
-          <g stroke="#ffffff" stroke-width="2" opacity="0.62">
+          <!-- 牆體與底部踢腳線 -->
+          <rect x="-66" y="-14" width="132" height="70" rx="9" fill="${b.wall}" stroke="${b.roofDark}" stroke-width="2.5"/>
+          <rect x="-66" y="46" width="132" height="10" rx="4" fill="${b.roof}" opacity="0.16"/>
+          <!-- Q版可愛飛簷屋頂 -->
+          <path d="M-86,-8 Q-76,-12 -64,-54 L64,-54 Q76,-12 86,-8 Z" fill="${b.roof}" stroke="${b.roofDark}" stroke-width="2.5" stroke-linejoin="round"/>
+          <!-- 屋頂橫線＋直瓦紋 -->
+          <g stroke="#ffffff" stroke-width="1.8" opacity="0.52">
             <line x1="-74" y1="-22" x2="74" y2="-22"/>
             <line x1="-69" y1="-35" x2="69" y2="-35"/>
             <line x1="-65" y1="-47" x2="65" y2="-47"/>
+            <line x1="-42" y1="-54" x2="-52" y2="-10"/>
+            <line x1="-14" y1="-54" x2="-18" y2="-10"/>
+            <line x1="14" y1="-54" x2="18" y2="-10"/>
+            <line x1="42" y1="-54" x2="52" y2="-10"/>
           </g>
-          <rect x="-62" y="-59" width="124" height="8" rx="4" fill="${b.roofDark}"/>
-          <!-- 田字格窗戶 -->
+          <rect x="-64" y="-59" width="128" height="8" rx="4" fill="${b.roofDark}"/>
+          <!-- 田字格窗戶＋窗台 -->
           <g stroke="${b.roofDark}" stroke-width="1.8">
-            <rect x="-54" y="2" width="26" height="26" rx="3" fill="#bae6fd"/>
+            <rect x="-54" y="2" width="26" height="26" rx="4" fill="#bae6fd"/>
             <line x1="-41" y1="2" x2="-41" y2="28"/>
             <line x1="-54" y1="15" x2="-28" y2="15"/>
-            <rect x="28" y="2" width="26" height="26" rx="3" fill="#bae6fd"/>
+            <rect x="-57" y="27" width="32" height="4" rx="2" fill="#ffffff"/>
+            <rect x="28" y="2" width="26" height="26" rx="4" fill="#bae6fd"/>
             <line x1="41" y1="2" x2="41" y2="28"/>
             <line x1="28" y1="15" x2="54" y2="15"/>
+            <rect x="25" y="27" width="32" height="4" rx="2" fill="#ffffff"/>
           </g>
-          <path d="M-16,56 L-16,20 A16,16 0 0 1 16,20 L16,56 Z" fill="${b.door}" stroke="${b.roofDark}" stroke-width="2"/>
-          <!-- 純文字白描邊（無 emoji、無白底） -->
+          <!-- 雙開門框＋可愛門把 -->
+          <path d="M-17,56 L-17,20 A17,17 0 0 1 17,20 L17,56 Z" fill="#ffffff" stroke="${b.roofDark}" stroke-width="2"/>
+          <path d="M-13,56 L-13,22 A13,13 0 0 1 13,22 L13,56 Z" fill="${b.door}"/>
+          <circle cx="7" cy="39" r="2.2" fill="#facc15"/>
+          <!-- 純文字白描邊（無 emoji） -->
           <text x="0" y="-30" text-anchor="middle" font-size="16" font-weight="900" fill="${b.roofDark}" class="bldg-title-stroke">${b.name}</text>
         </g>
       `).join('');
@@ -1228,6 +1276,17 @@
     let pendingBuildingId = null;
     const petTrail = [{ x: player.x, y: player.y }];
     const petState = { x: player.x + 54, y: player.y + 4, dir: 'front', phase: 0, moving: false };
+
+    /* 碰撞檢測：房屋不可穿過＋樹幹小範圍阻擋 */
+    function isPointBlocked(x, y) {
+      for (const b of BLDG_COLLIDERS) {
+        if (x >= b.x1 && x <= b.x2 && y >= b.y1 && y <= b.y2) return true;
+      }
+      for (const t of TREES) {
+        if (Math.hypot(x - t.x, y - (t.y + 18 * t.s)) < 16 * t.s) return true;
+      }
+      return false;
+    }
 
     function getProtagonistRole() {
       if (state.avatar === 'freddy') return { top: '#5db2ff', sleeve: '#ffd166', accent: '#ffffff', bottom: '#1e3a8a', hair: '#2c1d11', hairStyle: 'short', bag: '#f97316' };
@@ -1264,13 +1323,27 @@
       const dx = player.tx - player.x, dy = player.ty - player.y, dist = Math.hypot(dx, dy);
       if (dist > 3.5) {
         const step = Math.min(dist, 165 * dt);
-        player.x += (dx / dist) * step; player.y += (dy / dist) * step;
-        player.dir = Math.abs(dx) >= Math.abs(dy) ? (dx >= 0 ? 'right' : 'left') : (dy >= 0 ? 'front' : 'back');
-        player.moving = true; player.phase += dt * 13.5;
-        if (ts - lastWalkSfxTs > 260) { lastWalkSfxTs = ts; sfxWalkTick(); }
+        const nx = player.x + (dx / dist) * step;
+        const ny = player.y + (dy / dist) * step;
+        let moved = false;
+        if (!isPointBlocked(nx, ny)) {
+          player.x = nx; player.y = ny; moved = true;
+        } else if (!isPointBlocked(nx, player.y)) {
+          player.x = nx; moved = true;
+        } else if (!isPointBlocked(player.x, ny)) {
+          player.y = ny; moved = true;
+        }
+        if (moved) {
+          player.dir = Math.abs(dx) >= Math.abs(dy) ? (dx >= 0 ? 'right' : 'left') : (dy >= 0 ? 'front' : 'back');
+          player.moving = true; player.phase += dt * 13.5;
+          if (ts - lastWalkSfxTs > 260) { lastWalkSfxTs = ts; sfxWalkTick(); }
+        } else {
+          // 撞到牆或樹幹停下來
+          player.tx = player.x; player.ty = player.y;
+          player.moving = false; player.phase = 0;
+        }
       } else {
         player.moving = false; player.phase = 0;
-        /* 真的走到房子門口才開視窗 */
         if (pendingBuildingId) {
           const targetId = pendingBuildingId;
           pendingBuildingId = null;
@@ -1278,6 +1351,13 @@
           else if (targetId === 'gym') openGymModal();
           else openSubjectMenu(targetId);
         }
+      }
+
+      /* 氣球拱門經過時自動變半透明 */
+      const gateEl = document.getElementById('balloon-gate');
+      if (gateEl) {
+        const inGate = player.x > 405 && player.x < 651 && player.y > 468 && player.y < 590;
+        gateEl.style.opacity = inGate ? '0.38' : '1';
       }
 
       const bubbles = [];
@@ -1307,16 +1387,19 @@
       const speechLayer = document.getElementById('speech-bubbles-layer');
       if (speechLayer) speechLayer.innerHTML = bubbles.join('');
 
-      const layer = document.getElementById('characters-layer');
-      if (layer) {
-        const drawList = CLASSMATES.map(m => ({ y: m.y, svg: `<g transform="translate(${m.x.toFixed(1)}, ${m.y.toFixed(1)}) scale(1.06)">${renderChibiSprite(m.role, m.dir, m.phase)}</g>` }));
+      /* 樹木＋同學＋主角一起依腳底 Y 軸排序（走到樹後面會被樹冠遮住） */
+      const worldLayer = document.getElementById('world-sort-layer');
+      if (worldLayer) {
+        const drawList = [];
+        TREES.forEach(t => drawList.push({ y: t.y + 22 * t.s, svg: renderTreeSprite(t) }));
+        CLASSMATES.forEach(m => drawList.push({ y: m.y + 18, svg: `<g transform="translate(${m.x.toFixed(1)}, ${m.y.toFixed(1)}) scale(1.06)">${renderChibiSprite(m.role, m.dir, m.phase)}</g>` }));
         const label = state.avatar === 'kylie' ? 'KYLIE' : 'FREDDY';
         drawList.push({
-          y: player.y,
+          y: player.y + 20,
           svg: `<g transform="translate(${player.x.toFixed(1)}, ${player.y.toFixed(1)}) scale(1.22)">${renderChibiSprite(getProtagonistRole(), player.dir, player.moving ? player.phase : 0, state.avatarStyle)}<rect x="-19" y="-38" width="38" height="11.5" rx="5.75" fill="#1e293b" opacity="0.9"/><text x="0" y="-29.5" text-anchor="middle" font-size="7.2" font-weight="900" fill="#facc15">${label}</text></g>`
         });
         drawList.sort((p, q) => p.y - q.y);
-        layer.innerHTML = drawList.map(item => item.svg).join('');
+        worldLayer.innerHTML = drawList.map(item => item.svg).join('');
       }
       updatePetFollowerDom(dt);
       requestAnimationFrame(animationTick);
@@ -1542,9 +1625,13 @@
       }
     }
 
-    function movePlayerTo(nx, ny) { player.tx = Math.max(55, Math.min(945, nx)); player.ty = Math.max(95, Math.min(545, ny)); sfxStep(); }
+    function movePlayerTo(nx, ny) {
+      player.tx = Math.max(55, Math.min(945, nx));
+      player.ty = Math.max(95, Math.min(570, ny));
+      sfxStep();
+    }
     function handleCampusClick(ev) {
-      pendingBuildingId = null; // 改點草地就取消進房指令
+      pendingBuildingId = null;
       const svg = document.getElementById('campus-svg'); if (!svg) return;
       const rect = svg.getBoundingClientRect();
       movePlayerTo(((ev.clientX - rect.left) / rect.width) * 1000, ((ev.clientY - rect.top) / rect.height) * 620);
@@ -1583,12 +1670,11 @@
     function getSubjectQuestions(subjectId, gradeId) { const targetGrade = gradeId || state.selectedGrade || 'g6a'; return questionBank.filter(q => (q.subject || 'social') === subjectId && (!q.grade || q.grade === targetGrade)); }
 
     const BLDG_META = {
-      social: { title: '社會館', pos: [118, 194] }, science: { title: '自然館', pos: [118, 456] },
-      chinese: { title: '國文館', pos: [874, 182] }, math: { title: '數學館', pos: [528, 178] },
-      shop: { title: '許願兌換屋', pos: [908, 330] }, gym: { title: '體育館', pos: [908, 478] }
+      social: { title: '社會館', pos: [118, 198] }, science: { title: '自然館', pos: [118, 460] },
+      chinese: { title: '國文館', pos: [874, 186] }, math: { title: '數學館', pos: [528, 182] },
+      shop: { title: '許願兌換屋', pos: [908, 332] }, gym: { title: '體育館', pos: [908, 480] }
     };
 
-    /* 點建築：只設定目標與 pendingBuildingId，走到門口才觸發開窗 */
     function handleBuildingClick(ev, id) {
       if (ev && ev.stopPropagation) ev.stopPropagation();
       const meta = BLDG_META[id]; if (!meta) return;
@@ -1774,7 +1860,7 @@
 
     async function initApp() {
       state = loadState(); saveState();
-      renderGrassDecor(); renderTrees(); renderGateBalloons(); renderBuildings();
+      renderGrassDecor(); renderGateBalloons(); renderBuildings();
       updateHud(); requestAnimationFrame(animationTick);
       const isFallback = await loadAllBanksForAvatar(state.avatar);
       updateBankPill(isFallback);
