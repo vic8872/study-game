@@ -483,6 +483,7 @@
 
   <!-- Optional external questions.js (safe if missing) -->
   <script src="questions.js"></script>
+  <script src="g6a_science_u3_100.js"></script>
 
   <script>
     /* ============================================================
@@ -501,24 +502,38 @@
       { id: 'fb-10', subject: 'social', topic: '社會科・永續發展', question: '日常生活中做到垃圾分類、自備環保杯與隨手關燈，最主要是為了達成什麼目標？', options: ['增加塑膠垃圾', '環境保護與永續發展', '浪費水電資源', '縮短物品壽命'], answer: 1, explanation: '從小事做起減少資源消耗，就是實踐<mark>環境保護與地球永續發展</mark>的最佳行動！' }
     ];
 
-    function loadQuestionBank() {
+   function loadQuestionBank() {
       try {
-        let external = null;
-        if (typeof QUESTION_BANK !== 'undefined' && Array.isArray(QUESTION_BANK) && QUESTION_BANK.length > 0) external = QUESTION_BANK;
-        else if (Array.isArray(window.QUESTION_BANK) && window.QUESTION_BANK.length > 0) external = window.QUESTION_BANK;
-        else if (Array.isArray(window.QUESTIONS) && window.QUESTIONS.length > 0) external = window.QUESTIONS;
-        else if (Array.isArray(window.questions) && window.questions.length > 0) external = window.questions;
-        else if (typeof questions !== 'undefined' && Array.isArray(questions) && questions.length > 0) external = questions;
+        const combined = [];
+        const addItems = (arr) => {
+          if (!Array.isArray(arr)) return;
+          arr.forEach((item) => {
+            if (Array.isArray(item)) combined.push(...item);
+            else if (item && typeof item === 'object') combined.push(item);
+          });
+        };
 
-        if (external) {
-          return external.map((q, i) => ({
+        // 1. 載入單檔 questions.js 的常見變數名稱
+        if (typeof QUESTION_BANK !== 'undefined') addItems(QUESTION_BANK);
+        else if (Array.isArray(window.QUESTION_BANK)) addItems(window.QUESTION_BANK);
+        if (Array.isArray(window.QUESTIONS)) addItems(window.QUESTIONS);
+        if (Array.isArray(window.questions)) addItems(window.questions);
+        else if (typeof questions !== 'undefined') addItems(questions);
+
+        // 2. 合併多檔題庫 window.QUESTION_BANKS（例如 g6a_science_u3_100.js）
+        if (Array.isArray(window.QUESTION_BANKS)) {
+          addItems(window.QUESTION_BANKS);
+        }
+
+        if (combined.length > 0) {
+          return combined.map((q, i) => ({
             id: q.id || ('ext-' + i),
             grade: q.grade || 'g6a',
             subject: q.subject || 'social',
             publisher: q.publisher || 'kang',
             unit: q.unit || '',
             unitName: q.unitName || q.topic || q.category || '綜合單元',
-            topic: q.unitName || q.topic || q.category || '社會科',
+            topic: q.unitName || q.topic || q.category || '綜合科',
             type: q.type || 'choice',
             tag: q.tag || '',
             question: q.q || q.question || '題目內容載入中',
@@ -529,6 +544,27 @@
             tip: q.tip || ''
           }));
         }
+      } catch (e) {
+        console.warn('External questions.js load fallback:', e);
+      }
+      return FALLBACK_QUESTIONS.map(q => ({
+        id: q.id,
+        grade: q.grade || 'g6a',
+        subject: q.subject || 'social',
+        publisher: q.publisher || 'kang',
+        unit: q.unit || '',
+        unitName: q.topic || '綜合單元',
+        topic: q.topic || '綜合科',
+        type: q.type || 'choice',
+        tag: q.tag || '',
+        question: q.question,
+        options: q.options,
+        answer: q.answer,
+        whyWrong: q.explanation,
+        explanation: q.explanation,
+        tip: q.tip || ''
+      }));
+    }
         // 支援多檔案題庫合併（未來新增 kylie_science.js / freddy_math.js 等可自動合併）
         const multi = [];
         if (Array.isArray(window.QUESTION_BANKS)) {
