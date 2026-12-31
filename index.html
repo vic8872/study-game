@@ -209,24 +209,18 @@
       <div id="campus-frame" class="campus-frame" onclick="handleCampusClick(event)">
         <svg id="campus-svg" class="campus-svg" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <!-- Striped Grass Pattern -->
             <pattern id="grass-stripes" width="80" height="80" patternUnits="userSpaceOnUse">
               <rect width="40" height="80" fill="#8bd156" />
               <rect x="40" width="40" height="80" fill="#82c94d" />
             </pattern>
-            <!-- Building shadow -->
             <filter id="soft-shadow" x="-15%" y="-15%" width="130%" height="140%">
               <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#14532d" flood-opacity="0.22" />
             </filter>
           </defs>
 
-          <!-- Background Grass -->
           <rect x="0" y="0" width="1000" height="620" fill="url(#grass-stripes)" />
-
-          <!-- Subtle decorative grass tufts & flowers -->
           <g id="grass-decor" opacity="0.9"></g>
 
-          <!-- Stone Walkways -->
           <g fill="#f3e5c3" stroke="#e2cfa0" stroke-width="2">
             <rect x="118" y="138" width="764" height="330" rx="52" />
             <rect x="166" y="176" width="668" height="254" rx="40" fill="url(#grass-stripes)" stroke="none" />
@@ -237,7 +231,6 @@
             <rect x="858" y="390" width="90" height="36" rx="10" />
           </g>
 
-          <!-- Central Terracotta Running Track -->
           <g transform="translate(500, 305)">
             <rect x="-288" y="-128" width="576" height="256" rx="128" fill="#d95f36" stroke="#b94823" stroke-width="4" />
             <rect x="-272" y="-114" width="544" height="228" rx="114" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.9" />
@@ -245,7 +238,6 @@
             <rect x="-236" y="-82" width="472" height="164" rx="82" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.8" />
             <rect x="-218" y="-68" width="436" height="136" rx="68" fill="#5fb454" stroke="#ffffff" stroke-width="3" />
 
-            <!-- Inner Standard Basketball Court -->
             <g transform="translate(0, 0)">
               <rect x="-148" y="-50" width="296" height="100" rx="6" fill="#4f9e4c" stroke="#ffffff" stroke-width="2.5" />
               <line x1="0" y1="-50" x2="0" y2="50" stroke="#ffffff" stroke-width="2" />
@@ -261,7 +253,6 @@
               <circle cx="143" cy="0" r="4" fill="none" stroke="#f97316" stroke-width="2" />
             </g>
 
-            <!-- Small cones on track -->
             <g fill="#fb923c" stroke="#ffffff" stroke-width="1.2">
               <polygon points="-140,-105 -134,-94 -146,-94" />
               <polygon points="140,-105 146,-94 134,-94" />
@@ -270,7 +261,6 @@
             </g>
           </g>
 
-          <!-- Yellow-Orange Striped Event Tent (top edge of track) -->
           <g transform="translate(390, 178)" filter="url(#soft-shadow)">
             <rect x="-28" y="4" width="4" height="26" fill="#92400e" />
             <rect x="24" y="4" width="4" height="26" fill="#92400e" />
@@ -280,7 +270,6 @@
             <polygon points="0,-24 6,6 18,6" fill="#f97316" />
           </g>
 
-          <!-- Long Jump Sandpit (bottom right next to track) -->
           <g transform="translate(650, 444)">
             <rect x="0" y="10" width="96" height="24" rx="4" fill="#d95f36" stroke="#ffffff" stroke-width="1.5" />
             <line x1="6" y1="22" x2="88" y2="22" stroke="#ffffff" stroke-dasharray="6,5" stroke-width="1.5" />
@@ -292,7 +281,6 @@
             <text x="150" y="-4" text-anchor="middle" font-size="11" font-weight="900" fill="#78350f">跳遠沙坑</text>
           </g>
 
-          <!-- Bottom School Perimeter Wall -->
           <g>
             <rect x="0" y="544" width="1000" height="76" fill="#e2e8f0" />
             <rect x="0" y="536" width="1000" height="10" fill="#1e3a8a" />
@@ -310,13 +298,9 @@
             </g>
           </g>
 
-          <!-- 14 Plump Double-Layer Trees -->
           <g id="trees-layer"></g>
-
-          <!-- 5 Refined Uniform High-Contrast Buildings -->
           <g id="buildings-layer"></g>
 
-          <!-- Enlarged Glossy Colorful Balloon Arch Gate ("學習冒險門") -->
           <g id="balloon-gate" transform="translate(500, 548) scale(1.38)" filter="url(#soft-shadow)">
             <rect x="-92" y="-52" width="18" height="66" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
             <rect x="74" y="-52" width="18" height="66" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
@@ -325,21 +309,18 @@
             <text x="0" y="-17" text-anchor="middle" font-size="14.5" font-weight="900" fill="#ffffff" letter-spacing="1.8">學習冒險門</text>
           </g>
 
-          <!-- 4-Directional Characters Layer (10 classmates + Protagonist rendered inside SVG) -->
           <g id="characters-layer"></g>
         </svg>
 
-        <!-- Dynamic Equipped Pet Follower (hidden when no pet owned/equipped) -->
         <div id="pet-follower" aria-hidden="true" style="display:none;"></div>
       </div>
 
-      <!-- Subtle Guide Bar -->
       <div class="mt-2.5 flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm font-bold">
         <span class="px-3.5 py-1.5 rounded-full bg-white/90 text-slate-700 border border-emerald-200 shadow-sm">
           👆 點擊建築進入挑戰或點擊草地走動（支援方向鍵 / WASD）
         </span>
         <span id="bank-status-pill" class="px-3.5 py-1.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 shadow-sm">
-          📚 題庫已就緒
+          📚 題庫載入中...
         </span>
       </div>
     </main>
@@ -385,7 +366,7 @@
     </div>
   </div>
 
-  <!-- ================= SUBJECT 4-OPTION UNIT SELECTOR MODAL ================= -->
+  <!-- ================= SUBJECT UNIT SELECTOR MODAL ================= -->
   <div id="subject-menu-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
     <div class="bg-white rounded-3xl w-full max-w-lg shadow-2xl border-4 border-indigo-200 overflow-hidden">
       <div class="px-4 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white flex items-center justify-between">
@@ -425,7 +406,7 @@
       <div class="px-4 py-3 bg-gradient-to-r from-amber-400 to-yellow-500 text-amber-950 flex items-center justify-between">
         <div>
           <h2 class="text-base sm:text-lg font-black">🎁 許願兌換屋</h2>
-          <p class="text-xs font-bold">目前擁有：⭐ <span id="shop-normal">0</span>　|　🌈 <span id="shop-rainbow">0</span></p>
+          <p class="text-xs font-bold">目前擁有：⭐ <span id="shop-normal">0</span> | 🌈 <span id="shop-rainbow">0</span></p>
         </div>
         <button type="button" onclick="closeModal('shop-modal')" class="w-9 h-9 rounded-full bg-white/40 hover:bg-white/60 text-amber-950 font-black text-lg flex items-center justify-center">✕</button>
       </div>
@@ -481,108 +462,152 @@
     </div>
   </div>
 
-  <!-- Optional external questions.js (safe if missing) -->
-  <script src="questions.js"></script>
-
   <script>
     /* ============================================================
-       1. 內建 10 題示範題庫（自動優先載入外部 questions.js）
+       0. 預設檔名對應表（KYLIE / FREDDY 各自科目 + 共用備援）
+          以後生完題庫只要照檔名丟進同資料夾，不用再改外殼
        ============================================================ */
+    const DEFAULT_BANK_FILES = {
+      shared: ['questions.js'],
+      kylie: [
+        { file: 'kylie_social.js', subject: 'social' },
+        { file: 'kylie_science.js', subject: 'science' },
+        { file: 'kylie_chinese.js', subject: 'chinese' },
+        { file: 'kylie_math.js', subject: 'math' }
+      ],
+      freddy: [
+        { file: 'freddy_social.js', subject: 'social' },
+        { file: 'freddy_science.js', subject: 'science' },
+        { file: 'freddy_chinese.js', subject: 'chinese' },
+        { file: 'freddy_math.js', subject: 'math' }
+      ]
+    };
+
     const FALLBACK_QUESTIONS = [
-      { id: 'fb-1', subject: 'social', topic: '社會科・台灣歷史', question: '下列哪一個是早期台灣原住民族在面對外來政權之前，最主要的社會運作方式？', options: ['以部落為單位自主生活', '設立全國統一的科舉制度', '全面使用鐵道運輸貨物', '建立大型工業加工區'], answer: 0, explanation: '早期台灣原住民族各族群擁有自己的語言與文化，<mark>多以「部落」為單位自主生活</mark>，彼此之間也有貿易或聯婚往來。' },
-      { id: 'fb-2', subject: 'social', topic: '社會科・地理環境', question: '台灣本島位於哪兩個板塊的交界處，因此地震活動頻繁？', options: ['太平洋板塊與北美板塊', '歐亞板塊與菲律賓海板塊', '印度澳洲板塊與非洲板塊', '南極板塊與歐亞板塊'], answer: 1, explanation: '台灣位於<mark>歐亞板塊與菲律賓海板塊</mark>的聚合交界處，地殼推擠隆起形成高聳山脈，也使地震較頻繁。' },
-      { id: 'fb-3', subject: 'social', topic: '社會科・公民權利', question: '小學生在班會中舉手表達意見、並參與班長投票，這是實踐哪一種精神？', options: ['專制統治', '民主參與', '階級制度', '閉關鎖國'], answer: 1, explanation: '在班會中理性討論、尊重少數並參與投票，正是日常生活中最重要的<mark>民主參與精神</mark>。' },
-      { id: 'fb-4', subject: 'science', topic: '自然科・地球科學', question: '我們在晴朗的白天看到太陽東升西落，主要是因為什麼現象？', options: ['太陽繞著地球快速轉', '地球由西向東自轉', '月亮擋住陽光', '地球靜止不動'], answer: 1, explanation: '太陽東升西落是因為<mark>地球由西向東自轉</mark>所造成的視覺現象。' },
-      { id: 'fb-5', subject: 'science', topic: '自然科・力與運動', question: '讓物體在粗糙的桌面上推得比較費力，主要是受到什麼力的影響？', options: ['磁力', '摩擦力', '浮力', '電力'], answer: 1, explanation: '接觸面越粗糙，<mark>摩擦力</mark>越大，推動時就需要花費較大的力氣。' },
-      { id: 'fb-6', subject: 'chinese', topic: '國文科・成語應用', question: '形容一個人做事前已經有非常完善的準備，可以用哪一個成語？', options: ['胸有成竹', '亡羊補牢', '井底之蛙', '守株待兔'], answer: 0, explanation: '<mark>「胸有成竹」</mark>比喻在做事之前，心裡已經有了完整的規劃與把握。' },
-      { id: 'fb-7', subject: 'chinese', topic: '國文科・修辭', question: '「微風輕輕地撫摸著我的臉龐」，這句話運用了哪一種修辭法？', options: ['誇飾法', '擬人法', '排比法', '設問法'], answer: 1, explanation: '把「微風」當成人一樣會「撫摸」，這是生動的<mark>擬人法</mark>。' },
-      { id: 'fb-8', subject: 'math', topic: '數學科・分數運算', question: '1/2 + 1/4 等於多少？', options: ['2/6', '3/4', '1/6', '2/4'], answer: 1, explanation: '先把 1/2 通分成 2/4，再加上 1/4 就等於 <mark>3/4</mark>！' },
-      { id: 'fb-9', subject: 'math', topic: '數學科・面積', question: '一個長 8 公分、寬 5 公分的長方形，面積是多少平方公分？', options: ['13 平方公分', '26 平方公分', '40 平方公分', '45 平方公分'], answer: 2, explanation: '長方形面積＝長 × 寬，8 × 5 ＝ <mark>40 平方公分</mark>。' },
-      { id: 'fb-10', subject: 'social', topic: '社會科・永續發展', question: '日常生活中做到垃圾分類、自備環保杯與隨手關燈，最主要是為了達成什麼目標？', options: ['增加塑膠垃圾', '環境保護與永續發展', '浪費水電資源', '縮短物品壽命'], answer: 1, explanation: '從小事做起減少資源消耗，就是實踐<mark>環境保護與地球永續發展</mark>的最佳行動！' }
+      { id: 'fb-1', subject: 'social', unit: 'u1', topic: '社會科・台灣歷史', question: '下列哪一個是早期台灣原住民族在面對外來政權之前，最主要的社會運作方式？', options: ['以部落為單位自主生活', '設立全國統一的科舉制度', '全面使用鐵道運輸貨物', '建立大型工業加工區'], answer: 0, explanation: '早期台灣原住民族各族群擁有自己的語言與文化，<mark>多以「部落」為單位自主生活</mark>，彼此之間也有貿易或聯婚往來。' },
+      { id: 'fb-2', subject: 'social', unit: 'u2', topic: '社會科・地理環境', question: '台灣本島位於哪兩個板塊的交界處，因此地震活動頻繁？', options: ['太平洋板塊與北美板塊', '歐亞板塊與菲律賓海板塊', '印度澳洲板塊與非洲板塊', '南極板塊與歐亞板塊'], answer: 1, explanation: '台灣位於<mark>歐亞板塊與菲律賓海板塊</mark>的聚合交界處，地殼推擠隆起形成高聳山脈，也使地震較頻繁。' },
+      { id: 'fb-3', subject: 'science', unit: 'u1', topic: '自然科・地球科學', question: '我們在晴朗的白天看到太陽東升西落，主要是因為什麼現象？', options: ['太陽繞著地球快速轉', '地球由西向東自轉', '月亮擋住陽光', '地球靜止不動'], answer: 1, explanation: '太陽東升西落是因為<mark>地球由西向東自轉</mark>所造成的視覺現象。' },
+      { id: 'fb-4', subject: 'chinese', unit: 'l1', topic: '國文科・成語應用', question: '形容一個人做事前已經有非常完善的準備，可以用哪一個成語？', options: ['胸有成竹', '亡羊補牢', '井底之蛙', '守株待兔'], answer: 0, explanation: '<mark>「胸有成竹」</mark>比喻在做事之前，心裡已經有了完整的規劃與把握。' },
+      { id: 'fb-5', subject: 'math', unit: 'u1', topic: '數學科・分數運算', question: '1/2 + 1/4 等於多少？', options: ['2/6', '3/4', '1/6', '2/4'], answer: 1, explanation: '先把 1/2 通分成 2/4，再加上 1/4 就等於 <mark>3/4</mark>！' }
     ];
 
-    function loadQuestionBank() {
-      try {
-        let external = null;
-        if (typeof QUESTION_BANK !== 'undefined' && Array.isArray(QUESTION_BANK) && QUESTION_BANK.length > 0) external = QUESTION_BANK;
-        else if (Array.isArray(window.QUESTION_BANK) && window.QUESTION_BANK.length > 0) external = window.QUESTION_BANK;
-        else if (Array.isArray(window.QUESTIONS) && window.QUESTIONS.length > 0) external = window.QUESTIONS;
-        else if (Array.isArray(window.questions) && window.questions.length > 0) external = window.questions;
-        else if (typeof questions !== 'undefined' && Array.isArray(questions) && questions.length > 0) external = questions;
+    let questionBank = [];
+    let loadedFileSummary = [];
 
-        if (external) {
-          return external.map((q, i) => ({
-            id: q.id || ('ext-' + i),
-            grade: q.grade || 'g6a',
-            subject: q.subject || 'social',
-            publisher: q.publisher || 'kang',
-            unit: q.unit || '',
-            unitName: q.unitName || q.topic || q.category || '綜合單元',
-            topic: q.unitName || q.topic || q.category || '社會科',
-            type: q.type || 'choice',
-            tag: q.tag || '',
-            question: q.q || q.question || '題目內容載入中',
-            options: Array.isArray(q.options) ? q.options : ['A', 'B', 'C', 'D'],
-            answer: typeof q.answer === 'number' ? q.answer : (typeof q.ans === 'number' ? q.ans : 0),
-            whyWrong: q.whyWrong || q.explanation || q.explain || '一起複習這題的關鍵觀念吧！',
-            explanation: q.whyWrong || q.explanation || q.explain || '一起複習這題的關鍵觀念吧！',
-            tip: q.tip || ''
-          }));
-        }
-        // 支援多檔案題庫合併（未來新增 kylie_science.js / freddy_math.js 等可自動合併）
-        const multi = [];
-        if (Array.isArray(window.QUESTION_BANKS)) {
-          window.QUESTION_BANKS.forEach((arr) => {
-            if (Array.isArray(arr)) multi.push(...arr);
-          });
-        }
-        if (multi.length > 0) {
-          return multi.map((q, i) => ({
-            id: q.id || ('mext-' + i),
-            subject: q.subject || 'social',
-            unit: q.unit || '',
-            unitName: q.unitName || q.topic || q.category || '綜合單元',
-            topic: q.unitName || q.topic || q.category || '綜合科',
-            type: q.type || 'choice',
-            tag: q.tag || '',
-            question: q.q || q.question || '題目內容載入中',
-            options: Array.isArray(q.options) ? q.options : ['A', 'B', 'C', 'D'],
-            answer: typeof q.answer === 'number' ? q.answer : (typeof q.ans === 'number' ? q.ans : 0),
-            whyWrong: q.whyWrong || q.explanation || q.explain || '一起複習這題的關鍵觀念吧！',
-            explanation: q.whyWrong || q.explanation || q.explain || '一起複習這題的關鍵觀念吧！',
-            tip: q.tip || ''
-          }));
-        }
-      } catch (e) {
-        console.warn('External questions.js load fallback:', e);
-      }
-      return FALLBACK_QUESTIONS.map(q => ({
-        id: q.id,
-        subject: q.subject || 'social',
-        unit: q.unit || '',
-        unitName: q.topic || '綜合單元',
-        topic: q.topic || '綜合科',
-        type: q.type || 'choice',
-        tag: q.tag || '',
-        question: q.question,
-        options: q.options,
-        answer: q.answer,
-        whyWrong: q.explanation,
-        explanation: q.explanation,
-        tip: q.tip || ''
-      }));
+   function extractArrayFromScope(defaultSubject) {
+  const candidates = [];
+  if (typeof window.QUESTION_BANK !== 'undefined' && Array.isArray(window.QUESTION_BANK)) candidates.push(...window.QUESTION_BANK);
+  if (Array.isArray(window.QUESTIONS)) candidates.push(...window.QUESTIONS);
+  if (Array.isArray(window.questions)) candidates.push(...window.questions);
+  if (Array.isArray(window.QUESTION_BANKS)) {
+    window.QUESTION_BANKS.forEach(item => {
+      if (Array.isArray(item)) candidates.push(...item);
+      else if (item && typeof item === 'object') candidates.push(item);
+    });
+  }
+  return candidates.map((q, i) => ({
+    id: q.id || (defaultSubject + '-ext-' + i),
+    grade: q.grade || 'g6a',
+    subject: q.subject || defaultSubject || 'social',
+    unit: q.unit || '',
+    unitName: q.unitName || q.topic || q.category || '綜合單元',
+    topic: q.unitName || q.topic || q.category || '綜合科',
+    type: q.type || 'choice',
+    tag: q.tag || '',
+    question: q.q || q.question || '題目內容載入中',
+    options: Array.isArray(q.options) ? q.options : ['A', 'B', 'C', 'D'],
+    answer: typeof q.answer === 'number' ? q.answer : (typeof q.ans === 'number' ? q.ans : 0),
+    whyWrong: q.whyWrong || q.explanation || q.explain || '一起複習這題的關鍵觀念吧！',
+    explanation: q.whyWrong || q.explanation || q.explain || '一起複習這題的關鍵觀念吧！',
+    tip: q.tip || ''
+  }));
+}
+
+    function clearBankGlobals() {
+      try {
+        window.QUESTION_BANK = undefined;
+        window.QUESTIONS = undefined;
+        window.questions = undefined;
+        window.QUESTION_BANKS = undefined;
+      } catch (e) {}
     }
 
-    let questionBank = [];
+    function loadSingleScriptSafe(src) {
+      return new Promise((resolve) => {
+        const s = document.createElement('script');
+        s.src = src + '?v=' + Date.now();
+        s.async = false;
+        s.onload = () => resolve(true);
+        s.onerror = () => resolve(false);
+        document.body.appendChild(s);
+      });
+    }
+
+    async function loadAllBanksForAvatar(avatar) {
+      const av = avatar === 'freddy' ? 'freddy' : 'kylie';
+      const bySubject = { social: [], science: [], chinese: [], math: [] };
+      const summary = [];
+
+      // 1. 載入角色專屬預設檔名
+      const roleFiles = DEFAULT_BANK_FILES[av] || [];
+      for (const entry of roleFiles) {
+        clearBankGlobals();
+        const ok = await loadSingleScriptSafe(entry.file);
+        if (ok) {
+          const items = extractArrayFromScope(entry.subject);
+          if (items.length > 0) {
+            bySubject[entry.subject].push(...items);
+            summary.push(`${entry.file}(${items.length})`);
+          }
+        }
+      }
+
+      // 2. 共用備援 questions.js（僅補齊尚無題目的科目）
+      clearBankGlobals();
+      const sharedOk = await loadSingleScriptSafe(DEFAULT_BANK_FILES.shared[0]);
+      if (sharedOk) {
+        const sharedItems = extractArrayFromScope('social');
+        if (sharedItems.length > 0) {
+          ['social', 'science', 'chinese', 'math'].forEach(sub => {
+            if (bySubject[sub].length === 0) {
+              const matched = sharedItems.filter(q => (q.subject || 'social') === sub);
+              if (matched.length > 0) {
+                bySubject[sub].push(...matched);
+                summary.push(`questions.js→${sub}(${matched.length})`);
+              }
+            }
+          });
+        }
+      }
+
+      const combined = [
+        ...bySubject.social,
+        ...bySubject.science,
+        ...bySubject.chinese,
+        ...bySubject.math
+      ];
+
+      loadedFileSummary = summary;
+      if (combined.length > 0) {
+        questionBank = combined;
+        return false; // 非示範題
+      }
+      questionBank = FALLBACK_QUESTIONS.slice();
+      return true; // 使用內建示範題
+    }
 
     /* ============================================================
-       2. 資料狀態與 localStorage（雙帳號獨立存檔：KYLIE / FREDDY 分開）
+       2. 資料狀態與 localStorage（雙帳號獨立＋備份防洗白）
        ============================================================ */
     const STORE_KEY = 'dongmen_rpg_v6';
     const ACTIVE_AVATAR_KEY = 'dongmen_rpg_v6_active_avatar';
     function getProfileKey(avatar) {
       return STORE_KEY + '_' + (avatar === 'freddy' ? 'freddy' : 'kylie');
     }
+    function getBackupKey(avatar) {
+      return getProfileKey(avatar) + '_bak';
+    }
+
     const DEFAULT_STATE = {
       avatar: 'kylie',
       normalStars: 0,
@@ -594,7 +619,7 @@
       wishes: [],
       wrongIds: [],
       wrongBySubject: { social: [], science: [], chinese: [], math: [] },
-      wrongByExam: {}, // 依「科目_年級_期中/期末」分開存錯題，例如 chinese_g6a_mid
+      wrongByExam: {},
       selectedGrade: 'g6a',
       topicStats: {},
       soundOn: true
@@ -636,8 +661,9 @@
           ? targetAvatar
           : (localStorage.getItem(ACTIVE_AVATAR_KEY) === 'freddy' ? 'freddy' : 'kylie');
         const profileKey = getProfileKey(av);
+        const backupKey = getBackupKey(av);
         let text = localStorage.getItem(profileKey);
-        // 若是初次升級且該角色尚無獨立存檔，嘗試繼承舊版共用存檔避免星星歸零
+        if (!text) text = localStorage.getItem(backupKey);
         if (!text && av === 'kylie') {
           const legacy = localStorage.getItem(STORE_KEY);
           if (legacy) text = legacy;
@@ -655,8 +681,10 @@
 
     function saveState() {
       try {
+        const payload = JSON.stringify(state);
         localStorage.setItem(ACTIVE_AVATAR_KEY, state.avatar);
-        localStorage.setItem(getProfileKey(state.avatar), JSON.stringify(state));
+        localStorage.setItem(getProfileKey(state.avatar), payload);
+        localStorage.setItem(getBackupKey(state.avatar), payload);
       } catch (e) {}
       updateHud();
     }
@@ -755,7 +783,7 @@
     }
 
     /* ============================================================
-       4. 寵物與衣服（長期星星經濟：寵物 ⭐200、衣服 ⭐100、許願 🌈50）
+       4. 寵物與衣服
        ============================================================ */
     const PETS = [
       { id: 'shiba', name: '小柴犬', cost: 200, cheer: '汪汪！我們一起把這題拿下～' },
@@ -777,66 +805,15 @@
       if (!petId) return '';
       let base = '';
       if (petId === 'shiba') {
-        base = `
-          <ellipse cx="32" cy="40" rx="18" ry="15" fill="#e59a47" stroke="#7c4a12" stroke-width="2"/>
-          <polygon points="16,28 12,12 26,20" fill="#e59a47" stroke="#7c4a12" stroke-width="2"/>
-          <polygon points="48,28 52,12 38,20" fill="#e59a47" stroke="#7c4a12" stroke-width="2"/>
-          <circle cx="32" cy="30" r="16" fill="#f0ad5e" stroke="#7c4a12" stroke-width="2"/>
-          <ellipse cx="32" cy="35" rx="11" ry="8" fill="#fef3c7"/>
-          <circle cx="26" cy="28" r="2.3" fill="#1e293b"/>
-          <circle cx="38" cy="28" r="2.3" fill="#1e293b"/>
-          <circle cx="32" cy="33" r="2.2" fill="#1e293b"/>
-          <circle cx="22" cy="34" r="2.4" fill="#fb7185" opacity="0.5"/>
-          <circle cx="42" cy="34" r="2.4" fill="#fb7185" opacity="0.5"/>
-        `;
+        base = `<ellipse cx="32" cy="40" rx="18" ry="15" fill="#e59a47" stroke="#7c4a12" stroke-width="2"/><polygon points="16,28 12,12 26,20" fill="#e59a47" stroke="#7c4a12" stroke-width="2"/><polygon points="48,28 52,12 38,20" fill="#e59a47" stroke="#7c4a12" stroke-width="2"/><circle cx="32" cy="30" r="16" fill="#f0ad5e" stroke="#7c4a12" stroke-width="2"/><ellipse cx="32" cy="35" rx="11" ry="8" fill="#fef3c7"/><circle cx="26" cy="28" r="2.3" fill="#1e293b"/><circle cx="38" cy="28" r="2.3" fill="#1e293b"/><circle cx="32" cy="33" r="2.2" fill="#1e293b"/><circle cx="22" cy="34" r="2.4" fill="#fb7185" opacity="0.5"/><circle cx="42" cy="34" r="2.4" fill="#fb7185" opacity="0.5"/>`;
       } else if (petId === 'cat') {
-        base = `
-          <ellipse cx="32" cy="41" rx="17" ry="14" fill="#fb923c" stroke="#9a3412" stroke-width="2"/>
-          <polygon points="16,26 14,10 27,20" fill="#fb923c" stroke="#9a3412" stroke-width="2"/>
-          <polygon points="48,26 50,10 37,20" fill="#fb923c" stroke="#9a3412" stroke-width="2"/>
-          <circle cx="32" cy="30" r="16" fill="#fdba74" stroke="#9a3412" stroke-width="2"/>
-          <circle cx="26" cy="29" r="2.3" fill="#1e293b"/>
-          <circle cx="38" cy="29" r="2.3" fill="#1e293b"/>
-          <path d="M29,34 Q32,37 35,34" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/>
-          <line x1="12" y1="31" x2="21" y2="32" stroke="#9a3412" stroke-width="1.5"/>
-          <line x1="43" y1="32" x2="52" y2="31" stroke="#9a3412" stroke-width="1.5"/>
-        `;
+        base = `<ellipse cx="32" cy="41" rx="17" ry="14" fill="#fb923c" stroke="#9a3412" stroke-width="2"/><polygon points="16,26 14,10 27,20" fill="#fb923c" stroke="#9a3412" stroke-width="2"/><polygon points="48,26 50,10 37,20" fill="#fb923c" stroke="#9a3412" stroke-width="2"/><circle cx="32" cy="30" r="16" fill="#fdba74" stroke="#9a3412" stroke-width="2"/><circle cx="26" cy="29" r="2.3" fill="#1e293b"/><circle cx="38" cy="29" r="2.3" fill="#1e293b"/><path d="M29,34 Q32,37 35,34" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><line x1="12" y1="31" x2="21" y2="32" stroke="#9a3412" stroke-width="1.5"/><line x1="43" y1="32" x2="52" y2="31" stroke="#9a3412" stroke-width="1.5"/>`;
       } else if (petId === 'capy') {
-        base = `
-          <ellipse cx="32" cy="41" rx="20" ry="14" fill="#b08968" stroke="#5c4033" stroke-width="2"/>
-          <circle cx="19" cy="18" r="5" fill="#9c6f44" stroke="#5c4033" stroke-width="2"/>
-          <circle cx="45" cy="18" r="5" fill="#9c6f44" stroke="#5c4033" stroke-width="2"/>
-          <ellipse cx="32" cy="30" rx="18" ry="14" fill="#b08968" stroke="#5c4033" stroke-width="2"/>
-          <ellipse cx="32" cy="34" rx="8" ry="6" fill="#7f5539"/>
-          <line x1="23" y1="27" x2="28" y2="27" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
-          <line x1="36" y1="27" x2="41" y2="27" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
-          <circle cx="32" cy="16" r="4.5" fill="#fb923c" stroke="#c2410c" stroke-width="1.5"/>
-        `;
+        base = `<ellipse cx="32" cy="41" rx="20" ry="14" fill="#b08968" stroke="#5c4033" stroke-width="2"/><circle cx="19" cy="18" r="5" fill="#9c6f44" stroke="#5c4033" stroke-width="2"/><circle cx="45" cy="18" r="5" fill="#9c6f44" stroke="#5c4033" stroke-width="2"/><ellipse cx="32" cy="30" rx="18" ry="14" fill="#b08968" stroke="#5c4033" stroke-width="2"/><ellipse cx="32" cy="34" rx="8" ry="6" fill="#7f5539"/><line x1="23" y1="27" x2="28" y2="27" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/><line x1="36" y1="27" x2="41" y2="27" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/><circle cx="32" cy="16" r="4.5" fill="#fb923c" stroke="#c2410c" stroke-width="1.5"/>`;
       } else if (petId === 'bear') {
-        base = `
-          <circle cx="19" cy="19" r="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
-          <circle cx="45" cy="19" r="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
-          <ellipse cx="32" cy="36" rx="20" ry="18" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
-          <circle cx="25" cy="31" r="2.2" fill="#334155"/>
-          <circle cx="39" cy="31" r="2.2" fill="#334155"/>
-          <circle cx="32" cy="35" r="2" fill="#64748b"/>
-          <circle cx="20" cy="35" r="3" fill="#fda4af" opacity="0.6"/>
-          <circle cx="44" cy="35" r="3" fill="#fda4af" opacity="0.6"/>
-        `;
+        base = `<circle cx="19" cy="19" r="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/><circle cx="45" cy="19" r="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/><ellipse cx="32" cy="36" rx="20" ry="18" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><circle cx="25" cy="31" r="2.2" fill="#334155"/><circle cx="39" cy="31" r="2.2" fill="#334155"/><circle cx="32" cy="35" r="2" fill="#64748b"/><circle cx="20" cy="35" r="3" fill="#fda4af" opacity="0.6"/><circle cx="44" cy="35" r="3" fill="#fda4af" opacity="0.6"/>`;
       } else {
-        base = `
-          <polygon points="18,22 10,6 26,18" fill="#facc15" stroke="#a16207" stroke-width="2"/>
-          <polygon points="10,6 15,13 19,12" fill="#1e293b"/>
-          <polygon points="46,22 54,6 38,18" fill="#facc15" stroke="#a16207" stroke-width="2"/>
-          <polygon points="54,6 49,13 45,12" fill="#1e293b"/>
-          <ellipse cx="32" cy="40" rx="17" ry="14" fill="#fde047" stroke="#a16207" stroke-width="2"/>
-          <circle cx="32" cy="30" r="15" fill="#fde047" stroke="#a16207" stroke-width="2"/>
-          <circle cx="26" cy="29" r="2.3" fill="#1e293b"/>
-          <circle cx="38" cy="29" r="2.3" fill="#1e293b"/>
-          <circle cx="20" cy="34" r="3.2" fill="#ef4444"/>
-          <circle cx="44" cy="34" r="3.2" fill="#ef4444"/>
-          <path d="M29,34 Q32,37 35,34" fill="none" stroke="#713f12" stroke-width="1.8" stroke-linecap="round"/>
-        `;
+        base = `<polygon points="18,22 10,6 26,18" fill="#facc15" stroke="#a16207" stroke-width="2"/><polygon points="10,6 15,13 19,12" fill="#1e293b"/><polygon points="46,22 54,6 38,18" fill="#facc15" stroke="#a16207" stroke-width="2"/><polygon points="54,6 49,13 45,12" fill="#1e293b"/><ellipse cx="32" cy="40" rx="17" ry="14" fill="#fde047" stroke="#a16207" stroke-width="2"/><circle cx="32" cy="30" r="15" fill="#fde047" stroke="#a16207" stroke-width="2"/><circle cx="26" cy="29" r="2.3" fill="#1e293b"/><circle cx="38" cy="29" r="2.3" fill="#1e293b"/><circle cx="20" cy="34" r="3.2" fill="#ef4444"/><circle cx="44" cy="34" r="3.2" fill="#ef4444"/><path d="M29,34 Q32,37 35,34" fill="none" stroke="#713f12" stroke-width="1.8" stroke-linecap="round"/>`;
       }
 
       let outfit = '';
@@ -850,11 +827,7 @@
     }
 
     /* ============================================================
-       5. 統一四向獨立可愛人偶引擎（NO scaleX(-1) 翻頁鏡像！）
-          - dir: 'front' | 'back' | 'left' | 'right'
-          - 無蝴蝶結（KYLIE 任何視角皆無蝴蝶結）
-          - 女生側面頭髮平滑圓潤無斜切缺口
-          - 衣服(top) 與袖子(sleeve) 皆為高對比不同色
+       5. 統一四向獨立可愛人偶引擎
        ============================================================ */
     function renderChibiSprite(role, dir, stepPhase) {
       const s = Math.sin(stepPhase || 0);
@@ -870,104 +843,57 @@
       const bottom = role.bottom || '#1e3a8a';
       const shoe = '#334155';
       const bagColor = role.bag || '#f97316';
-
       const shadow = `<ellipse cx="0" cy="18" rx="9.5" ry="2.8" fill="#14532d" opacity="0.22"/>`;
 
-      // FRONT VIEW
       if (dir === 'front') {
         const lFootY = 12 + (stepPhase ? Math.max(0, -s) * 2.5 : 0);
         const rFootY = 12 + (stepPhase ? Math.max(0, s) * 2.5 : 0);
-        let headTop = `
-          <circle cx="0" cy="-14.5" r="10.2" fill="${skin}"/>
-          <path d="M-10.5,-16.5 A10.5,10.5 0 0 1 10.5,-16.5 Q0,-20.5 -10.5,-16.5 Z" fill="${hair}"/>
-        `;
-        if (role.hairStyle === 'bob') {
-          headTop = `
-            <rect x="-11.5" y="-23" width="23" height="16" rx="8" fill="${hair}"/>
-            <circle cx="0" cy="-14.5" r="10.2" fill="${skin}"/>
-            <path d="M-10.5,-16.5 A10.5,10.5 0 0 1 10.5,-16.5 Z" fill="${hair}"/>
-          `;
-        } else if (role.hairStyle === 'ponytails') {
-          headTop = `
-            <circle cx="-10.8" cy="-19.5" r="4.2" fill="${hair}"/>
-            <circle cx="10.8" cy="-19.5" r="4.2" fill="${hair}"/>
-            <circle cx="0" cy="-14.5" r="10.2" fill="${skin}"/>
-            <path d="M-10.5,-16.5 A10.5,10.5 0 0 1 10.5,-16.5 Z" fill="${hair}"/>
-          `;
-        } else if (role.hairStyle === 'cap') {
-          headTop = `
-            <circle cx="0" cy="-14.5" r="10.2" fill="${skin}"/>
-            <path d="M-10.5,-16.8 A10.5,10.5 0 0 1 10.5,-16.8 Z" fill="${role.cap || '#ef4444'}"/>
-            <rect x="-11.2" y="-17.8" width="22.4" height="3.2" rx="1.6" fill="${role.cap || '#ef4444'}"/>
-          `;
-        } else if (role.hairStyle === 'headband') {
-          headTop = `
-            <circle cx="0" cy="-14.5" r="10.2" fill="${skin}"/>
-            <path d="M-10.5,-16.5 A10.5,10.5 0 0 1 10.5,-16.5 Z" fill="${hair}"/>
-            <rect x="-10.2" y="-18" width="20.4" height="2.8" rx="1.4" fill="#facc15"/>
-          `;
-        }
+        let headTop = `<circle cx="0" cy="-14.5" r="10.2" fill="${skin}"/><path d="M-10.5,-16.5 A10.5,10.5 0 0 1 10.5,-16.5 Q0,-20.5 -10.5,-16.5 Z" fill="${hair}"/>`;
+        if (role.hairStyle === 'bob') headTop = `<rect x="-11.5" y="-23" width="23" height="16" rx="8" fill="${hair}"/><circle cx="0" cy="-14.5" r="10.2" fill="${skin}"/><path d="M-10.5,-16.5 A10.5,10.5 0 0 1 10.5,-16.5 Z" fill="${hair}"/>`;
+        else if (role.hairStyle === 'ponytails') headTop = `<circle cx="-10.8" cy="-19.5" r="4.2" fill="${hair}"/><circle cx="10.8" cy="-19.5" r="4.2" fill="${hair}"/><circle cx="0" cy="-14.5" r="10.2" fill="${skin}"/><path d="M-10.5,-16.5 A10.5,10.5 0 0 1 10.5,-16.5 Z" fill="${hair}"/>`;
+        else if (role.hairStyle === 'cap') headTop = `<circle cx="0" cy="-14.5" r="10.2" fill="${skin}"/><path d="M-10.5,-16.8 A10.5,10.5 0 0 1 10.5,-16.8 Z" fill="${role.cap || '#ef4444'}"/><rect x="-11.2" y="-17.8" width="22.4" height="3.2" rx="1.6" fill="${role.cap || '#ef4444'}"/>`;
+        else if (role.hairStyle === 'headband') headTop = `<circle cx="0" cy="-14.5" r="10.2" fill="${skin}"/><path d="M-10.5,-16.5 A10.5,10.5 0 0 1 10.5,-16.5 Z" fill="${hair}"/><rect x="-10.2" y="-18" width="20.4" height="2.8" rx="1.4" fill="#facc15"/>`;
         return `${shadow}<g transform="translate(0, ${bob.toFixed(2)})">
-          <rect x="-6.2" y="5" width="4.8" height="${(lFootY - 5).toFixed(1)}" rx="2.4" fill="${bottom}"/>
-          <rect x="-6.8" y="${lFootY.toFixed(1)}" width="6" height="3.4" rx="1.7" fill="${shoe}"/>
-          <rect x="1.4" y="5" width="4.8" height="${(rFootY - 5).toFixed(1)}" rx="2.4" fill="${bottom}"/>
-          <rect x="0.8" y="${rFootY.toFixed(1)}" width="6" height="3.4" rx="1.7" fill="${shoe}"/>
-          <rect x="-11.2" y="${(-4.2 + armSwing * 0.35).toFixed(1)}" width="4" height="8.5" rx="2" fill="${sleeve}"/>
-          <circle cx="-9.2" cy="${(4.6 + armSwing * 0.35).toFixed(1)}" r="2.1" fill="${skin}"/>
-          <rect x="7.2" y="${(-4.2 - armSwing * 0.35).toFixed(1)}" width="4" height="8.5" rx="2" fill="${sleeve}"/>
-          <circle cx="9.2" cy="${(4.6 - armSwing * 0.35).toFixed(1)}" r="2.1" fill="${skin}"/>
-          <rect x="-8" y="-5" width="16" height="12.5" rx="4.5" fill="${top}"/>
-          <rect x="-8" y="0.5" width="16" height="3.2" fill="${accent}" opacity="0.9"/>
+          <rect x="-6.2" y="5" width="4.8" height="${(lFootY - 5).toFixed(1)}" rx="2.4" fill="${bottom}"/><rect x="-6.8" y="${lFootY.toFixed(1)}" width="6" height="3.4" rx="1.7" fill="${shoe}"/>
+          <rect x="1.4" y="5" width="4.8" height="${(rFootY - 5).toFixed(1)}" rx="2.4" fill="${bottom}"/><rect x="0.8" y="${rFootY.toFixed(1)}" width="6" height="3.4" rx="1.7" fill="${shoe}"/>
+          <rect x="-11.2" y="${(-4.2 + armSwing * 0.35).toFixed(1)}" width="4" height="8.5" rx="2" fill="${sleeve}"/><circle cx="-9.2" cy="${(4.6 + armSwing * 0.35).toFixed(1)}" r="2.1" fill="${skin}"/>
+          <rect x="7.2" y="${(-4.2 - armSwing * 0.35).toFixed(1)}" width="4" height="8.5" rx="2" fill="${sleeve}"/><circle cx="9.2" cy="${(4.6 - armSwing * 0.35).toFixed(1)}" r="2.1" fill="${skin}"/>
+          <rect x="-8" y="-5" width="16" height="12.5" rx="4.5" fill="${top}"/><rect x="-8" y="0.5" width="16" height="3.2" fill="${accent}" opacity="0.9"/>
           ${headTop}
-          <circle cx="-3.5" cy="-13.6" r="1.35" fill="#1e293b"/>
-          <circle cx="3.5" cy="-13.6" r="1.35" fill="#1e293b"/>
-          <ellipse cx="-5.8" cy="-11" rx="2" ry="1.05" fill="#f472b6" opacity="0.5"/>
-          <ellipse cx="5.8" cy="-11" rx="2" ry="1.05" fill="#f472b6" opacity="0.5"/>
+          <circle cx="-3.5" cy="-13.6" r="1.35" fill="#1e293b"/><circle cx="3.5" cy="-13.6" r="1.35" fill="#1e293b"/>
+          <ellipse cx="-5.8" cy="-11" rx="2" ry="1.05" fill="#f472b6" opacity="0.5"/><ellipse cx="5.8" cy="-11" rx="2" ry="1.05" fill="#f472b6" opacity="0.5"/>
           <path d="M-2,-10 Q0,-8.3 2,-10" fill="none" stroke="#92400e" stroke-width="1.15" stroke-linecap="round"/>
         </g>`;
       }
 
-      // BACK VIEW
       if (dir === 'back') {
         const lFootY = 12 + (stepPhase ? Math.max(0, -s) * 2.5 : 0);
         const rFootY = 12 + (stepPhase ? Math.max(0, s) * 2.5 : 0);
         const hairFill = role.hairStyle === 'cap' ? (role.cap || '#ef4444') : hair;
-        const backPack = `<rect x="-5.5" y="-3" width="11" height="9" rx="2.5" fill="${bagColor}" stroke="#ffffff" stroke-width="0.9"/>`;
         return `${shadow}<g transform="translate(0, ${bob.toFixed(2)})">
-          <rect x="-6.2" y="5" width="4.8" height="${(lFootY - 5).toFixed(1)}" rx="2.4" fill="${bottom}"/>
-          <rect x="-6.8" y="${lFootY.toFixed(1)}" width="6" height="3.4" rx="1.7" fill="${shoe}"/>
-          <rect x="1.4" y="5" width="4.8" height="${(rFootY - 5).toFixed(1)}" rx="2.4" fill="${bottom}"/>
-          <rect x="0.8" y="${rFootY.toFixed(1)}" width="6" height="3.4" rx="1.7" fill="${shoe}"/>
-          <rect x="-11.2" y="${(-4.2 - armSwing * 0.35).toFixed(1)}" width="4" height="8.5" rx="2" fill="${sleeve}"/>
-          <circle cx="-9.2" cy="${(4.6 - armSwing * 0.35).toFixed(1)}" r="2.1" fill="${skin}"/>
-          <rect x="7.2" y="${(-4.2 + armSwing * 0.35).toFixed(1)}" width="4" height="8.5" rx="2" fill="${sleeve}"/>
-          <circle cx="9.2" cy="${(4.6 + armSwing * 0.35).toFixed(1)}" r="2.1" fill="${skin}"/>
+          <rect x="-6.2" y="5" width="4.8" height="${(lFootY - 5).toFixed(1)}" rx="2.4" fill="${bottom}"/><rect x="-6.8" y="${lFootY.toFixed(1)}" width="6" height="3.4" rx="1.7" fill="${shoe}"/>
+          <rect x="1.4" y="5" width="4.8" height="${(rFootY - 5).toFixed(1)}" rx="2.4" fill="${bottom}"/><rect x="0.8" y="${rFootY.toFixed(1)}" width="6" height="3.4" rx="1.7" fill="${shoe}"/>
+          <rect x="-11.2" y="${(-4.2 - armSwing * 0.35).toFixed(1)}" width="4" height="8.5" rx="2" fill="${sleeve}"/><circle cx="-9.2" cy="${(4.6 - armSwing * 0.35).toFixed(1)}" r="2.1" fill="${skin}"/>
+          <rect x="7.2" y="${(-4.2 + armSwing * 0.35).toFixed(1)}" width="4" height="8.5" rx="2" fill="${sleeve}"/><circle cx="9.2" cy="${(4.6 + armSwing * 0.35).toFixed(1)}" r="2.1" fill="${skin}"/>
           <rect x="-8" y="-5" width="16" height="12.5" rx="4.5" fill="${top}"/>
-          ${backPack}
+          <rect x="-5.5" y="-3" width="11" height="9" rx="2.5" fill="${bagColor}" stroke="#ffffff" stroke-width="0.9"/>
           <circle cx="0" cy="-14.5" r="10.4" fill="${hairFill}"/>
           ${role.hairStyle === 'bob' ? `<rect x="-11.2" y="-17" width="22.4" height="10" rx="5" fill="${hair}"/>` : ''}
         </g>`;
       }
 
-      // SIDE PROFILE: INDEPENDENT 'left' AND 'right' (smooth rounded dome/bob hair)
       const isRight = dir === 'right';
       const faceSign = isRight ? 1 : -1;
       const eyeX = 4.6 * faceSign;
       const blushX = 3.2 * faceSign;
       const earX = -2.2 * faceSign;
-      const capBrim = role.hairStyle === 'cap'
-        ? `<rect x="${(isRight ? -2 : -11.5)}" y="-18" width="13.5" height="3.2" rx="1.6" fill="${role.cap || '#ef4444'}"/>`
-        : '';
-
+      const capBrim = role.hairStyle === 'cap' ? `<rect x="${(isRight ? -2 : -11.5)}" y="-18" width="13.5" height="3.2" rx="1.6" fill="${role.cap || '#ef4444'}"/>` : '';
       let sideHair = '';
-      if (role.hairStyle === 'cap') {
-        sideHair = `<path d="M-10.3,-16.2 A10.3,10.3 0 0 1 10.3,-16.2 Z" fill="${role.cap || '#ef4444'}"/>`;
-      } else if (role.hairStyle === 'bob' || role.hairStyle === 'ponytails') {
+      if (role.hairStyle === 'cap') sideHair = `<path d="M-10.3,-16.2 A10.3,10.3 0 0 1 10.3,-16.2 Z" fill="${role.cap || '#ef4444'}"/>`;
+      else if (role.hairStyle === 'bob' || role.hairStyle === 'ponytails') {
         sideHair = isRight
-          ? `<path d="M10.1,-16.4 C10.4,-22.2 5.4,-25.4 0,-25.4 C-6.4,-25.4 -11.3,-20.6 -11.3,-13.8 C-11.3,-8.8 -9.2,-5.6 -5.2,-5.4 L-2.2,-5.4 C-1.4,-8.4 -1.4,-11.4 -0.8,-14.4 C1.8,-15.8 5.8,-16.3 10.1,-16.4 Z" fill="${hair}"/>
-             ${role.hairStyle === 'ponytails' ? `<circle cx="-11.4" cy="-18.8" r="3.8" fill="${hair}"/>` : ''}`
-          : `<path d="M-10.1,-16.4 C-10.4,-22.2 -5.4,-25.4 0,-25.4 C6.4,-25.4 11.3,-20.6 11.3,-13.8 C11.3,-8.8 9.2,-5.6 5.2,-5.4 L2.2,-5.4 C1.4,-8.4 1.4,-11.4 0.8,-14.4 C-1.8,-15.8 -5.8,-16.3 -10.1,-16.4 Z" fill="${hair}"/>
-             ${role.hairStyle === 'ponytails' ? `<circle cx="11.4" cy="-18.8" r="3.8" fill="${hair}"/>` : ''}`;
+          ? `<path d="M10.1,-16.4 C10.4,-22.2 5.4,-25.4 0,-25.4 C-6.4,-25.4 -11.3,-20.6 -11.3,-13.8 C-11.3,-8.8 -9.2,-5.6 -5.2,-5.4 L-2.2,-5.4 C-1.4,-8.4 -1.4,-11.4 -0.8,-14.4 C1.8,-15.8 5.8,-16.3 10.1,-16.4 Z" fill="${hair}"/>${role.hairStyle === 'ponytails' ? `<circle cx="-11.4" cy="-18.8" r="3.8" fill="${hair}"/>` : ''}`
+          : `<path d="M-10.1,-16.4 C-10.4,-22.2 -5.4,-25.4 0,-25.4 C6.4,-25.4 11.3,-20.6 11.3,-13.8 C11.3,-8.8 9.2,-5.6 5.2,-5.4 L2.2,-5.4 C1.4,-8.4 1.4,-11.4 0.8,-14.4 C-1.8,-15.8 -5.8,-16.3 -10.1,-16.4 Z" fill="${hair}"/>${role.hairStyle === 'ponytails' ? `<circle cx="11.4" cy="-18.8" r="3.8" fill="${hair}"/>` : ''}`;
       } else {
         sideHair = isRight
           ? `<path d="M10.1,-16.4 C10.2,-22.1 5.4,-25.2 0,-25.2 C-6.1,-25.2 -10.8,-20.6 -10.8,-14.5 C-10.8,-11.5 -9.5,-9.5 -6.8,-9.2 L-3.6,-12.2 C-1.5,-15.2 3.2,-16.2 10.1,-16.4 Z" fill="${hair}"/>`
@@ -975,25 +901,18 @@
       }
 
       return `${shadow}<g transform="translate(0, ${bob.toFixed(2)})">
-        <rect x="${(-2.4 - legSwing).toFixed(2)}" y="5" width="4.8" height="8" rx="2.4" fill="${bottom}" opacity="0.82"/>
-        <rect x="${(-2.6 - legSwing).toFixed(2)}" y="12.2" width="6" height="3.4" rx="1.7" fill="${shoe}"/>
-        <rect x="${(-2.4 + legSwing).toFixed(2)}" y="5" width="4.8" height="8" rx="2.4" fill="${bottom}"/>
-        <rect x="${(-2.6 + legSwing).toFixed(2)}" y="12.2" width="6" height="3.4" rx="1.7" fill="${shoe}"/>
+        <rect x="${(-2.4 - legSwing).toFixed(2)}" y="5" width="4.8" height="8" rx="2.4" fill="${bottom}" opacity="0.82"/><rect x="${(-2.6 - legSwing).toFixed(2)}" y="12.2" width="6" height="3.4" rx="1.7" fill="${shoe}"/>
+        <rect x="${(-2.4 + legSwing).toFixed(2)}" y="5" width="4.8" height="8" rx="2.4" fill="${bottom}"/><rect x="${(-2.6 + legSwing).toFixed(2)}" y="12.2" width="6" height="3.4" rx="1.7" fill="${shoe}"/>
         <rect x="${(isRight ? -10.5 : 3.5)}" y="-2.5" width="7" height="8.5" rx="2" fill="${bagColor}"/>
-        <rect x="-6.2" y="-5" width="12.4" height="12.5" rx="4.5" fill="${top}"/>
-        <rect x="-6.2" y="0.5" width="12.4" height="3.2" fill="${accent}" opacity="0.9"/>
-        <rect x="${(-2 - armSwing * 0.7).toFixed(2)}" y="-3.5" width="4" height="8.5" rx="2" fill="${sleeve}"/>
-        <circle cx="${(-armSwing * 0.7).toFixed(2)}" cy="5.4" r="2.1" fill="${skin}"/>
-        <circle cx="0" cy="-14.5" r="10.2" fill="${skin}"/>
-        ${sideHair}${capBrim}
-        <circle cx="${earX}" cy="-13.5" r="2.3" fill="${skin}"/>
-        <circle cx="${eyeX}" cy="-13.8" r="1.4" fill="#1e293b"/>
-        <ellipse cx="${blushX}" cy="-11" rx="2" ry="1.05" fill="#f472b6" opacity="0.5"/>
+        <rect x="-6.2" y="-5" width="12.4" height="12.5" rx="4.5" fill="${top}"/><rect x="-6.2" y="0.5" width="12.4" height="3.2" fill="${accent}" opacity="0.9"/>
+        <rect x="${(-2 - armSwing * 0.7).toFixed(2)}" y="-3.5" width="4" height="8.5" rx="2" fill="${sleeve}"/><circle cx="${(-armSwing * 0.7).toFixed(2)}" cy="5.4" r="2.1" fill="${skin}"/>
+        <circle cx="0" cy="-14.5" r="10.2" fill="${skin}"/>${sideHair}${capBrim}
+        <circle cx="${earX}" cy="-13.5" r="2.3" fill="${skin}"/><circle cx="${eyeX}" cy="-13.8" r="1.4" fill="#1e293b"/><ellipse cx="${blushX}" cy="-11" rx="2" ry="1.05" fill="#f472b6" opacity="0.5"/>
       </g>`;
     }
 
     /* ============================================================
-       6. 繪製校園靜態圖層：草地、14 棵雙層樹、5 棟跳色精緻建築、氣球拱門
+       6. 校園靜態圖層
        ============================================================ */
     function renderGrassDecor() {
       const g = document.getElementById('grass-decor');
@@ -1004,9 +923,7 @@
         [920, 495], [160, 120], [500, 92], [750, 125], [310, 492]
       ];
       g.innerHTML = tufts.map(([x, y], i) => {
-        const flower = i % 2 === 0
-          ? `<circle cx="${x + 12}" cy="${y - 4}" r="3.5" fill="${i % 4 === 0 ? '#fef08a' : '#ffffff'}"/><circle cx="${x + 12}" cy="${y - 4}" r="1.4" fill="#f97316"/>`
-          : '';
+        const flower = i % 2 === 0 ? `<circle cx="${x + 12}" cy="${y - 4}" r="3.5" fill="${i % 4 === 0 ? '#fef08a' : '#ffffff'}"/><circle cx="${x + 12}" cy="${y - 4}" r="1.4" fill="#f97316"/>` : '';
         return `<path d="M${x-5},${y} L${x},${y+6} L${x+5},${y}" fill="none" stroke="#4ea832" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>${flower}`;
       }).join('');
     }
@@ -1022,12 +939,8 @@
       ];
       layer.innerHTML = trees.map(([x, y, s]) => `
         <g transform="translate(${x}, ${y}) scale(${s})" filter="url(#soft-shadow)">
-          <ellipse cx="0" cy="24" rx="22" ry="7" fill="#14532d" opacity="0.18"/>
-          <rect x="-6" y="0" width="12" height="26" rx="4" fill="#8d5524"/>
-          <circle cx="-12" cy="-6" r="17" fill="#2f9e44"/>
-          <circle cx="12" cy="-6" r="17" fill="#37b24d"/>
-          <circle cx="0" cy="-18" r="20" fill="#40c057"/>
-          <circle cx="-6" cy="-24" r="6" fill="#8ce99a" opacity="0.55"/>
+          <ellipse cx="0" cy="24" rx="22" ry="7" fill="#14532d" opacity="0.18"/><rect x="-6" y="0" width="12" height="26" rx="4" fill="#8d5524"/>
+          <circle cx="-12" cy="-6" r="17" fill="#2f9e44"/><circle cx="12" cy="-6" r="17" fill="#37b24d"/><circle cx="0" cy="-18" r="20" fill="#40c057"/><circle cx="-6" cy="-24" r="6" fill="#8ce99a" opacity="0.55"/>
         </g>
       `).join('');
     }
@@ -1037,15 +950,10 @@
       if (!g) return;
       const colors = ['#ef4444', '#f97316', '#facc15', '#22c55e', '#06b6d4', '#3b82f6', '#a855f7', '#ec4899'];
       let html = '';
-      const count = 15;
-      for (let i = 0; i < count; i++) {
-        const t = i / (count - 1);
-        const angle = Math.PI + t * Math.PI;
-        const bx = Math.cos(angle) * 86;
-        const by = Math.sin(angle) * 66 - 26;
-        const c = colors[i % colors.length];
-        html += `<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="15" fill="${c}" stroke="#ffffff" stroke-width="1.8"/>`;
-        html += `<ellipse cx="${(bx - 4.2).toFixed(1)}" cy="${(by - 4.8).toFixed(1)}" rx="4.2" ry="3.2" fill="#ffffff" opacity="0.65" transform="rotate(-25 ${(bx - 4.2).toFixed(1)} ${(by - 4.8).toFixed(1)})"/>`;
+      for (let i = 0; i < 15; i++) {
+        const angle = Math.PI + (i / 14) * Math.PI;
+        const bx = Math.cos(angle) * 86, by = Math.sin(angle) * 66 - 26, c = colors[i % colors.length];
+        html += `<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="15" fill="${c}" stroke="#ffffff" stroke-width="1.8"/><ellipse cx="${(bx - 4.2).toFixed(1)}" cy="${(by - 4.8).toFixed(1)}" rx="4.2" ry="3.2" fill="#ffffff" opacity="0.65" transform="rotate(-25 ${(bx - 4.2).toFixed(1)} ${(by - 4.8).toFixed(1)})"/>`;
       }
       g.innerHTML = html;
     }
@@ -1060,39 +968,20 @@
         { id: 'math', name: '數學館', sub: '點我挑戰', x: 858, y: 392, roof: '#0d9488', roofDark: '#0f766e', trim: '#ccfbf1', wall: '#fffdf7', door: '#0f766e', badge: '📐' },
         { id: 'shop', name: '許願兌換屋', sub: '更衣室/許願', x: 500, y: 102, roof: '#f59e0b', roofDark: '#b45309', trim: '#fef3c7', wall: '#fffbeb', door: '#b45309', badge: '🎁' }
       ];
-
       layer.innerHTML = list.map(b => `
         <g class="bldg-group" transform="translate(${b.x}, ${b.y}) scale(1.2)" onclick="handleBuildingClick(event, '${b.id}')" filter="url(#soft-shadow)">
-          <rect x="-76" y="42" width="152" height="10" rx="5" fill="#14532d" opacity="0.22"/>
-          <rect x="-70" y="-12" width="140" height="56" rx="6" fill="${b.wall}" stroke="${b.roofDark}" stroke-width="2.5"/>
-          <polygon points="-86,-8 86,-8 68,-44 -68,-44" fill="${b.roof}" stroke="${b.roofDark}" stroke-width="2.5" stroke-linejoin="round"/>
-          <rect x="-66" y="-48" width="132" height="8" rx="4" fill="${b.roofDark}"/>
-          <line x1="-60" y1="-44" x2="60" y2="-44" stroke="#ffffff" stroke-width="1.8" opacity="0.55"/>
-          <line x1="-76" y1="-26" x2="76" y2="-26" stroke="${b.trim}" stroke-width="2.2" opacity="0.7"/>
-          <g fill="#bae6fd" stroke="${b.roofDark}" stroke-width="2">
-            <rect x="-56" y="2" width="26" height="22" rx="3"/>
-            <line x1="-43" y1="2" x2="-43" y2="24" stroke="${b.roofDark}" stroke-width="1.5"/>
-            <line x1="-56" y1="13" x2="-30" y2="13" stroke="${b.roofDark}" stroke-width="1.5"/>
-            <rect x="30" y="2" width="26" height="22" rx="3"/>
-            <line x1="43" y1="2" x2="43" y2="24" stroke="${b.roofDark}" stroke-width="1.5"/>
-            <line x1="30" y1="13" x2="56" y2="13" stroke="${b.roofDark}" stroke-width="1.5"/>
-          </g>
-          <rect x="-59" y="24" width="32" height="4" rx="2" fill="${b.trim}"/>
-          <rect x="27" y="24" width="32" height="4" rx="2" fill="${b.trim}"/>
-          <rect x="-22" y="-2" width="4" height="46" fill="${b.trim}" stroke="${b.roofDark}" stroke-width="1.2"/>
-          <rect x="18" y="-2" width="4" height="46" fill="${b.trim}" stroke="${b.roofDark}" stroke-width="1.2"/>
-          <path d="M-16,44 L-16,14 A16,16 0 0 1 16,14 L16,44 Z" fill="${b.door}" stroke="${b.roofDark}" stroke-width="2"/>
-          <circle cx="9" cy="28" r="2.2" fill="#facc15"/>
-          <rect x="-54" y="-38" width="108" height="24" rx="12" fill="#ffffff" stroke="${b.roofDark}" stroke-width="2.5"/>
-          <text x="0" y="-21" text-anchor="middle" font-size="13" font-weight="900" fill="${b.roofDark}">${b.badge} ${b.name}</text>
-          <rect x="-28" y="39" width="56" height="14" rx="7" fill="${b.roof}" stroke="#ffffff" stroke-width="1.2"/>
-          <text x="0" y="49" text-anchor="middle" font-size="8.5" font-weight="900" fill="#ffffff">${b.sub}</text>
+          <rect x="-76" y="42" width="152" height="10" rx="5" fill="#14532d" opacity="0.22"/><rect x="-70" y="-12" width="140" height="56" rx="6" fill="${b.wall}" stroke="${b.roofDark}" stroke-width="2.5"/>
+          <polygon points="-86,-8 86,-8 68,-44 -68,-44" fill="${b.roof}" stroke="${b.roofDark}" stroke-width="2.5" stroke-linejoin="round"/><rect x="-66" y="-48" width="132" height="8" rx="4" fill="${b.roofDark}"/>
+          <g fill="#bae6fd" stroke="${b.roofDark}" stroke-width="2"><rect x="-56" y="2" width="26" height="22" rx="3"/><rect x="30" y="2" width="26" height="22" rx="3"/></g>
+          <path d="M-16,44 L-16,14 A16,16 0 0 1 16,14 L16,44 Z" fill="${b.door}" stroke="${b.roofDark}" stroke-width="2"/><circle cx="9" cy="28" r="2.2" fill="#facc15"/>
+          <rect x="-54" y="-38" width="108" height="24" rx="12" fill="#ffffff" stroke="${b.roofDark}" stroke-width="2.5"/><text x="0" y="-21" text-anchor="middle" font-size="13" font-weight="900" fill="${b.roofDark}">${b.badge} ${b.name}</text>
+          <rect x="-28" y="39" width="56" height="14" rx="7" fill="${b.roof}" stroke="#ffffff" stroke-width="1.2"/><text x="0" y="49" text-anchor="middle" font-size="8.5" font-weight="900" fill="#ffffff">${b.sub}</text>
         </g>
       `).join('');
     }
 
     /* ============================================================
-       7. 動態角色主迴圈（10 位分散同學走走停停＋KYLIE/FREDDY 四向切換）
+       7. 動態角色主迴圈
        ============================================================ */
     const DIRS_ALL = ['front', 'back', 'left', 'right'];
     const CLASSMATES = [
@@ -1108,18 +997,10 @@
       { role: { top: '#0284c7', sleeve: '#e0f2fe', accent: '#38bdf8', bottom: '#0f172a', hair: '#2c1d11', hairStyle: 'headband', bag: '#a855f7' }, waypoints: [[575, 520], [615, 520]], speed: 0.3, seg: 0, t: 0.7, x: 602, y: 520, dir: 'left', mode: 'walk', timer: 3.0, phase: 0 }
     ];
 
-    const player = {
-      x: 500, y: 455,
-      tx: 500, ty: 455,
-      dir: 'front',
-      phase: 0,
-      moving: false
-    };
+    const player = { x: 500, y: 455, tx: 500, ty: 455, dir: 'front', phase: 0, moving: false };
 
     function getProtagonistRole() {
-      if (state.avatar === 'freddy') {
-        return { top: '#5db2ff', sleeve: '#ffd166', accent: '#ffffff', bottom: '#1e3a8a', hair: '#2c1d11', hairStyle: 'short', bag: '#f97316' };
-      }
+      if (state.avatar === 'freddy') return { top: '#5db2ff', sleeve: '#ffd166', accent: '#ffffff', bottom: '#1e3a8a', hair: '#2c1d11', hairStyle: 'short', bag: '#f97316' };
       return { top: '#d8a7f5', sleeve: '#ff9ec4', accent: '#f472b6', bottom: '#7c3aed', hair: '#3b2416', hairStyle: 'bob', bag: '#fb7185' };
     }
 
@@ -1144,91 +1025,53 @@
       } catch (e) {}
     }
 
-    let lastTs = 0;
-    let simPhase = 0;
+    let lastTs = 0, simPhase = 0;
     function animationTick(ts) {
       try {
         const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0.016;
         lastTs = ts;
         simPhase += dt * 7.2;
 
-        // Move protagonist smoothly toward target with 4-direction switching
-        const dx = player.tx - player.x;
-        const dy = player.ty - player.y;
-        const dist = Math.hypot(dx, dy);
+        const dx = player.tx - player.x, dy = player.ty - player.y, dist = Math.hypot(dx, dy);
         if (dist > 2.5) {
-          const speed = 155;
-          const step = Math.min(dist, speed * dt);
-          player.x += (dx / dist) * step;
-          player.y += (dy / dist) * step;
+          const step = Math.min(dist, 155 * dt);
+          player.x += (dx / dist) * step; player.y += (dy / dist) * step;
           if (Math.abs(dx) >= Math.abs(dy)) player.dir = dx >= 0 ? 'right' : 'left';
           else player.dir = dy >= 0 ? 'front' : 'back';
-          player.moving = true;
-          player.phase += dt * 13.5;
-        } else {
-          player.moving = false;
-          player.phase = 0;
-        }
+          player.moving = true; player.phase += dt * 13.5;
+        } else { player.moving = false; player.phase = 0; }
 
-        // Update classmates with natural "walk-pause-walk" strolling
         CLASSMATES.forEach((m, i) => {
           m.timer -= dt;
           if (m.mode === 'pause') {
             m.phase = 0;
-            if (m.timer <= 0) {
-              m.mode = 'walk';
-              m.timer = 2.5 + Math.random() * 2.0;
-            }
+            if (m.timer <= 0) { m.mode = 'walk'; m.timer = 2.5 + Math.random() * 2.0; }
           } else {
-            const a = m.waypoints[m.seg];
-            const b = m.waypoints[(m.seg + 1) % m.waypoints.length];
-            const mx = b[0] - a[0];
-            const my = b[1] - a[1];
-            const mdist = Math.hypot(mx, my) || 1;
+            const a = m.waypoints[m.seg], b = m.waypoints[(m.seg + 1) % m.waypoints.length];
+            const mdist = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
             m.t += (m.speed * dt * 55) / mdist;
-            if (m.t >= 1) {
-              m.t = 0;
-              m.seg = (m.seg + 1) % m.waypoints.length;
-            }
-            const na = m.waypoints[m.seg];
-            const nb = m.waypoints[(m.seg + 1) % m.waypoints.length];
-            const vx = nb[0] - na[0];
-            const vy = nb[1] - na[1];
-            m.x = na[0] + vx * m.t;
-            m.y = na[1] + vy * m.t;
+            if (m.t >= 1) { m.t = 0; m.seg = (m.seg + 1) % m.waypoints.length; }
+            const na = m.waypoints[m.seg], nb = m.waypoints[(m.seg + 1) % m.waypoints.length];
+            const vx = nb[0] - na[0], vy = nb[1] - na[1];
+            m.x = na[0] + vx * m.t; m.y = na[1] + vy * m.t;
             if (Math.abs(vx) >= Math.abs(vy)) m.dir = vx >= 0 ? 'right' : 'left';
             else m.dir = vy >= 0 ? 'front' : 'back';
             m.phase = simPhase + i * 0.9;
-
-            if (m.timer <= 0) {
-              m.mode = 'pause';
-              m.phase = 0;
-              m.timer = 1.5 + Math.random() * 1.7;
-              m.dir = DIRS_ALL[Math.floor(Math.random() * DIRS_ALL.length)];
-            }
+            if (m.timer <= 0) { m.mode = 'pause'; m.phase = 0; m.timer = 1.5 + Math.random() * 1.7; m.dir = DIRS_ALL[Math.floor(Math.random() * DIRS_ALL.length)]; }
           }
         });
 
-        // Sort all characters by Y for natural depth overlap
         const layer = document.getElementById('characters-layer');
         if (layer) {
-          const drawList = CLASSMATES.map(m => ({
-            y: m.y,
-            svg: `<g transform="translate(${m.x.toFixed(1)}, ${m.y.toFixed(1)}) scale(1.06)">${renderChibiSprite(m.role, m.dir, m.phase)}</g>`
-          }));
+          const drawList = CLASSMATES.map(m => ({ y: m.y, svg: `<g transform="translate(${m.x.toFixed(1)}, ${m.y.toFixed(1)}) scale(1.06)">${renderChibiSprite(m.role, m.dir, m.phase)}</g>` }));
           const label = state.avatar === 'kylie' ? 'KYLIE' : 'FREDDY';
           drawList.push({
             y: player.y,
-            svg: `<g transform="translate(${player.x.toFixed(1)}, ${player.y.toFixed(1)}) scale(1.22)">
-              ${renderChibiSprite(getProtagonistRole(), player.dir, player.moving ? player.phase : 0)}
-              <rect x="-19" y="-36" width="38" height="11.5" rx="5.75" fill="#1e293b" opacity="0.9"/>
-              <text x="0" y="-27.5" text-anchor="middle" font-size="7.2" font-weight="900" fill="#facc15">${label}</text>
-            </g>`
+            svg: `<g transform="translate(${player.x.toFixed(1)}, ${player.y.toFixed(1)}) scale(1.22)">${renderChibiSprite(getProtagonistRole(), player.dir, player.moving ? player.phase : 0)}<rect x="-19" y="-36" width="38" height="11.5" rx="5.75" fill="#1e293b" opacity="0.9"/><text x="0" y="-27.5" text-anchor="middle" font-size="7.2" font-weight="900" fill="#facc15">${label}</text></g>`
           });
           drawList.sort((p, q) => p.y - q.y);
           layer.innerHTML = drawList.map(item => item.svg).join('');
         }
-
         updatePetFollowerDom();
       } catch (e) {}
       requestAnimationFrame(animationTick);
@@ -1245,51 +1088,41 @@
         const svg = document.getElementById('campus-svg');
         if (!svg) return;
         const rect = svg.getBoundingClientRect();
-        const x = ((ev.clientX - rect.left) / rect.width) * 1000;
-        const y = ((ev.clientY - rect.top) / rect.height) * 620;
-        movePlayerTo(x, y);
+        movePlayerTo(((ev.clientX - rect.left) / rect.width) * 1000, ((ev.clientY - rect.top) / rect.height) * 620);
       } catch (e) {}
     }
 
-    function selectAvatar(type) {
+    async function selectAvatar(type) {
       const nextAvatar = type === 'freddy' ? 'freddy' : 'kylie';
       if (state.avatar === nextAvatar) return;
       saveState();
       state = loadState(nextAvatar);
       saveState();
-      showToast(state.avatar === 'kylie' ? '👧 已切換為 KYLIE（獨立星星與紀錄）' : '👦 已切換為 FREDDY（獨立星星與紀錄）');
+      const isFallback = await loadAllBanksForAvatar(nextAvatar);
+      updateBankPill(isFallback);
+      showToast(state.avatar === 'kylie' ? '👧 已切換為 KYLIE（專屬題庫與獨立星星）' : '👦 已切換為 FREDDY（專屬題庫與獨立星星）');
+    }
+
+    function updateBankPill(isFallback) {
+      const pill = document.getElementById('bank-status-pill');
+      if (!pill) return;
+      if (isFallback) {
+        pill.textContent = `📚 示範題庫 ${questionBank.length} 題（未偵測到外部 .js）`;
+      } else {
+        pill.textContent = `📚 已載入 ${questionBank.length} 題（${loadedFileSummary.join('、') || state.avatar}）`;
+      }
     }
 
     /* ============================================================
-       8. 建築互動與答題系統（含 ← 上一題、放大加粗螢光解析、錯題重生）
+       8. 建築互動與答題系統（無版本篩選、期中／期末依確認規則）
        ============================================================ */
-    let activeQuestions = [];
-    let currentIdx = 0;
-    let userAnswers = [];
-    let isRebirthMode = false;
-    let activeSubject = 'social';
-    let currentWrongTab = 'social';
+    let activeQuestions = [], currentIdx = 0, userAnswers = [], isRebirthMode = false, activeSubject = 'social', currentWrongTab = 'social';
 
-    const SUBJECT_NAMES = {
-      social: '社會科',
-      science: '自然科',
-      chinese: '國文科',
-      math: '數學科'
-    };
-
-    const PUBLISHER_NAMES = {
-      kang: '康軒',
-      hanlin: '翰林',
-      nanyi: '南一'
-    };
-
+    const SUBJECT_NAMES = { social: '社會科', science: '自然科', chinese: '國文科', math: '數學科' };
     const GRADE_LIST = [
-      { id: 'g4a', label: '四上' },
-      { id: 'g4b', label: '四下' },
-      { id: 'g5a', label: '五上' },
-      { id: 'g5b', label: '五下' },
-      { id: 'g6a', label: '六上' },
-      { id: 'g6b', label: '六下' }
+      { id: 'g4a', label: '四上' }, { id: 'g4b', label: '四下' },
+      { id: 'g5a', label: '五上' }, { id: 'g5b', label: '五下' },
+      { id: 'g6a', label: '六上' }, { id: 'g6b', label: '六下' }
     ];
 
     const SUBJECT_UNITS = {
@@ -1307,26 +1140,12 @@
     }
 
     function getWrongExamKey(subjectId, gradeId, examPart) {
-      return `${subjectId}_${gradeId}_${examPart}`;
-    }
-
-    // 預設兩位孩子的專屬版本設定（KYLIE 社會康軒 / FREDDY 社會翰林）
-    const AVATAR_PUBLISHERS = {
-      kylie: { chinese: 'kang', math: 'hanlin', science: 'kang', social: 'kang' },
-      freddy: { chinese: 'kang', math: 'hanlin', science: 'kang', social: 'hanlin' }
-    };
-
-    function getActivePublisher(subjectId) {
-      const av = state.avatar === 'freddy' ? 'freddy' : 'kylie';
-      const custom = (state.publishers && state.publishers[subjectId]) ? state.publishers[subjectId] : null;
-      return custom || (AVATAR_PUBLISHERS[av] && AVATAR_PUBLISHERS[av][subjectId]) || 'kang';
+      return `${state.avatar}_${subjectId}_${gradeId}_${examPart}`;
     }
 
     function getSubjectQuestions(subjectId, gradeId) {
-      const pub = getActivePublisher(subjectId);
       const targetGrade = gradeId || state.selectedGrade || 'g6a';
-      const bySub = questionBank.filter(q => (q.subject || 'social') === subjectId);
-      return bySub.filter(q => (!q.publisher || q.publisher === pub) && (!q.grade || q.grade === targetGrade));
+      return questionBank.filter(q => (q.subject || 'social') === subjectId && (!q.grade || q.grade === targetGrade));
     }
 
     const BLDG_META = {
@@ -1338,16 +1157,12 @@
     };
 
     let enterBuildingTimer = null;
-
     function handleBuildingClick(ev, id) {
       if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
       const meta = BLDG_META[id];
       if (!meta) return;
       movePlayerTo(meta.pos[0], meta.pos[1]);
-      if (enterBuildingTimer) {
-        clearTimeout(enterBuildingTimer);
-        enterBuildingTimer = null;
-      }
+      if (enterBuildingTimer) { clearTimeout(enterBuildingTimer); enterBuildingTimer = null; }
       enterBuildingTimer = setTimeout(() => {
         enterBuildingTimer = null;
         if (id === 'shop') openShopModal('pets');
@@ -1357,19 +1172,16 @@
 
     function openSubjectMenu(subjectId) {
       activeSubject = subjectId || 'social';
-      const pub = getActivePublisher(activeSubject);
-      const pubName = PUBLISHER_NAMES[pub] || pub;
       const curGrade = state.selectedGrade || 'g6a';
       const curGradeLabel = (GRADE_LIST.find(g => g.id === curGrade) || {}).label || '六上';
       const cfg = SUBJECT_UNITS[activeSubject] || SUBJECT_UNITS.social;
+      const roleName = state.avatar === 'freddy' ? 'FREDDY' : 'KYLIE';
       const titleEl = document.getElementById('subject-menu-title');
-      if (titleEl) titleEl.textContent = `${BLDG_META[activeSubject]?.title || '📘 學科挑戰'}（${curGradeLabel} · ${pubName}版）`;
+      if (titleEl) titleEl.textContent = `${BLDG_META[activeSubject]?.title || '📘 學科挑戰'}（${roleName} · ${curGradeLabel}）`;
 
       const subjectQs = getSubjectQuestions(activeSubject, curGrade);
-      const midKey = getWrongExamKey(activeSubject, curGrade, 'mid');
-      const finalKey = getWrongExamKey(activeSubject, curGrade, 'final');
-      const midWrongIds = (state.wrongByExam && state.wrongByExam[midKey]) ? state.wrongByExam[midKey] : [];
-      const finalWrongIds = (state.wrongByExam && state.wrongByExam[finalKey]) ? state.wrongByExam[finalKey] : [];
+      const midWrongIds = state.wrongByExam?.[getWrongExamKey(activeSubject, curGrade, 'mid')] || [];
+      const finalWrongIds = state.wrongByExam?.[getWrongExamKey(activeSubject, curGrade, 'final')] || [];
 
       const gradeBtns = `
         <div class="col-span-1 sm:col-span-2 flex flex-wrap gap-1.5 pb-2 border-b border-slate-200">
@@ -1389,6 +1201,7 @@
 
       const midCount = subjectQs.filter(q => getExamPart(activeSubject, q.unit) === 'mid').length;
       const finalCount = subjectQs.filter(q => getExamPart(activeSubject, q.unit) === 'final').length;
+      const expectedFile = `${state.avatar}_${activeSubject}.js`;
 
       const box = document.getElementById('subject-menu-options');
       if (box) {
@@ -1413,17 +1226,13 @@
               <div class="text-[11px] font-bold text-pink-600">${finalWrongIds.length} 題待重練</div>
             </button>
           </div>
-          ${subjectQs.length === 0 ? `<div class="col-span-1 sm:col-span-2 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-900 text-center">尚未載入【${curGradeLabel} ${SUBJECT_NAMES[activeSubject]} · ${pubName}版】題庫（例如 <code>${curGrade}_${activeSubject}_${pub}.js</code>）</div>` : ''}
+          ${subjectQs.length === 0 ? `<div class="col-span-1 sm:col-span-2 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-900 text-center">尚未偵測到 <code>${expectedFile}</code>（或 <code>questions.js</code> 備援）</div>` : ''}
         `;
       }
       openModal('subject-menu-modal');
     }
 
-    function selectGradeAndRefresh(gradeId) {
-      state.selectedGrade = gradeId;
-      saveState();
-      openSubjectMenu(activeSubject);
-    }
+    function selectGradeAndRefresh(gradeId) { state.selectedGrade = gradeId; saveState(); openSubjectMenu(activeSubject); }
 
     function startQuiz(rebirth, subjectId, unitFilter) {
       isRebirthMode = !!rebirth;
@@ -1431,36 +1240,24 @@
       const curGrade = state.selectedGrade || 'g6a';
       const subjectQs = getSubjectQuestions(activeSubject, curGrade);
 
-      if (subjectQs.length === 0) {
-        const pubName = PUBLISHER_NAMES[getActivePublisher(activeSubject)] || '';
-        showToast(`尚未載入【${SUBJECT_NAMES[activeSubject]} · ${pubName}版】題庫喔！`);
-        return;
-      }
+      if (subjectQs.length === 0) { showToast(`尚未載入 ${state.avatar}_${activeSubject}.js 題庫喔！`); return; }
 
       if (isRebirthMode) {
-        const examPart = (unitFilter === 'final') ? 'final' : 'mid';
-        const exKey = getWrongExamKey(activeSubject, curGrade, examPart);
-        const wrongIds = (state.wrongByExam && state.wrongByExam[exKey]) ? state.wrongByExam[exKey] : [];
-        const wrongList = subjectQs.filter(q => wrongIds.includes(q.id));
-        if (wrongList.length === 0) {
-          showToast(`🎉 太棒了！${SUBJECT_NAMES[activeSubject]}${examPart === 'mid' ? '期中' : '期末'}目前沒有錯題喔～`);
-          return;
+        if (unitFilter === 'wrong') {
+          const ids = state.wrongBySubject[activeSubject] || [];
+          activeQuestions = subjectQs.filter(q => ids.includes(q.id));
+        } else {
+          const examPart = (unitFilter === 'final') ? 'final' : 'mid';
+          const wrongIds = state.wrongByExam?.[getWrongExamKey(activeSubject, curGrade, examPart)] || [];
+          activeQuestions = subjectQs.filter(q => wrongIds.includes(q.id));
         }
-        activeQuestions = wrongList;
+        if (activeQuestions.length === 0) { showToast(`🎉 太棒了！${SUBJECT_NAMES[activeSubject]}目前沒有錯題喔～`); return; }
       } else if (unitFilter === 'mid' || unitFilter === 'final') {
-        const filtered = subjectQs.filter(q => getExamPart(activeSubject, q.unit) === unitFilter);
-        if (filtered.length === 0) {
-          showToast(`此範圍（${unitFilter === 'mid' ? '期中' : '期末'}）目前尚無題目喔！`);
-          return;
-        }
-        activeQuestions = filtered;
+        activeQuestions = subjectQs.filter(q => getExamPart(activeSubject, q.unit) === unitFilter);
+        if (activeQuestions.length === 0) { showToast(`此範圍（${unitFilter === 'mid' ? '期中' : '期末'}）目前尚無題目喔！`); return; }
       } else if (unitFilter && unitFilter !== 'all') {
-        const filtered = subjectQs.filter(q => q.unit === unitFilter);
-        if (filtered.length === 0) {
-          showToast('此單元／課次目前尚無題目喔！');
-          return;
-        }
-        activeQuestions = filtered;
+        activeQuestions = subjectQs.filter(q => q.unit === unitFilter);
+        if (activeQuestions.length === 0) { showToast('此單元／課次目前尚無題目喔！'); return; }
       } else {
         activeQuestions = subjectQs;
       }
@@ -1469,7 +1266,7 @@
       userAnswers = activeQuestions.map(() => null);
       const subName = SUBJECT_NAMES[activeSubject] || '綜合科';
       let titleText = BLDG_META[activeSubject]?.title || '📘 綜合挑戰';
-      if (isRebirthMode) titleText = `🔄 ${subName}・${unitFilter === 'final' ? '期末' : '期中'}錯題重練`;
+      if (isRebirthMode) titleText = `🔄 ${subName}・錯題重練`;
       else if (unitFilter === 'mid') titleText += '｜期中範圍';
       else if (unitFilter === 'final') titleText += '｜期末範圍';
       else titleText += `｜${unitFilter}`;
@@ -1480,10 +1277,7 @@
       renderQuestion();
     }
 
-    function openWrongRebirth() {
-      openModal('wrong-modal');
-      switchWrongTab(currentWrongTab || 'social');
-    }
+    function openWrongRebirth() { openModal('wrong-modal'); switchWrongTab(currentWrongTab || 'social'); }
 
     function switchWrongTab(sub) {
       currentWrongTab = sub || 'social';
@@ -1492,9 +1286,7 @@
         if (!btn) return;
         const cnt = (state.wrongBySubject[k] || []).length;
         btn.textContent = `${SUBJECT_NAMES[k]} (${cnt})`;
-        btn.className = k === currentWrongTab
-          ? 'px-3 py-1.5 rounded-full text-xs sm:text-sm font-black bg-rose-500 text-white shadow-sm'
-          : 'px-3 py-1.5 rounded-full text-xs sm:text-sm font-black bg-white text-rose-800 border border-rose-200 hover:bg-rose-100';
+        btn.className = k === currentWrongTab ? 'px-3 py-1.5 rounded-full text-xs sm:text-sm font-black bg-rose-500 text-white shadow-sm' : 'px-3 py-1.5 rounded-full text-xs sm:text-sm font-black bg-white text-rose-800 border border-rose-200 hover:bg-rose-100';
       });
       renderWrongTabContent();
     }
@@ -1511,25 +1303,13 @@
       box.innerHTML = `
         <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-200">
           <span class="text-sm font-black text-slate-700">${SUBJECT_NAMES[currentWrongTab]} 共有 ${list.length} 題待重練</span>
-          <button type="button" onclick="closeModal('wrong-modal'); startQuiz(true, '${currentWrongTab}', 'wrong')" class="px-4 py-2 rounded-full bg-rose-500 hover:bg-rose-600 text-white text-xs sm:text-sm font-black shadow-sm">
-            開始重練此科錯題 →
-          </button>
+          <button type="button" onclick="closeModal('wrong-modal'); startQuiz(true, '${currentWrongTab}', 'wrong')" class="px-4 py-2 rounded-full bg-rose-500 hover:bg-rose-600 text-white text-xs sm:text-sm font-black shadow-sm">開始重練此科錯題 →</button>
         </div>
-        <div class="space-y-2">
-          ${list.map((q, idx) => `<div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
-            <div class="flex flex-wrap gap-1.5 mb-1">
-              <span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[11px] font-black">${q.unitName || '單元'}</span>
-              ${q.tag ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-black">${q.tag}</span>` : ''}
-            </div>
-            <div class="text-sm font-bold text-slate-800">${idx + 1}. ${q.question}</div>
-          </div>`).join('')}
-        </div>`;
+        <div class="space-y-2">${list.map((q, idx) => `<div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><div class="text-sm font-bold text-slate-800">${idx + 1}. ${q.question}</div></div>`).join('')}</div>`;
     }
 
     function getTypeBadge(type) {
       if (type === 'tf') return { label: '是非題', cls: 'bg-purple-100 text-purple-800 border-purple-200' };
-      if (type === 'correction') return { label: '改錯字', cls: 'bg-rose-100 text-rose-800 border-rose-200' };
-      if (type === 'zhuyin') return { label: '國字注音', cls: 'bg-teal-100 text-teal-800 border-teal-200' };
       if (type === 'logic') return { label: '邏輯情境題', cls: 'bg-orange-100 text-orange-800 border-orange-200' };
       return { label: '選擇題', cls: 'bg-sky-100 text-sky-800 border-sky-200' };
     }
@@ -1539,31 +1319,16 @@
         const q = activeQuestions[currentIdx];
         if (!q) return;
         const petObj = state.equippedPet ? PETS.find(p => p.id === state.equippedPet) : null;
-
         document.getElementById('q-index').textContent = currentIdx + 1;
         document.getElementById('q-total').textContent = activeQuestions.length;
         document.getElementById('q-topic').textContent = q.unitName || q.topic || '綜合科';
-
-        const metaBox = document.getElementById('q-meta-badges');
-        if (metaBox) {
-          const tb = getTypeBadge(q.type);
-          metaBox.innerHTML = `
-            <span class="px-2.5 py-0.5 rounded-full border text-xs font-black ${tb.cls}">${tb.label}</span>
-            ${q.unitName ? `<span class="px-2.5 py-0.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-800 text-xs font-black">${q.unitName}</span>` : ''}
-            ${q.tag ? `<span class="px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-black">${q.tag}</span>` : ''}
-          `;
-        }
-
+        const tb = getTypeBadge(q.type);
+        document.getElementById('q-meta-badges').innerHTML = `<span class="px-2.5 py-0.5 rounded-full border text-xs font-black ${tb.cls}">${tb.label}</span>${q.unitName ? `<span class="px-2.5 py-0.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-800 text-xs font-black">${q.unitName}</span>` : ''}${q.tag ? `<span class="px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-black">${q.tag}</span>` : ''}`;
         document.getElementById('q-text').textContent = q.question;
-
-        const petIconEl = document.getElementById('quiz-pet-icon');
-        petIconEl.innerHTML = petObj
-          ? renderPetSvg(state.equippedPet, state.equippedOutfit)
-          : '<div class="w-full h-full rounded-full bg-amber-200 flex items-center justify-center text-2xl shadow-sm">⭐</div>';
+        document.getElementById('quiz-pet-icon').innerHTML = petObj ? renderPetSvg(state.equippedPet, state.equippedOutfit) : '<div class="w-full h-full rounded-full bg-amber-200 flex items-center justify-center text-2xl shadow-sm">⭐</div>';
 
         const chosen = userAnswers[currentIdx];
-        const optBox = document.getElementById('q-options');
-        optBox.innerHTML = q.options.map((opt, idx) => {
+        document.getElementById('q-options').innerHTML = q.options.map((opt, idx) => {
           let cls = 'bg-white hover:bg-sky-50 border-slate-300 text-slate-800';
           if (chosen !== null) {
             if (idx === q.answer) cls = 'bg-emerald-100 border-emerald-500 text-emerald-950';
@@ -1571,35 +1336,21 @@
             else cls = 'bg-slate-50 border-slate-200 text-slate-400';
           }
           const label = q.type === 'tf' ? (idx === 0 ? '⭕' : '❌') : String.fromCharCode(65 + idx);
-          return `<button type="button" ${chosen !== null ? 'disabled' : ''} onclick="answerQuestion(${idx})" class="w-full text-left px-4 py-3 rounded-2xl border-2 font-black text-sm sm:text-base transition flex items-center gap-3 ${cls}">
-            <span class="w-7 h-7 rounded-full bg-slate-100 text-slate-700 text-xs flex items-center justify-center shrink-0">${label}</span>
-            <span>${opt}</span>
-          </button>`;
+          return `<button type="button" ${chosen !== null ? 'disabled' : ''} onclick="answerQuestion(${idx})" class="w-full text-left px-4 py-3 rounded-2xl border-2 font-black text-sm sm:text-base transition flex items-center gap-3 ${cls}"><span class="w-7 h-7 rounded-full bg-slate-100 text-slate-700 text-xs flex items-center justify-center shrink-0">${label}</span><span>${opt}</span></button>`;
         }).join('');
 
-        const expBox = document.getElementById('q-explain-box');
-        const tipBox = document.getElementById('q-tip-box');
+        const expBox = document.getElementById('q-explain-box'), tipBox = document.getElementById('q-tip-box');
         if (chosen !== null) {
           const ok = chosen === q.answer;
           expBox.classList.remove('hidden');
           document.getElementById('q-explain-title').textContent = ok ? '🎉 答對了！你超厲害～' : '💡 差一點點！我們一起看重點：';
           document.getElementById('q-explain-title').className = ok ? 'text-base font-black text-emerald-700' : 'text-base font-black text-amber-800';
           document.getElementById('q-explain-text').innerHTML = q.whyWrong || q.explanation || '';
-          if (tipBox) {
-            if (q.tip) {
-              tipBox.classList.remove('hidden');
-              tipBox.innerHTML = `✨ 破題小撇步：${q.tip}`;
-            } else {
-              tipBox.classList.add('hidden');
-              tipBox.innerHTML = '';
-            }
-          }
-          document.getElementById('quiz-pet-msg').textContent = ok
-            ? (petObj ? `太棒了！${petObj.name}為你歡呼～` : '太棒了！再接再厲存星星換寵物喔～')
-            : '沒關係！這題超容易混淆，看完重點下次一定會！';
+          if (q.tip) { tipBox.classList.remove('hidden'); tipBox.innerHTML = `✨ 破題小撇步：${q.tip}`; }
+          else { tipBox.classList.add('hidden'); tipBox.innerHTML = ''; }
+          document.getElementById('quiz-pet-msg').textContent = ok ? (petObj ? `太棒了！${petObj.name}為你歡呼～` : '太棒了！再接再厲存星星換寵物喔～') : '沒關係！這題超容易混淆，看完重點下次一定會！';
         } else {
-          expBox.classList.add('hidden');
-          if (tipBox) tipBox.classList.add('hidden');
+          expBox.classList.add('hidden'); tipBox.classList.add('hidden');
           document.getElementById('quiz-pet-msg').textContent = petObj ? petObj.cheer : '存滿 ⭐ 200 就能到許願屋兌換可愛寵物陪你走喔！';
         }
 
@@ -1628,25 +1379,19 @@
       state.topicStats[t].total += 1;
 
       if (ok) {
-        state.topicStats[t].right += 1;
-        state.normalStars += 1;
-        sfxCorrect();
+        state.topicStats[t].right += 1; state.normalStars += 1; sfxCorrect();
         if (isRebirthMode) {
           state.wrongBySubject[sub] = state.wrongBySubject[sub].filter(id => id !== q.id);
           state.wrongByExam[exKey] = state.wrongByExam[exKey].filter(id => id !== q.id);
           showToast('🎉 錯題重生成功！獲得 ⭐ 補救星 +1');
-        } else {
-          showToast('⭐ 答對了！獲得普通星 +1');
-        }
+        } else showToast('⭐ 答對了！獲得普通星 +1');
       } else {
         sfxWrong();
         if (!state.wrongBySubject[sub].includes(q.id)) state.wrongBySubject[sub].push(q.id);
         if (!state.wrongByExam[exKey].includes(q.id)) state.wrongByExam[exKey].push(q.id);
         showToast(`💡 已收進【${SUBJECT_NAMES[sub]} · ${examPart === 'mid' ? '期中' : '期末'}】錯題本！`);
       }
-
-      saveState();
-      renderQuestion();
+      saveState(); renderQuestion();
     }
 
     function prevQuestion() { if (currentIdx > 0) { currentIdx -= 1; renderQuestion(); } }
@@ -1656,24 +1401,15 @@
     }
 
     /* ============================================================
-       9. 許願兌換屋（4 分頁：寵物店 / 穿搭商店 / 寵物更衣室 / 彩虹星許願盒）
+       9. 許願兌換屋
        ============================================================ */
     let currentShopTab = 'pets';
-
-    function openShopModal(tab) {
-      currentShopTab = tab || 'pets';
-      openModal('shop-modal');
-      switchShopTab(currentShopTab);
-    }
-
+    function openShopModal(tab) { currentShopTab = tab || 'pets'; openModal('shop-modal'); switchShopTab(currentShopTab); }
     function switchShopTab(tab) {
       currentShopTab = tab;
       ['pets', 'wardrobe', 'dressing', 'wishes'].forEach(t => {
         const btn = document.getElementById('tab-' + t);
-        if (!btn) return;
-        btn.className = t === tab
-          ? 'px-3 py-1.5 rounded-full text-xs sm:text-sm font-black bg-amber-500 text-white shadow-sm'
-          : 'px-3 py-1.5 rounded-full text-xs sm:text-sm font-black bg-white text-amber-900 border border-amber-200 hover:bg-amber-100';
+        if (btn) btn.className = t === tab ? 'px-3 py-1.5 rounded-full text-xs sm:text-sm font-black bg-amber-500 text-white shadow-sm' : 'px-3 py-1.5 rounded-full text-xs sm:text-sm font-black bg-white text-amber-900 border border-amber-200 hover:bg-amber-100';
       });
       renderShopContent();
     }
@@ -1683,131 +1419,30 @@
       if (!box) return;
       document.getElementById('shop-normal').textContent = state.normalStars;
       document.getElementById('shop-rainbow').textContent = state.rainbowStars;
-
       if (currentShopTab === 'pets') {
-        box.innerHTML = `
-          <p class="text-xs sm:text-sm font-bold text-slate-600 mb-3">努力答題存滿 <b>⭐ 200</b>，就能把超可愛夥伴帶回家陪你走操場喔！</p>
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-            ${PETS.map(p => {
-              const owned = state.ownedPets.includes(p.id);
-              const eq = state.equippedPet === p.id;
-              return `<div class="p-3 rounded-2xl border-2 ${eq ? 'border-amber-400 bg-amber-50' : 'border-slate-200 bg-white'} text-center shadow-sm">
-                <div class="w-20 h-20 mx-auto">${renderPetSvg(p.id, '')}</div>
-                <div class="font-black text-sm mt-1">${p.name}</div>
-                <button type="button" onclick="${owned ? `equipPet('${p.id}')` : `buyPet('${p.id}', ${p.cost})`}" class="mt-2 w-full py-1.5 rounded-xl text-xs font-black ${eq ? 'bg-emerald-500 text-white' : (owned ? 'bg-sky-500 text-white' : 'bg-amber-400 hover:bg-amber-500 text-amber-950')}">
-                  ${eq ? '跟隨中 ✓' : (owned ? '換牠陪我走' : `⭐ ${p.cost} 兌換`)}
-                </button>
-              </div>`;
-            }).join('')}
-          </div>`;
+        box.innerHTML = `<p class="text-xs sm:text-sm font-bold text-slate-600 mb-3">努力答題存滿 <b>⭐ 200</b>，就能把超可愛夥伴帶回家陪你走操場喔！</p><div class="grid grid-cols-2 sm:grid-cols-3 gap-3">${PETS.map(p => {
+          const owned = state.ownedPets.includes(p.id), eq = state.equippedPet === p.id;
+          return `<div class="p-3 rounded-2xl border-2 ${eq ? 'border-amber-400 bg-amber-50' : 'border-slate-200 bg-white'} text-center shadow-sm"><div class="w-20 h-20 mx-auto">${renderPetSvg(p.id, '')}</div><div class="font-black text-sm mt-1">${p.name}</div><button type="button" onclick="${owned ? `equipPet('${p.id}')` : `buyPet('${p.id}', ${p.cost})`}" class="mt-2 w-full py-1.5 rounded-xl text-xs font-black ${eq ? 'bg-emerald-500 text-white' : (owned ? 'bg-sky-500 text-white' : 'bg-amber-400 hover:bg-amber-500 text-amber-950')}">${eq ? '跟隨中 ✓' : (owned ? '換牠陪我走' : `⭐ ${p.cost} 兌換`)}</button></div>`;
+        }).join('')}</div>`;
       } else if (currentShopTab === 'wardrobe') {
         const previewPet = state.equippedPet || 'shiba';
-        box.innerHTML = `
-          <h3 class="font-black text-sm text-slate-700 mb-2">👕 5 種衣服（每件 ⭐ 100）</h3>
-          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
-            ${OUTFITS.map(o => {
-              const owned = state.ownedOutfits.includes(o.id);
-              return `<div class="p-3 rounded-2xl border-2 border-slate-200 bg-white text-center shadow-sm">
-                <div class="w-16 h-16 mx-auto">${renderPetSvg(previewPet, o.id)}</div>
-                <div class="font-black text-xs mt-1">${o.name}</div>
-                <button type="button" onclick="buyOutfit('${o.id}',${o.cost})" class="mt-2 w-full py-1.5 rounded-xl text-xs font-black ${owned ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-400 hover:bg-amber-500 text-amber-950'}">
-                  ${owned ? '已擁有 ✓' : `⭐ ${o.cost} 兌換`}
-                </button>
-              </div>`;
-            }).join('')}
-          </div>`;
+        box.innerHTML = `<h3 class="font-black text-sm text-slate-700 mb-2">👕 5 種衣服（每件 ⭐ 100）</h3><div class="grid grid-cols-2 sm:grid-cols-5 gap-2">${OUTFITS.map(o => {
+          const owned = state.ownedOutfits.includes(o.id);
+          return `<div class="p-3 rounded-2xl border-2 border-slate-200 bg-white text-center shadow-sm"><div class="w-16 h-16 mx-auto">${renderPetSvg(previewPet, o.id)}</div><div class="font-black text-xs mt-1">${o.name}</div><button type="button" onclick="buyOutfit('${o.id}',${o.cost})" class="mt-2 w-full py-1.5 rounded-xl text-xs font-black ${owned ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-400 hover:bg-amber-500 text-amber-950'}">${owned ? '已擁有 ✓' : `⭐ ${o.cost} 兌換`}</button></div>`;
+        }).join('')}</div>`;
       } else if (currentShopTab === 'dressing') {
-        if (!state.equippedPet || state.ownedPets.length === 0) {
-          box.innerHTML = `
-            <div class="p-6 rounded-2xl bg-amber-50 border-2 border-amber-200 text-center">
-              <div class="text-4xl mb-2">🐾</div>
-              <p class="font-black text-amber-900">目前還沒有寵物喔！</p>
-              <p class="text-xs font-bold text-slate-600 mt-1">努力答題存滿 ⭐ 200，就能在「寵物店」把可愛夥伴帶回家自由穿搭～</p>
-            </div>`;
-          return;
-        }
-        box.innerHTML = `
-          <div class="flex flex-col sm:flex-row gap-4 items-center">
-            <div class="w-40 h-40 rounded-3xl bg-gradient-to-b from-sky-50 to-emerald-50 border-2 border-emerald-200 p-3 shrink-0 shadow-inner">
-              ${renderPetSvg(state.equippedPet, state.equippedOutfit)}
-            </div>
-            <div class="flex-1 space-y-3 w-full">
-              <div>
-                <div class="text-xs font-black text-slate-600 mb-1">切換寵物：</div>
-                <div class="flex flex-wrap gap-1.5">
-                  ${PETS.filter(p => state.ownedPets.includes(p.id)).map(p => `<button type="button" onclick="equipPet('${p.id}')" class="px-2.5 py-1 rounded-xl text-xs font-black ${state.equippedPet === p.id ? 'bg-amber-500 text-white' : 'bg-slate-100 text-slate-700'}">${p.name}</button>`).join('')}
-                </div>
-              </div>
-              <div>
-                <div class="text-xs font-black text-slate-600 mb-1">搭配衣服：</div>
-                <div class="flex flex-wrap gap-1.5">
-                  <button type="button" onclick="equipOutfit('')" class="px-2.5 py-1 rounded-xl text-xs font-black ${!state.equippedOutfit ? 'bg-emerald-500 text-white' : 'bg-slate-100 text-slate-700'}">無</button>
-                  ${OUTFITS.filter(o => state.ownedOutfits.includes(o.id)).map(o => `<button type="button" onclick="equipOutfit('${o.id}')" class="px-2.5 py-1 rounded-xl text-xs font-black ${state.equippedOutfit === o.id ? 'bg-emerald-500 text-white' : 'bg-slate-100 text-slate-700'}">${o.name}</button>`).join('')}
-                </div>
-              </div>
-            </div>
-          </div>`;
+        if (!state.equippedPet || state.ownedPets.length === 0) { box.innerHTML = `<div class="p-6 rounded-2xl bg-amber-50 border-2 border-amber-200 text-center"><div class="text-4xl mb-2">🐾</div><p class="font-black text-amber-900">目前還沒有寵物喔！</p></div>`; return; }
+        box.innerHTML = `<div class="flex flex-col sm:flex-row gap-4 items-center"><div class="w-40 h-40 rounded-3xl bg-gradient-to-b from-sky-50 to-emerald-50 border-2 border-emerald-200 p-3 shrink-0">${renderPetSvg(state.equippedPet, state.equippedOutfit)}</div><div class="flex-1 space-y-3 w-full"><div class="flex flex-wrap gap-1.5">${PETS.filter(p => state.ownedPets.includes(p.id)).map(p => `<button type="button" onclick="equipPet('${p.id}')" class="px-2.5 py-1 rounded-xl text-xs font-black ${state.equippedPet === p.id ? 'bg-amber-500 text-white' : 'bg-slate-100 text-slate-700'}">${p.name}</button>`).join('')}</div><div class="flex flex-wrap gap-1.5"><button type="button" onclick="equipOutfit('')" class="px-2.5 py-1 rounded-xl text-xs font-black ${!state.equippedOutfit ? 'bg-emerald-500 text-white' : 'bg-slate-100 text-slate-700'}">無</button>${OUTFITS.filter(o => state.ownedOutfits.includes(o.id)).map(o => `<button type="button" onclick="equipOutfit('${o.id}')" class="px-2.5 py-1 rounded-xl text-xs font-black ${state.equippedOutfit === o.id ? 'bg-emerald-500 text-white' : 'bg-slate-100 text-slate-700'}">${o.name}</button>`).join('')}</div></div></div>`;
       } else {
-        box.innerHTML = `
-          <div class="p-4 rounded-2xl bg-gradient-to-r from-pink-50 via-amber-50 to-sky-50 border-2 border-pink-300">
-            <h3 class="font-black text-pink-800 text-base">🌈 彩虹星許願盒</h3>
-            <p class="text-xs font-bold text-rose-700 mt-1">※ 此為參考，爸媽會考慮</p>
-            <div class="mt-3 flex gap-2">
-              <input id="wish-input" type="text" placeholder="輸入你想要的小願望（消耗 50 顆 🌈）" class="flex-1 px-3 py-2 rounded-xl border-2 border-pink-200 text-sm font-bold focus:outline-none focus:border-pink-400"/>
-              <button type="button" onclick="submitWish()" class="px-4 py-2 rounded-xl bg-pink-500 hover:bg-pink-600 text-white font-black text-sm shrink-0">送出心願</button>
-            </div>
-          </div>
-          <div class="mt-4">
-            <h4 class="font-black text-sm text-slate-700 mb-2">我的心願紀錄（${state.wishes.length}）</h4>
-            <div class="space-y-2">
-              ${state.wishes.length ? state.wishes.map(w => `<div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex justify-between text-sm font-bold"><span>🌈 ${w.text}</span><span class="text-xs text-slate-400">${w.date}</span></div>`).join('') : '<p class="text-xs font-bold text-slate-400">還沒有許願紀錄喔～考卷拿滿分累積滿 🌈 50 就能許願！</p>'}
-            </div>
-          </div>`;
+        box.innerHTML = `<div class="p-4 rounded-2xl bg-gradient-to-r from-pink-50 via-amber-50 to-sky-50 border-2 border-pink-300"><h3 class="font-black text-pink-800 text-base">🌈 彩虹星許願盒</h3><div class="mt-3 flex gap-2"><input id="wish-input" type="text" placeholder="輸入你想要的小願望（消耗 50 顆 🌈）" class="flex-1 px-3 py-2 rounded-xl border-2 border-pink-200 text-sm font-bold"/><button type="button" onclick="submitWish()" class="px-4 py-2 rounded-xl bg-pink-500 hover:bg-pink-600 text-white font-black text-sm shrink-0">送出心願</button></div></div><div class="mt-4 space-y-2">${state.wishes.length ? state.wishes.map(w => `<div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex justify-between text-sm font-bold"><span>🌈 ${w.text}</span><span class="text-xs text-slate-400">${w.date}</span></div>`).join('') : '<p class="text-xs font-bold text-slate-400">還沒有許願紀錄喔～</p>'}</div>`;
       }
     }
 
-    function buyPet(id, cost) {
-      if (state.ownedPets.includes(id)) return;
-      if (state.normalStars < cost) { sfxWrong(); showToast(`還差 ${cost - state.normalStars} 顆 ⭐ 普通星喔！`); return; }
-      state.normalStars -= cost;
-      state.ownedPets.push(id);
-      state.equippedPet = id;
-      sfxWin(); launchConfetti(); saveState(); renderShopContent();
-      showToast('🎉 恭喜解鎖新夥伴！牠已經跟你到操場了～');
-    }
-
-    function equipPet(id) {
-      if (!state.ownedPets.includes(id)) return;
-      state.equippedPet = id;
-      saveState(); renderShopContent();
-      showToast('🐾 已切換跟隨寵物！');
-    }
-
-    function buyOutfit(id, cost) {
-      if (state.ownedOutfits.includes(id)) return;
-      if (state.normalStars < cost) { sfxWrong(); showToast(`還差 ${cost - state.normalStars} 顆 ⭐ 普通星喔！`); return; }
-      state.normalStars -= cost;
-      state.ownedOutfits.push(id);
-      state.equippedOutfit = id;
-      sfxCorrect(); saveState(); renderShopContent();
-      showToast('✨ 兌換成功！快去「寵物更衣室」搭配看看～');
-    }
-
-    function equipOutfit(id) {
-      state.equippedOutfit = id;
-      saveState(); renderShopContent();
-    }
-
-    function submitWish() {
-      const inp = document.getElementById('wish-input');
-      const txt = inp ? (inp.value || '').trim() : '';
-      if (!txt) { showToast('請先輸入你的心願喔！'); return; }
-      if (state.rainbowStars < 50) { sfxWrong(); showToast('需要 50 顆 🌈 彩虹星（滿分考卷限定）！'); return; }
-      state.rainbowStars -= 50;
-      state.wishes.unshift({ text: txt, date: new Date().toLocaleDateString('zh-TW') });
-      sfxWin(); launchConfetti(); showToast('🌈 心願已送出給爸媽參考！');
-      saveState(); renderShopContent();
-    }
+    function buyPet(id, cost) { if (state.ownedPets.includes(id)) return; if (state.normalStars < cost) { sfxWrong(); showToast(`還差 ${cost - state.normalStars} 顆 ⭐ 普通星喔！`); return; } state.normalStars -= cost; state.ownedPets.push(id); state.equippedPet = id; sfxWin(); launchConfetti(); saveState(); renderShopContent(); showToast('🎉 恭喜解鎖新夥伴！'); }
+    function equipPet(id) { if (!state.ownedPets.includes(id)) return; state.equippedPet = id; saveState(); renderShopContent(); showToast('🐾 已切換跟隨寵物！'); }
+    function buyOutfit(id, cost) { if (state.ownedOutfits.includes(id)) return; if (state.normalStars < cost) { sfxWrong(); showToast(`還差 ${cost - state.normalStars} 顆 ⭐ 普通星喔！`); return; } state.normalStars -= cost; state.ownedOutfits.push(id); state.equippedOutfit = id; sfxCorrect(); saveState(); renderShopContent(); showToast('✨ 兌換成功！'); }
+    function equipOutfit(id) { state.equippedOutfit = id; saveState(); renderShopContent(); }
+    function submitWish() { const inp = document.getElementById('wish-input'); const txt = inp ? (inp.value || '').trim() : ''; if (!txt) { showToast('請先輸入你的心願喔！'); return; } if (state.rainbowStars < 50) { sfxWrong(); showToast('需要 50 顆 🌈 彩虹星！'); return; } state.rainbowStars -= 50; state.wishes.unshift({ text: txt, date: new Date().toLocaleDateString('zh-TW') }); sfxWin(); launchConfetti(); showToast('🌈 心願已送出！'); saveState(); renderShopContent(); }
 
     /* ============================================================
        10. 弱點分析 / 爸媽加碼星 / Modal & HUD
@@ -1815,31 +1450,16 @@
     function openAnalyticsModal() {
       const box = document.getElementById('analytics-content');
       const keys = Object.keys(state.topicStats);
-      if (!keys.length) {
-        box.innerHTML = `<div class="p-6 text-center text-slate-500 font-bold">目前還沒有答題紀錄喔！先點進各館挑戰幾題吧～</div>`;
-      } else {
-        box.innerHTML = keys.map(k => {
-          const st = state.topicStats[k];
-          const pct = st.total > 0 ? Math.round((st.right / st.total) * 100) : 0;
-          const color = pct >= 80 ? 'bg-emerald-500' : (pct >= 50 ? 'bg-amber-400' : 'bg-rose-400');
-          return `<div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
-            <div class="flex justify-between text-sm font-black mb-1"><span>${k}</span><span>${pct}% (${st.right}/${st.total})</span></div>
-            <div class="w-full h-3 rounded-full bg-slate-200 overflow-hidden"><div class="h-full ${color} rounded-full transition-all" style="width:${pct}%"></div></div>
-          </div>`;
-        }).join('');
-      }
+      box.innerHTML = !keys.length ? `<div class="p-6 text-center text-slate-500 font-bold">目前還沒有答題紀錄喔！</div>` : keys.map(k => {
+        const st = state.topicStats[k], pct = st.total > 0 ? Math.round((st.right / st.total) * 100) : 0;
+        const color = pct >= 80 ? 'bg-emerald-500' : (pct >= 50 ? 'bg-amber-400' : 'bg-rose-400');
+        return `<div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><div class="flex justify-between text-sm font-black mb-1"><span>${k}</span><span>${pct}% (${st.right}/${st.total})</span></div><div class="w-full h-3 rounded-full bg-slate-200 overflow-hidden"><div class="h-full ${color} rounded-full" style="width:${pct}%"></div></div></div>`;
+      }).join('');
       openModal('analytics-modal');
     }
 
     function openParentModal() { openModal('parent-modal'); }
-
-    function grantStar(type, amount) {
-      if (type === 'rainbow') state.rainbowStars += amount;
-      else state.normalStars += amount;
-      sfxWin(); launchConfetti(); saveState();
-      showToast(type === 'rainbow' ? `🌈 已加碼 +${amount} 顆彩虹星！` : `⭐ 已加碼 +${amount} 顆普通星！`);
-    }
-
+    function grantStar(type, amount) { if (type === 'rainbow') state.rainbowStars += amount; else state.normalStars += amount; sfxWin(); launchConfetti(); saveState(); showToast(type === 'rainbow' ? `🌈 已加碼 +${amount} 顆彩虹星！` : `⭐ 已加碼 +${amount} 顆普通星！`); }
     function openModal(id) { const el = document.getElementById(id); if (el) el.classList.remove('hidden'); }
     function closeModal(id) { const el = document.getElementById(id); if (el) el.classList.add('hidden'); }
 
@@ -1849,20 +1469,14 @@
         document.getElementById('stat-rainbow-stars').textContent = state.rainbowStars;
         document.getElementById('stat-wrong-count').textContent = getWrongCountTotal();
         document.getElementById('btn-sound-toggle').textContent = state.soundOn ? '🔊 音效開' : '🔇 音效關';
-        const bk = document.getElementById('btn-avatar-kylie');
-        const bf = document.getElementById('btn-avatar-freddy');
+        const bk = document.getElementById('btn-avatar-kylie'), bf = document.getElementById('btn-avatar-freddy');
         if (bk && bf) {
-          bk.className = state.avatar === 'kylie'
-            ? 'px-3 py-1 rounded-full text-xs sm:text-sm font-black transition bg-indigo-600 text-white shadow-sm'
-            : 'px-3 py-1 rounded-full text-xs sm:text-sm font-black transition text-indigo-700 hover:bg-indigo-100';
-          bf.className = state.avatar === 'freddy'
-            ? 'px-3 py-1 rounded-full text-xs sm:text-sm font-black transition bg-indigo-600 text-white shadow-sm'
-            : 'px-3 py-1 rounded-full text-xs sm:text-sm font-black transition text-indigo-700 hover:bg-indigo-100';
+          bk.className = state.avatar === 'kylie' ? 'px-3 py-1 rounded-full text-xs sm:text-sm font-black transition bg-indigo-600 text-white shadow-sm' : 'px-3 py-1 rounded-full text-xs sm:text-sm font-black transition text-indigo-700 hover:bg-indigo-100';
+          bf.className = state.avatar === 'freddy' ? 'px-3 py-1 rounded-full text-xs sm:text-sm font-black transition bg-indigo-600 text-white shadow-sm' : 'px-3 py-1 rounded-full text-xs sm:text-sm font-black transition text-indigo-700 hover:bg-indigo-100';
         }
       } catch (e) {}
     }
 
-    /* Keyboard Arrow / WASD movement */
     window.addEventListener('keydown', (e) => {
       if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'w', 'a', 's', 'd', 'W', 'A', 'S', 'D'].includes(e.key)) {
         const anyOpen = ['quiz-modal', 'subject-menu-modal', 'wrong-modal', 'shop-modal', 'analytics-modal', 'parent-modal'].some(id => {
@@ -1880,23 +1494,18 @@
       }
     });
 
-    /* Safe Init */
-    function initApp() {
+    async function initApp() {
       try {
         state = loadState();
-        questionBank = loadQuestionBank();
-        const pill = document.getElementById('bank-status-pill');
-        if (pill) {
-          pill.textContent = questionBank === FALLBACK_QUESTIONS
-            ? `📚 題庫已就緒（內建 ${questionBank.length} 題示範題）`
-            : `📚 題庫已就緒（已載入 ${questionBank.length} 題）`;
-        }
+        saveState();
         renderGrassDecor();
         renderTrees();
         renderGateBalloons();
         renderBuildings();
         updateHud();
         requestAnimationFrame(animationTick);
+        const isFallback = await loadAllBanksForAvatar(state.avatar);
+        updateBankPill(isFallback);
       } catch (e) {
         console.error('Init error:', e);
       }
