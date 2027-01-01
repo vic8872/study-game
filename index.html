@@ -2,14 +2,2430 @@
 <html lang="zh-TW">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>學習大冒險｜讀書是唯一不會背叛妳的事。</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>學習大冒險 2.0</title>
   <!-- Google Fonts: Zen Maru Gothic + Noto Sans TC fallback -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <style id="game-utilities">
+*{box-sizing:border-box;border-style:solid;border-width:0;border-color:#e2e8f0}body,h1,h2,h3,p{margin:0}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:transparent}button:disabled{cursor:not-allowed;opacity:.55}svg{display:block}input,select{background:#fff}
+.absolute{position:absolute}
+.relative{position:relative}
+.fixed{position:fixed}
+.inset-0{inset:0}
+.z-50{z-index:50}
+.hidden{display:none!important}
+.flex{display:flex}
+.grid{display:grid}
+.inline-flex{display:inline-flex}
+.flex-col{flex-direction:column}
+.flex-row{flex-direction:row}
+.flex-wrap{flex-wrap:wrap}
+.flex-1{flex:1 1 0%;min-width:0}
+.flex-\[1\.5\]{flex:1.5 1 0%}
+.shrink-0{flex-shrink:0}
+.items-center{align-items:center}
+.items-start{align-items:flex-start}
+.justify-center{justify-content:center}
+.justify-between{justify-content:space-between}
+.justify-end{justify-content:flex-end}
+.self-center{align-self:center}
+.overflow-hidden{overflow:hidden}
+.overflow-y-auto{overflow-y:auto}
+.cursor-pointer{cursor:pointer}
+.select-none{user-select:none}
+.font-black{font-weight:900}
+.font-bold{font-weight:700}
+.text-left{text-align:left}
+.text-center{text-align:center}
+.tracking-widest{letter-spacing:.12em}
+.leading-tight{line-height:1.25}
+.leading-snug{line-height:1.4}
+.leading-relaxed{line-height:1.7}
+.transition{transition:all .15s ease}
+.backdrop-blur{backdrop-filter:blur(8px)}
+.backdrop-blur-sm{backdrop-filter:blur(4px)}
+.shadow{box-shadow:0 2px 6px #0f172a22}
+.shadow-sm{box-shadow:0 1px 3px #0f172a18}
+.shadow-md{box-shadow:0 4px 12px #0f172a22}
+.shadow-2xl{box-shadow:0 24px 60px #0f172a40}
+.shadow-inner{box-shadow:inset 0 2px 5px #0f172a16}
+.drop-shadow-sm{filter:drop-shadow(0 1px 2px #0002)}
+.scale-110{transform:scale(1.1)}
+.border{border-width:1px}
+.border-2{border-width:2px}
+.border-4{border-width:4px}
+.border-b{border-bottom-width:1px}
+.border-t{border-top-width:1px}
+.border-t-2{border-top-width:2px}
+.mx-auto{margin-left:auto;margin-right:auto}
+.w-full{width:100%}
+.h-full{height:100%}
+.max-h-\[92vh\]{max-height:92vh}
+.max-h-\[88vh\]{max-height:88vh}
+.outline-none{outline:none}
+.text-xs{font-size:0.75rem}
+.text-sm{font-size:0.875rem}
+.text-base{font-size:1.0rem}
+.text-lg{font-size:1.125rem}
+.text-xl{font-size:1.25rem}
+.text-2xl{font-size:1.5rem}
+.text-\[11px\]{font-size:0.8125rem}
+.rounded-lg{border-radius:8px}
+.rounded-xl{border-radius:12px}
+.rounded-2xl{border-radius:16px}
+.rounded-3xl{border-radius:24px}
+.rounded-full{border-radius:9999px}
+.max-w-md{max-width:448px}
+.max-w-lg{max-width:512px}
+.max-w-xl{max-width:576px}
+.max-w-2xl{max-width:672px}
+.max-w-3xl{max-width:768px}
+.max-w-4xl{max-width:896px}
+.max-w-6xl{max-width:1152px}
+.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}
+.col-span-1{grid-column:span 1/span 1}
+.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.col-span-2{grid-column:span 2/span 2}
+.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.col-span-3{grid-column:span 3/span 3}
+.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.col-span-4{grid-column:span 4/span 4}
+.grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.col-span-5{grid-column:span 5/span 5}
+.grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}
+.col-span-6{grid-column:span 6/span 6}
+.p-0{padding:0px}
+.m-0{margin:0px}
+.pt-0{padding-top:0px}
+.pb-0{padding-bottom:0px}
+.mt-0{margin-top:0px}
+.mb-0{margin-bottom:0px}
+.mr-0{margin-right:0px}
+.gap-0{gap:0px}
+.w-0{width:0px}
+.h-0{height:0px}
+.top-0{top:0px}
+.left-0{left:0px}
+.px-0{padding-left:0px;padding-right:0px}
+.py-0{padding-top:0px;padding-bottom:0px}
+.p-0\.5{padding:2px}
+.m-0\.5{margin:2px}
+.pt-0\.5{padding-top:2px}
+.pb-0\.5{padding-bottom:2px}
+.mt-0\.5{margin-top:2px}
+.mb-0\.5{margin-bottom:2px}
+.mr-0\.5{margin-right:2px}
+.gap-0\.5{gap:2px}
+.w-0\.5{width:2px}
+.h-0\.5{height:2px}
+.top-0\.5{top:2px}
+.left-0\.5{left:2px}
+.px-0\.5{padding-left:2px;padding-right:2px}
+.py-0\.5{padding-top:2px;padding-bottom:2px}
+.p-1{padding:4px}
+.m-1{margin:4px}
+.pt-1{padding-top:4px}
+.pb-1{padding-bottom:4px}
+.mt-1{margin-top:4px}
+.mb-1{margin-bottom:4px}
+.mr-1{margin-right:4px}
+.gap-1{gap:4px}
+.w-1{width:4px}
+.h-1{height:4px}
+.top-1{top:4px}
+.left-1{left:4px}
+.px-1{padding-left:4px;padding-right:4px}
+.py-1{padding-top:4px;padding-bottom:4px}
+.p-1\.5{padding:6px}
+.m-1\.5{margin:6px}
+.pt-1\.5{padding-top:6px}
+.pb-1\.5{padding-bottom:6px}
+.mt-1\.5{margin-top:6px}
+.mb-1\.5{margin-bottom:6px}
+.mr-1\.5{margin-right:6px}
+.gap-1\.5{gap:6px}
+.w-1\.5{width:6px}
+.h-1\.5{height:6px}
+.top-1\.5{top:6px}
+.left-1\.5{left:6px}
+.px-1\.5{padding-left:6px;padding-right:6px}
+.py-1\.5{padding-top:6px;padding-bottom:6px}
+.p-2{padding:8px}
+.m-2{margin:8px}
+.pt-2{padding-top:8px}
+.pb-2{padding-bottom:8px}
+.mt-2{margin-top:8px}
+.mb-2{margin-bottom:8px}
+.mr-2{margin-right:8px}
+.gap-2{gap:8px}
+.w-2{width:8px}
+.h-2{height:8px}
+.top-2{top:8px}
+.left-2{left:8px}
+.px-2{padding-left:8px;padding-right:8px}
+.py-2{padding-top:8px;padding-bottom:8px}
+.p-2\.5{padding:10px}
+.m-2\.5{margin:10px}
+.pt-2\.5{padding-top:10px}
+.pb-2\.5{padding-bottom:10px}
+.mt-2\.5{margin-top:10px}
+.mb-2\.5{margin-bottom:10px}
+.mr-2\.5{margin-right:10px}
+.gap-2\.5{gap:10px}
+.w-2\.5{width:10px}
+.h-2\.5{height:10px}
+.top-2\.5{top:10px}
+.left-2\.5{left:10px}
+.px-2\.5{padding-left:10px;padding-right:10px}
+.py-2\.5{padding-top:10px;padding-bottom:10px}
+.p-3{padding:12px}
+.m-3{margin:12px}
+.pt-3{padding-top:12px}
+.pb-3{padding-bottom:12px}
+.mt-3{margin-top:12px}
+.mb-3{margin-bottom:12px}
+.mr-3{margin-right:12px}
+.gap-3{gap:12px}
+.w-3{width:12px}
+.h-3{height:12px}
+.top-3{top:12px}
+.left-3{left:12px}
+.px-3{padding-left:12px;padding-right:12px}
+.py-3{padding-top:12px;padding-bottom:12px}
+.p-3\.5{padding:14px}
+.m-3\.5{margin:14px}
+.pt-3\.5{padding-top:14px}
+.pb-3\.5{padding-bottom:14px}
+.mt-3\.5{margin-top:14px}
+.mb-3\.5{margin-bottom:14px}
+.mr-3\.5{margin-right:14px}
+.gap-3\.5{gap:14px}
+.w-3\.5{width:14px}
+.h-3\.5{height:14px}
+.top-3\.5{top:14px}
+.left-3\.5{left:14px}
+.px-3\.5{padding-left:14px;padding-right:14px}
+.py-3\.5{padding-top:14px;padding-bottom:14px}
+.p-4{padding:16px}
+.m-4{margin:16px}
+.pt-4{padding-top:16px}
+.pb-4{padding-bottom:16px}
+.mt-4{margin-top:16px}
+.mb-4{margin-bottom:16px}
+.mr-4{margin-right:16px}
+.gap-4{gap:16px}
+.w-4{width:16px}
+.h-4{height:16px}
+.top-4{top:16px}
+.left-4{left:16px}
+.px-4{padding-left:16px;padding-right:16px}
+.py-4{padding-top:16px;padding-bottom:16px}
+.p-5{padding:20px}
+.m-5{margin:20px}
+.pt-5{padding-top:20px}
+.pb-5{padding-bottom:20px}
+.mt-5{margin-top:20px}
+.mb-5{margin-bottom:20px}
+.mr-5{margin-right:20px}
+.gap-5{gap:20px}
+.w-5{width:20px}
+.h-5{height:20px}
+.top-5{top:20px}
+.left-5{left:20px}
+.px-5{padding-left:20px;padding-right:20px}
+.py-5{padding-top:20px;padding-bottom:20px}
+.p-6{padding:24px}
+.m-6{margin:24px}
+.pt-6{padding-top:24px}
+.pb-6{padding-bottom:24px}
+.mt-6{margin-top:24px}
+.mb-6{margin-bottom:24px}
+.mr-6{margin-right:24px}
+.gap-6{gap:24px}
+.w-6{width:24px}
+.h-6{height:24px}
+.top-6{top:24px}
+.left-6{left:24px}
+.px-6{padding-left:24px;padding-right:24px}
+.py-6{padding-top:24px;padding-bottom:24px}
+.p-7{padding:28px}
+.m-7{margin:28px}
+.pt-7{padding-top:28px}
+.pb-7{padding-bottom:28px}
+.mt-7{margin-top:28px}
+.mb-7{margin-bottom:28px}
+.mr-7{margin-right:28px}
+.gap-7{gap:28px}
+.w-7{width:28px}
+.h-7{height:28px}
+.top-7{top:28px}
+.left-7{left:28px}
+.px-7{padding-left:28px;padding-right:28px}
+.py-7{padding-top:28px;padding-bottom:28px}
+.p-8{padding:32px}
+.m-8{margin:32px}
+.pt-8{padding-top:32px}
+.pb-8{padding-bottom:32px}
+.mt-8{margin-top:32px}
+.mb-8{margin-bottom:32px}
+.mr-8{margin-right:32px}
+.gap-8{gap:32px}
+.w-8{width:32px}
+.h-8{height:32px}
+.top-8{top:32px}
+.left-8{left:32px}
+.px-8{padding-left:32px;padding-right:32px}
+.py-8{padding-top:32px;padding-bottom:32px}
+.p-9{padding:36px}
+.m-9{margin:36px}
+.pt-9{padding-top:36px}
+.pb-9{padding-bottom:36px}
+.mt-9{margin-top:36px}
+.mb-9{margin-bottom:36px}
+.mr-9{margin-right:36px}
+.gap-9{gap:36px}
+.w-9{width:36px}
+.h-9{height:36px}
+.top-9{top:36px}
+.left-9{left:36px}
+.px-9{padding-left:36px;padding-right:36px}
+.py-9{padding-top:36px;padding-bottom:36px}
+.p-10{padding:40px}
+.m-10{margin:40px}
+.pt-10{padding-top:40px}
+.pb-10{padding-bottom:40px}
+.mt-10{margin-top:40px}
+.mb-10{margin-bottom:40px}
+.mr-10{margin-right:40px}
+.gap-10{gap:40px}
+.w-10{width:40px}
+.h-10{height:40px}
+.top-10{top:40px}
+.left-10{left:40px}
+.px-10{padding-left:40px;padding-right:40px}
+.py-10{padding-top:40px;padding-bottom:40px}
+.p-11{padding:44px}
+.m-11{margin:44px}
+.pt-11{padding-top:44px}
+.pb-11{padding-bottom:44px}
+.mt-11{margin-top:44px}
+.mb-11{margin-bottom:44px}
+.mr-11{margin-right:44px}
+.gap-11{gap:44px}
+.w-11{width:44px}
+.h-11{height:44px}
+.top-11{top:44px}
+.left-11{left:44px}
+.px-11{padding-left:44px;padding-right:44px}
+.py-11{padding-top:44px;padding-bottom:44px}
+.p-12{padding:48px}
+.m-12{margin:48px}
+.pt-12{padding-top:48px}
+.pb-12{padding-bottom:48px}
+.mt-12{margin-top:48px}
+.mb-12{margin-bottom:48px}
+.mr-12{margin-right:48px}
+.gap-12{gap:48px}
+.w-12{width:48px}
+.h-12{height:48px}
+.top-12{top:48px}
+.left-12{left:48px}
+.px-12{padding-left:48px;padding-right:48px}
+.py-12{padding-top:48px;padding-bottom:48px}
+.p-16{padding:64px}
+.m-16{margin:64px}
+.pt-16{padding-top:64px}
+.pb-16{padding-bottom:64px}
+.mt-16{margin-top:64px}
+.mb-16{margin-bottom:64px}
+.mr-16{margin-right:64px}
+.gap-16{gap:64px}
+.w-16{width:64px}
+.h-16{height:64px}
+.top-16{top:64px}
+.left-16{left:64px}
+.px-16{padding-left:64px;padding-right:64px}
+.py-16{padding-top:64px;padding-bottom:64px}
+.p-20{padding:80px}
+.m-20{margin:80px}
+.pt-20{padding-top:80px}
+.pb-20{padding-bottom:80px}
+.mt-20{margin-top:80px}
+.mb-20{margin-bottom:80px}
+.mr-20{margin-right:80px}
+.gap-20{gap:80px}
+.w-20{width:80px}
+.h-20{height:80px}
+.top-20{top:80px}
+.left-20{left:80px}
+.px-20{padding-left:80px;padding-right:80px}
+.py-20{padding-top:80px;padding-bottom:80px}
+.p-24{padding:96px}
+.m-24{margin:96px}
+.pt-24{padding-top:96px}
+.pb-24{padding-bottom:96px}
+.mt-24{margin-top:96px}
+.mb-24{margin-bottom:96px}
+.mr-24{margin-right:96px}
+.gap-24{gap:96px}
+.w-24{width:96px}
+.h-24{height:96px}
+.top-24{top:96px}
+.left-24{left:96px}
+.px-24{padding-left:96px;padding-right:96px}
+.py-24{padding-top:96px;padding-bottom:96px}
+.p-28{padding:112px}
+.m-28{margin:112px}
+.pt-28{padding-top:112px}
+.pb-28{padding-bottom:112px}
+.mt-28{margin-top:112px}
+.mb-28{margin-bottom:112px}
+.mr-28{margin-right:112px}
+.gap-28{gap:112px}
+.w-28{width:112px}
+.h-28{height:112px}
+.top-28{top:112px}
+.left-28{left:112px}
+.px-28{padding-left:112px;padding-right:112px}
+.py-28{padding-top:112px;padding-bottom:112px}
+.p-32{padding:128px}
+.m-32{margin:128px}
+.pt-32{padding-top:128px}
+.pb-32{padding-bottom:128px}
+.mt-32{margin-top:128px}
+.mb-32{margin-bottom:128px}
+.mr-32{margin-right:128px}
+.gap-32{gap:128px}
+.w-32{width:128px}
+.h-32{height:128px}
+.top-32{top:128px}
+.left-32{left:128px}
+.px-32{padding-left:128px;padding-right:128px}
+.py-32{padding-top:128px;padding-bottom:128px}
+.p-44{padding:176px}
+.m-44{margin:176px}
+.pt-44{padding-top:176px}
+.pb-44{padding-bottom:176px}
+.mt-44{margin-top:176px}
+.mb-44{margin-bottom:176px}
+.mr-44{margin-right:176px}
+.gap-44{gap:176px}
+.w-44{width:176px}
+.h-44{height:176px}
+.top-44{top:176px}
+.left-44{left:176px}
+.px-44{padding-left:176px;padding-right:176px}
+.py-44{padding-top:176px;padding-bottom:176px}
+.p-48{padding:192px}
+.m-48{margin:192px}
+.pt-48{padding-top:192px}
+.pb-48{padding-bottom:192px}
+.mt-48{margin-top:192px}
+.mb-48{margin-bottom:192px}
+.mr-48{margin-right:192px}
+.gap-48{gap:192px}
+.w-48{width:192px}
+.h-48{height:192px}
+.top-48{top:192px}
+.left-48{left:192px}
+.px-48{padding-left:192px;padding-right:192px}
+.py-48{padding-top:192px;padding-bottom:192px}
+.p-60{padding:240px}
+.m-60{margin:240px}
+.pt-60{padding-top:240px}
+.pb-60{padding-bottom:240px}
+.mt-60{margin-top:240px}
+.mb-60{margin-bottom:240px}
+.mr-60{margin-right:240px}
+.gap-60{gap:240px}
+.w-60{width:240px}
+.h-60{height:240px}
+.top-60{top:240px}
+.left-60{left:240px}
+.px-60{padding-left:240px;padding-right:240px}
+.py-60{padding-top:240px;padding-bottom:240px}
+.p-72{padding:288px}
+.m-72{margin:288px}
+.pt-72{padding-top:288px}
+.pb-72{padding-bottom:288px}
+.mt-72{margin-top:288px}
+.mb-72{margin-bottom:288px}
+.mr-72{margin-right:288px}
+.gap-72{gap:288px}
+.w-72{width:288px}
+.h-72{height:288px}
+.top-72{top:288px}
+.left-72{left:288px}
+.px-72{padding-left:288px;padding-right:288px}
+.py-72{padding-top:288px;padding-bottom:288px}
+.p-80{padding:320px}
+.m-80{margin:320px}
+.pt-80{padding-top:320px}
+.pb-80{padding-bottom:320px}
+.mt-80{margin-top:320px}
+.mb-80{margin-bottom:320px}
+.mr-80{margin-right:320px}
+.gap-80{gap:320px}
+.w-80{width:320px}
+.h-80{height:320px}
+.top-80{top:320px}
+.left-80{left:320px}
+.px-80{padding-left:320px;padding-right:320px}
+.py-80{padding-top:320px;padding-bottom:320px}
+.opacity-50{opacity:0.5}
+.opacity-70{opacity:0.7}
+.opacity-80{opacity:0.8}
+.opacity-90{opacity:0.9}
+.opacity-95{opacity:0.95}
+.bg-white{background-color:#ffffff}
+.text-white{color:#ffffff}
+.border-white{border-color:#ffffff}
+.from-white{--from:#ffffff}
+.via-white{--via:#ffffff}
+.to-white{--to:#ffffff}
+.bg-white\/20{background-color:#ffffff33}
+.bg-white\/30{background-color:#ffffff4c}
+.bg-white\/40{background-color:#ffffff66}
+.bg-white\/50{background-color:#ffffff7f}
+.bg-white\/60{background-color:#ffffff99}
+.bg-white\/90{background-color:#ffffffe5}
+.bg-white\/95{background-color:#fffffff2}
+.bg-black{background-color:#000000}
+.text-black{color:#000000}
+.border-black{border-color:#000000}
+.from-black{--from:#000000}
+.via-black{--via:#000000}
+.to-black{--to:#000000}
+.bg-black\/20{background-color:#00000033}
+.bg-black\/30{background-color:#0000004c}
+.bg-black\/40{background-color:#00000066}
+.bg-black\/50{background-color:#0000007f}
+.bg-black\/60{background-color:#00000099}
+.bg-black\/90{background-color:#000000e5}
+.bg-black\/95{background-color:#000000f2}
+.bg-slate-50{background-color:#f8fafc}
+.text-slate-50{color:#f8fafc}
+.border-slate-50{border-color:#f8fafc}
+.from-slate-50{--from:#f8fafc}
+.via-slate-50{--via:#f8fafc}
+.to-slate-50{--to:#f8fafc}
+.bg-slate-50\/20{background-color:#f8fafc33}
+.bg-slate-50\/30{background-color:#f8fafc4c}
+.bg-slate-50\/40{background-color:#f8fafc66}
+.bg-slate-50\/50{background-color:#f8fafc7f}
+.bg-slate-50\/60{background-color:#f8fafc99}
+.bg-slate-50\/90{background-color:#f8fafce5}
+.bg-slate-50\/95{background-color:#f8fafcf2}
+.bg-slate-100{background-color:#f1f5f9}
+.text-slate-100{color:#f1f5f9}
+.border-slate-100{border-color:#f1f5f9}
+.from-slate-100{--from:#f1f5f9}
+.via-slate-100{--via:#f1f5f9}
+.to-slate-100{--to:#f1f5f9}
+.bg-slate-100\/20{background-color:#f1f5f933}
+.bg-slate-100\/30{background-color:#f1f5f94c}
+.bg-slate-100\/40{background-color:#f1f5f966}
+.bg-slate-100\/50{background-color:#f1f5f97f}
+.bg-slate-100\/60{background-color:#f1f5f999}
+.bg-slate-100\/90{background-color:#f1f5f9e5}
+.bg-slate-100\/95{background-color:#f1f5f9f2}
+.bg-slate-200{background-color:#e2e8f0}
+.text-slate-200{color:#e2e8f0}
+.border-slate-200{border-color:#e2e8f0}
+.from-slate-200{--from:#e2e8f0}
+.via-slate-200{--via:#e2e8f0}
+.to-slate-200{--to:#e2e8f0}
+.bg-slate-200\/20{background-color:#e2e8f033}
+.bg-slate-200\/30{background-color:#e2e8f04c}
+.bg-slate-200\/40{background-color:#e2e8f066}
+.bg-slate-200\/50{background-color:#e2e8f07f}
+.bg-slate-200\/60{background-color:#e2e8f099}
+.bg-slate-200\/90{background-color:#e2e8f0e5}
+.bg-slate-200\/95{background-color:#e2e8f0f2}
+.bg-slate-300{background-color:#cbd5e1}
+.text-slate-300{color:#cbd5e1}
+.border-slate-300{border-color:#cbd5e1}
+.from-slate-300{--from:#cbd5e1}
+.via-slate-300{--via:#cbd5e1}
+.to-slate-300{--to:#cbd5e1}
+.bg-slate-300\/20{background-color:#cbd5e133}
+.bg-slate-300\/30{background-color:#cbd5e14c}
+.bg-slate-300\/40{background-color:#cbd5e166}
+.bg-slate-300\/50{background-color:#cbd5e17f}
+.bg-slate-300\/60{background-color:#cbd5e199}
+.bg-slate-300\/90{background-color:#cbd5e1e5}
+.bg-slate-300\/95{background-color:#cbd5e1f2}
+.bg-slate-400{background-color:#94a3b8}
+.text-slate-400{color:#94a3b8}
+.border-slate-400{border-color:#94a3b8}
+.from-slate-400{--from:#94a3b8}
+.via-slate-400{--via:#94a3b8}
+.to-slate-400{--to:#94a3b8}
+.bg-slate-400\/20{background-color:#94a3b833}
+.bg-slate-400\/30{background-color:#94a3b84c}
+.bg-slate-400\/40{background-color:#94a3b866}
+.bg-slate-400\/50{background-color:#94a3b87f}
+.bg-slate-400\/60{background-color:#94a3b899}
+.bg-slate-400\/90{background-color:#94a3b8e5}
+.bg-slate-400\/95{background-color:#94a3b8f2}
+.bg-slate-500{background-color:#64748b}
+.text-slate-500{color:#64748b}
+.border-slate-500{border-color:#64748b}
+.from-slate-500{--from:#64748b}
+.via-slate-500{--via:#64748b}
+.to-slate-500{--to:#64748b}
+.bg-slate-500\/20{background-color:#64748b33}
+.bg-slate-500\/30{background-color:#64748b4c}
+.bg-slate-500\/40{background-color:#64748b66}
+.bg-slate-500\/50{background-color:#64748b7f}
+.bg-slate-500\/60{background-color:#64748b99}
+.bg-slate-500\/90{background-color:#64748be5}
+.bg-slate-500\/95{background-color:#64748bf2}
+.bg-slate-600{background-color:#475569}
+.text-slate-600{color:#475569}
+.border-slate-600{border-color:#475569}
+.from-slate-600{--from:#475569}
+.via-slate-600{--via:#475569}
+.to-slate-600{--to:#475569}
+.bg-slate-600\/20{background-color:#47556933}
+.bg-slate-600\/30{background-color:#4755694c}
+.bg-slate-600\/40{background-color:#47556966}
+.bg-slate-600\/50{background-color:#4755697f}
+.bg-slate-600\/60{background-color:#47556999}
+.bg-slate-600\/90{background-color:#475569e5}
+.bg-slate-600\/95{background-color:#475569f2}
+.bg-slate-700{background-color:#334155}
+.text-slate-700{color:#334155}
+.border-slate-700{border-color:#334155}
+.from-slate-700{--from:#334155}
+.via-slate-700{--via:#334155}
+.to-slate-700{--to:#334155}
+.bg-slate-700\/20{background-color:#33415533}
+.bg-slate-700\/30{background-color:#3341554c}
+.bg-slate-700\/40{background-color:#33415566}
+.bg-slate-700\/50{background-color:#3341557f}
+.bg-slate-700\/60{background-color:#33415599}
+.bg-slate-700\/90{background-color:#334155e5}
+.bg-slate-700\/95{background-color:#334155f2}
+.bg-slate-800{background-color:#1e293b}
+.text-slate-800{color:#1e293b}
+.border-slate-800{border-color:#1e293b}
+.from-slate-800{--from:#1e293b}
+.via-slate-800{--via:#1e293b}
+.to-slate-800{--to:#1e293b}
+.bg-slate-800\/20{background-color:#1e293b33}
+.bg-slate-800\/30{background-color:#1e293b4c}
+.bg-slate-800\/40{background-color:#1e293b66}
+.bg-slate-800\/50{background-color:#1e293b7f}
+.bg-slate-800\/60{background-color:#1e293b99}
+.bg-slate-800\/90{background-color:#1e293be5}
+.bg-slate-800\/95{background-color:#1e293bf2}
+.bg-slate-900{background-color:#0f172a}
+.text-slate-900{color:#0f172a}
+.border-slate-900{border-color:#0f172a}
+.from-slate-900{--from:#0f172a}
+.via-slate-900{--via:#0f172a}
+.to-slate-900{--to:#0f172a}
+.bg-slate-900\/20{background-color:#0f172a33}
+.bg-slate-900\/30{background-color:#0f172a4c}
+.bg-slate-900\/40{background-color:#0f172a66}
+.bg-slate-900\/50{background-color:#0f172a7f}
+.bg-slate-900\/60{background-color:#0f172a99}
+.bg-slate-900\/90{background-color:#0f172ae5}
+.bg-slate-900\/95{background-color:#0f172af2}
+.bg-slate-950{background-color:#020617}
+.text-slate-950{color:#020617}
+.border-slate-950{border-color:#020617}
+.from-slate-950{--from:#020617}
+.via-slate-950{--via:#020617}
+.to-slate-950{--to:#020617}
+.bg-slate-950\/20{background-color:#02061733}
+.bg-slate-950\/30{background-color:#0206174c}
+.bg-slate-950\/40{background-color:#02061766}
+.bg-slate-950\/50{background-color:#0206177f}
+.bg-slate-950\/60{background-color:#02061799}
+.bg-slate-950\/90{background-color:#020617e5}
+.bg-slate-950\/95{background-color:#020617f2}
+.bg-emerald-50{background-color:#ecfdf5}
+.text-emerald-50{color:#ecfdf5}
+.border-emerald-50{border-color:#ecfdf5}
+.from-emerald-50{--from:#ecfdf5}
+.via-emerald-50{--via:#ecfdf5}
+.to-emerald-50{--to:#ecfdf5}
+.bg-emerald-50\/20{background-color:#ecfdf533}
+.bg-emerald-50\/30{background-color:#ecfdf54c}
+.bg-emerald-50\/40{background-color:#ecfdf566}
+.bg-emerald-50\/50{background-color:#ecfdf57f}
+.bg-emerald-50\/60{background-color:#ecfdf599}
+.bg-emerald-50\/90{background-color:#ecfdf5e5}
+.bg-emerald-50\/95{background-color:#ecfdf5f2}
+.bg-emerald-100{background-color:#d1fae5}
+.text-emerald-100{color:#d1fae5}
+.border-emerald-100{border-color:#d1fae5}
+.from-emerald-100{--from:#d1fae5}
+.via-emerald-100{--via:#d1fae5}
+.to-emerald-100{--to:#d1fae5}
+.bg-emerald-100\/20{background-color:#d1fae533}
+.bg-emerald-100\/30{background-color:#d1fae54c}
+.bg-emerald-100\/40{background-color:#d1fae566}
+.bg-emerald-100\/50{background-color:#d1fae57f}
+.bg-emerald-100\/60{background-color:#d1fae599}
+.bg-emerald-100\/90{background-color:#d1fae5e5}
+.bg-emerald-100\/95{background-color:#d1fae5f2}
+.bg-emerald-200{background-color:#a7f3d0}
+.text-emerald-200{color:#a7f3d0}
+.border-emerald-200{border-color:#a7f3d0}
+.from-emerald-200{--from:#a7f3d0}
+.via-emerald-200{--via:#a7f3d0}
+.to-emerald-200{--to:#a7f3d0}
+.bg-emerald-200\/20{background-color:#a7f3d033}
+.bg-emerald-200\/30{background-color:#a7f3d04c}
+.bg-emerald-200\/40{background-color:#a7f3d066}
+.bg-emerald-200\/50{background-color:#a7f3d07f}
+.bg-emerald-200\/60{background-color:#a7f3d099}
+.bg-emerald-200\/90{background-color:#a7f3d0e5}
+.bg-emerald-200\/95{background-color:#a7f3d0f2}
+.bg-emerald-300{background-color:#6ee7b7}
+.text-emerald-300{color:#6ee7b7}
+.border-emerald-300{border-color:#6ee7b7}
+.from-emerald-300{--from:#6ee7b7}
+.via-emerald-300{--via:#6ee7b7}
+.to-emerald-300{--to:#6ee7b7}
+.bg-emerald-300\/20{background-color:#6ee7b733}
+.bg-emerald-300\/30{background-color:#6ee7b74c}
+.bg-emerald-300\/40{background-color:#6ee7b766}
+.bg-emerald-300\/50{background-color:#6ee7b77f}
+.bg-emerald-300\/60{background-color:#6ee7b799}
+.bg-emerald-300\/90{background-color:#6ee7b7e5}
+.bg-emerald-300\/95{background-color:#6ee7b7f2}
+.bg-emerald-400{background-color:#34d399}
+.text-emerald-400{color:#34d399}
+.border-emerald-400{border-color:#34d399}
+.from-emerald-400{--from:#34d399}
+.via-emerald-400{--via:#34d399}
+.to-emerald-400{--to:#34d399}
+.bg-emerald-400\/20{background-color:#34d39933}
+.bg-emerald-400\/30{background-color:#34d3994c}
+.bg-emerald-400\/40{background-color:#34d39966}
+.bg-emerald-400\/50{background-color:#34d3997f}
+.bg-emerald-400\/60{background-color:#34d39999}
+.bg-emerald-400\/90{background-color:#34d399e5}
+.bg-emerald-400\/95{background-color:#34d399f2}
+.bg-emerald-500{background-color:#10b981}
+.text-emerald-500{color:#10b981}
+.border-emerald-500{border-color:#10b981}
+.from-emerald-500{--from:#10b981}
+.via-emerald-500{--via:#10b981}
+.to-emerald-500{--to:#10b981}
+.bg-emerald-500\/20{background-color:#10b98133}
+.bg-emerald-500\/30{background-color:#10b9814c}
+.bg-emerald-500\/40{background-color:#10b98166}
+.bg-emerald-500\/50{background-color:#10b9817f}
+.bg-emerald-500\/60{background-color:#10b98199}
+.bg-emerald-500\/90{background-color:#10b981e5}
+.bg-emerald-500\/95{background-color:#10b981f2}
+.bg-emerald-600{background-color:#059669}
+.text-emerald-600{color:#059669}
+.border-emerald-600{border-color:#059669}
+.from-emerald-600{--from:#059669}
+.via-emerald-600{--via:#059669}
+.to-emerald-600{--to:#059669}
+.bg-emerald-600\/20{background-color:#05966933}
+.bg-emerald-600\/30{background-color:#0596694c}
+.bg-emerald-600\/40{background-color:#05966966}
+.bg-emerald-600\/50{background-color:#0596697f}
+.bg-emerald-600\/60{background-color:#05966999}
+.bg-emerald-600\/90{background-color:#059669e5}
+.bg-emerald-600\/95{background-color:#059669f2}
+.bg-emerald-700{background-color:#047857}
+.text-emerald-700{color:#047857}
+.border-emerald-700{border-color:#047857}
+.from-emerald-700{--from:#047857}
+.via-emerald-700{--via:#047857}
+.to-emerald-700{--to:#047857}
+.bg-emerald-700\/20{background-color:#04785733}
+.bg-emerald-700\/30{background-color:#0478574c}
+.bg-emerald-700\/40{background-color:#04785766}
+.bg-emerald-700\/50{background-color:#0478577f}
+.bg-emerald-700\/60{background-color:#04785799}
+.bg-emerald-700\/90{background-color:#047857e5}
+.bg-emerald-700\/95{background-color:#047857f2}
+.bg-emerald-800{background-color:#065f46}
+.text-emerald-800{color:#065f46}
+.border-emerald-800{border-color:#065f46}
+.from-emerald-800{--from:#065f46}
+.via-emerald-800{--via:#065f46}
+.to-emerald-800{--to:#065f46}
+.bg-emerald-800\/20{background-color:#065f4633}
+.bg-emerald-800\/30{background-color:#065f464c}
+.bg-emerald-800\/40{background-color:#065f4666}
+.bg-emerald-800\/50{background-color:#065f467f}
+.bg-emerald-800\/60{background-color:#065f4699}
+.bg-emerald-800\/90{background-color:#065f46e5}
+.bg-emerald-800\/95{background-color:#065f46f2}
+.bg-emerald-900{background-color:#064e3b}
+.text-emerald-900{color:#064e3b}
+.border-emerald-900{border-color:#064e3b}
+.from-emerald-900{--from:#064e3b}
+.via-emerald-900{--via:#064e3b}
+.to-emerald-900{--to:#064e3b}
+.bg-emerald-900\/20{background-color:#064e3b33}
+.bg-emerald-900\/30{background-color:#064e3b4c}
+.bg-emerald-900\/40{background-color:#064e3b66}
+.bg-emerald-900\/50{background-color:#064e3b7f}
+.bg-emerald-900\/60{background-color:#064e3b99}
+.bg-emerald-900\/90{background-color:#064e3be5}
+.bg-emerald-900\/95{background-color:#064e3bf2}
+.bg-emerald-950{background-color:#022c22}
+.text-emerald-950{color:#022c22}
+.border-emerald-950{border-color:#022c22}
+.from-emerald-950{--from:#022c22}
+.via-emerald-950{--via:#022c22}
+.to-emerald-950{--to:#022c22}
+.bg-emerald-950\/20{background-color:#022c2233}
+.bg-emerald-950\/30{background-color:#022c224c}
+.bg-emerald-950\/40{background-color:#022c2266}
+.bg-emerald-950\/50{background-color:#022c227f}
+.bg-emerald-950\/60{background-color:#022c2299}
+.bg-emerald-950\/90{background-color:#022c22e5}
+.bg-emerald-950\/95{background-color:#022c22f2}
+.bg-teal-50{background-color:#f0fdfa}
+.text-teal-50{color:#f0fdfa}
+.border-teal-50{border-color:#f0fdfa}
+.from-teal-50{--from:#f0fdfa}
+.via-teal-50{--via:#f0fdfa}
+.to-teal-50{--to:#f0fdfa}
+.bg-teal-50\/20{background-color:#f0fdfa33}
+.bg-teal-50\/30{background-color:#f0fdfa4c}
+.bg-teal-50\/40{background-color:#f0fdfa66}
+.bg-teal-50\/50{background-color:#f0fdfa7f}
+.bg-teal-50\/60{background-color:#f0fdfa99}
+.bg-teal-50\/90{background-color:#f0fdfae5}
+.bg-teal-50\/95{background-color:#f0fdfaf2}
+.bg-teal-100{background-color:#ccfbf1}
+.text-teal-100{color:#ccfbf1}
+.border-teal-100{border-color:#ccfbf1}
+.from-teal-100{--from:#ccfbf1}
+.via-teal-100{--via:#ccfbf1}
+.to-teal-100{--to:#ccfbf1}
+.bg-teal-100\/20{background-color:#ccfbf133}
+.bg-teal-100\/30{background-color:#ccfbf14c}
+.bg-teal-100\/40{background-color:#ccfbf166}
+.bg-teal-100\/50{background-color:#ccfbf17f}
+.bg-teal-100\/60{background-color:#ccfbf199}
+.bg-teal-100\/90{background-color:#ccfbf1e5}
+.bg-teal-100\/95{background-color:#ccfbf1f2}
+.bg-teal-200{background-color:#99f6e4}
+.text-teal-200{color:#99f6e4}
+.border-teal-200{border-color:#99f6e4}
+.from-teal-200{--from:#99f6e4}
+.via-teal-200{--via:#99f6e4}
+.to-teal-200{--to:#99f6e4}
+.bg-teal-200\/20{background-color:#99f6e433}
+.bg-teal-200\/30{background-color:#99f6e44c}
+.bg-teal-200\/40{background-color:#99f6e466}
+.bg-teal-200\/50{background-color:#99f6e47f}
+.bg-teal-200\/60{background-color:#99f6e499}
+.bg-teal-200\/90{background-color:#99f6e4e5}
+.bg-teal-200\/95{background-color:#99f6e4f2}
+.bg-teal-300{background-color:#5eead4}
+.text-teal-300{color:#5eead4}
+.border-teal-300{border-color:#5eead4}
+.from-teal-300{--from:#5eead4}
+.via-teal-300{--via:#5eead4}
+.to-teal-300{--to:#5eead4}
+.bg-teal-300\/20{background-color:#5eead433}
+.bg-teal-300\/30{background-color:#5eead44c}
+.bg-teal-300\/40{background-color:#5eead466}
+.bg-teal-300\/50{background-color:#5eead47f}
+.bg-teal-300\/60{background-color:#5eead499}
+.bg-teal-300\/90{background-color:#5eead4e5}
+.bg-teal-300\/95{background-color:#5eead4f2}
+.bg-teal-400{background-color:#2dd4bf}
+.text-teal-400{color:#2dd4bf}
+.border-teal-400{border-color:#2dd4bf}
+.from-teal-400{--from:#2dd4bf}
+.via-teal-400{--via:#2dd4bf}
+.to-teal-400{--to:#2dd4bf}
+.bg-teal-400\/20{background-color:#2dd4bf33}
+.bg-teal-400\/30{background-color:#2dd4bf4c}
+.bg-teal-400\/40{background-color:#2dd4bf66}
+.bg-teal-400\/50{background-color:#2dd4bf7f}
+.bg-teal-400\/60{background-color:#2dd4bf99}
+.bg-teal-400\/90{background-color:#2dd4bfe5}
+.bg-teal-400\/95{background-color:#2dd4bff2}
+.bg-teal-500{background-color:#14b8a6}
+.text-teal-500{color:#14b8a6}
+.border-teal-500{border-color:#14b8a6}
+.from-teal-500{--from:#14b8a6}
+.via-teal-500{--via:#14b8a6}
+.to-teal-500{--to:#14b8a6}
+.bg-teal-500\/20{background-color:#14b8a633}
+.bg-teal-500\/30{background-color:#14b8a64c}
+.bg-teal-500\/40{background-color:#14b8a666}
+.bg-teal-500\/50{background-color:#14b8a67f}
+.bg-teal-500\/60{background-color:#14b8a699}
+.bg-teal-500\/90{background-color:#14b8a6e5}
+.bg-teal-500\/95{background-color:#14b8a6f2}
+.bg-teal-600{background-color:#0d9488}
+.text-teal-600{color:#0d9488}
+.border-teal-600{border-color:#0d9488}
+.from-teal-600{--from:#0d9488}
+.via-teal-600{--via:#0d9488}
+.to-teal-600{--to:#0d9488}
+.bg-teal-600\/20{background-color:#0d948833}
+.bg-teal-600\/30{background-color:#0d94884c}
+.bg-teal-600\/40{background-color:#0d948866}
+.bg-teal-600\/50{background-color:#0d94887f}
+.bg-teal-600\/60{background-color:#0d948899}
+.bg-teal-600\/90{background-color:#0d9488e5}
+.bg-teal-600\/95{background-color:#0d9488f2}
+.bg-teal-700{background-color:#0f766e}
+.text-teal-700{color:#0f766e}
+.border-teal-700{border-color:#0f766e}
+.from-teal-700{--from:#0f766e}
+.via-teal-700{--via:#0f766e}
+.to-teal-700{--to:#0f766e}
+.bg-teal-700\/20{background-color:#0f766e33}
+.bg-teal-700\/30{background-color:#0f766e4c}
+.bg-teal-700\/40{background-color:#0f766e66}
+.bg-teal-700\/50{background-color:#0f766e7f}
+.bg-teal-700\/60{background-color:#0f766e99}
+.bg-teal-700\/90{background-color:#0f766ee5}
+.bg-teal-700\/95{background-color:#0f766ef2}
+.bg-teal-800{background-color:#115e59}
+.text-teal-800{color:#115e59}
+.border-teal-800{border-color:#115e59}
+.from-teal-800{--from:#115e59}
+.via-teal-800{--via:#115e59}
+.to-teal-800{--to:#115e59}
+.bg-teal-800\/20{background-color:#115e5933}
+.bg-teal-800\/30{background-color:#115e594c}
+.bg-teal-800\/40{background-color:#115e5966}
+.bg-teal-800\/50{background-color:#115e597f}
+.bg-teal-800\/60{background-color:#115e5999}
+.bg-teal-800\/90{background-color:#115e59e5}
+.bg-teal-800\/95{background-color:#115e59f2}
+.bg-teal-900{background-color:#134e4a}
+.text-teal-900{color:#134e4a}
+.border-teal-900{border-color:#134e4a}
+.from-teal-900{--from:#134e4a}
+.via-teal-900{--via:#134e4a}
+.to-teal-900{--to:#134e4a}
+.bg-teal-900\/20{background-color:#134e4a33}
+.bg-teal-900\/30{background-color:#134e4a4c}
+.bg-teal-900\/40{background-color:#134e4a66}
+.bg-teal-900\/50{background-color:#134e4a7f}
+.bg-teal-900\/60{background-color:#134e4a99}
+.bg-teal-900\/90{background-color:#134e4ae5}
+.bg-teal-900\/95{background-color:#134e4af2}
+.bg-teal-950{background-color:#042f2e}
+.text-teal-950{color:#042f2e}
+.border-teal-950{border-color:#042f2e}
+.from-teal-950{--from:#042f2e}
+.via-teal-950{--via:#042f2e}
+.to-teal-950{--to:#042f2e}
+.bg-teal-950\/20{background-color:#042f2e33}
+.bg-teal-950\/30{background-color:#042f2e4c}
+.bg-teal-950\/40{background-color:#042f2e66}
+.bg-teal-950\/50{background-color:#042f2e7f}
+.bg-teal-950\/60{background-color:#042f2e99}
+.bg-teal-950\/90{background-color:#042f2ee5}
+.bg-teal-950\/95{background-color:#042f2ef2}
+.bg-amber-50{background-color:#fffbeb}
+.text-amber-50{color:#fffbeb}
+.border-amber-50{border-color:#fffbeb}
+.from-amber-50{--from:#fffbeb}
+.via-amber-50{--via:#fffbeb}
+.to-amber-50{--to:#fffbeb}
+.bg-amber-50\/20{background-color:#fffbeb33}
+.bg-amber-50\/30{background-color:#fffbeb4c}
+.bg-amber-50\/40{background-color:#fffbeb66}
+.bg-amber-50\/50{background-color:#fffbeb7f}
+.bg-amber-50\/60{background-color:#fffbeb99}
+.bg-amber-50\/90{background-color:#fffbebe5}
+.bg-amber-50\/95{background-color:#fffbebf2}
+.bg-amber-100{background-color:#fef3c7}
+.text-amber-100{color:#fef3c7}
+.border-amber-100{border-color:#fef3c7}
+.from-amber-100{--from:#fef3c7}
+.via-amber-100{--via:#fef3c7}
+.to-amber-100{--to:#fef3c7}
+.bg-amber-100\/20{background-color:#fef3c733}
+.bg-amber-100\/30{background-color:#fef3c74c}
+.bg-amber-100\/40{background-color:#fef3c766}
+.bg-amber-100\/50{background-color:#fef3c77f}
+.bg-amber-100\/60{background-color:#fef3c799}
+.bg-amber-100\/90{background-color:#fef3c7e5}
+.bg-amber-100\/95{background-color:#fef3c7f2}
+.bg-amber-200{background-color:#fde68a}
+.text-amber-200{color:#fde68a}
+.border-amber-200{border-color:#fde68a}
+.from-amber-200{--from:#fde68a}
+.via-amber-200{--via:#fde68a}
+.to-amber-200{--to:#fde68a}
+.bg-amber-200\/20{background-color:#fde68a33}
+.bg-amber-200\/30{background-color:#fde68a4c}
+.bg-amber-200\/40{background-color:#fde68a66}
+.bg-amber-200\/50{background-color:#fde68a7f}
+.bg-amber-200\/60{background-color:#fde68a99}
+.bg-amber-200\/90{background-color:#fde68ae5}
+.bg-amber-200\/95{background-color:#fde68af2}
+.bg-amber-300{background-color:#fcd34d}
+.text-amber-300{color:#fcd34d}
+.border-amber-300{border-color:#fcd34d}
+.from-amber-300{--from:#fcd34d}
+.via-amber-300{--via:#fcd34d}
+.to-amber-300{--to:#fcd34d}
+.bg-amber-300\/20{background-color:#fcd34d33}
+.bg-amber-300\/30{background-color:#fcd34d4c}
+.bg-amber-300\/40{background-color:#fcd34d66}
+.bg-amber-300\/50{background-color:#fcd34d7f}
+.bg-amber-300\/60{background-color:#fcd34d99}
+.bg-amber-300\/90{background-color:#fcd34de5}
+.bg-amber-300\/95{background-color:#fcd34df2}
+.bg-amber-400{background-color:#fbbf24}
+.text-amber-400{color:#fbbf24}
+.border-amber-400{border-color:#fbbf24}
+.from-amber-400{--from:#fbbf24}
+.via-amber-400{--via:#fbbf24}
+.to-amber-400{--to:#fbbf24}
+.bg-amber-400\/20{background-color:#fbbf2433}
+.bg-amber-400\/30{background-color:#fbbf244c}
+.bg-amber-400\/40{background-color:#fbbf2466}
+.bg-amber-400\/50{background-color:#fbbf247f}
+.bg-amber-400\/60{background-color:#fbbf2499}
+.bg-amber-400\/90{background-color:#fbbf24e5}
+.bg-amber-400\/95{background-color:#fbbf24f2}
+.bg-amber-500{background-color:#f59e0b}
+.text-amber-500{color:#f59e0b}
+.border-amber-500{border-color:#f59e0b}
+.from-amber-500{--from:#f59e0b}
+.via-amber-500{--via:#f59e0b}
+.to-amber-500{--to:#f59e0b}
+.bg-amber-500\/20{background-color:#f59e0b33}
+.bg-amber-500\/30{background-color:#f59e0b4c}
+.bg-amber-500\/40{background-color:#f59e0b66}
+.bg-amber-500\/50{background-color:#f59e0b7f}
+.bg-amber-500\/60{background-color:#f59e0b99}
+.bg-amber-500\/90{background-color:#f59e0be5}
+.bg-amber-500\/95{background-color:#f59e0bf2}
+.bg-amber-600{background-color:#d97706}
+.text-amber-600{color:#d97706}
+.border-amber-600{border-color:#d97706}
+.from-amber-600{--from:#d97706}
+.via-amber-600{--via:#d97706}
+.to-amber-600{--to:#d97706}
+.bg-amber-600\/20{background-color:#d9770633}
+.bg-amber-600\/30{background-color:#d977064c}
+.bg-amber-600\/40{background-color:#d9770666}
+.bg-amber-600\/50{background-color:#d977067f}
+.bg-amber-600\/60{background-color:#d9770699}
+.bg-amber-600\/90{background-color:#d97706e5}
+.bg-amber-600\/95{background-color:#d97706f2}
+.bg-amber-700{background-color:#b45309}
+.text-amber-700{color:#b45309}
+.border-amber-700{border-color:#b45309}
+.from-amber-700{--from:#b45309}
+.via-amber-700{--via:#b45309}
+.to-amber-700{--to:#b45309}
+.bg-amber-700\/20{background-color:#b4530933}
+.bg-amber-700\/30{background-color:#b453094c}
+.bg-amber-700\/40{background-color:#b4530966}
+.bg-amber-700\/50{background-color:#b453097f}
+.bg-amber-700\/60{background-color:#b4530999}
+.bg-amber-700\/90{background-color:#b45309e5}
+.bg-amber-700\/95{background-color:#b45309f2}
+.bg-amber-800{background-color:#92400e}
+.text-amber-800{color:#92400e}
+.border-amber-800{border-color:#92400e}
+.from-amber-800{--from:#92400e}
+.via-amber-800{--via:#92400e}
+.to-amber-800{--to:#92400e}
+.bg-amber-800\/20{background-color:#92400e33}
+.bg-amber-800\/30{background-color:#92400e4c}
+.bg-amber-800\/40{background-color:#92400e66}
+.bg-amber-800\/50{background-color:#92400e7f}
+.bg-amber-800\/60{background-color:#92400e99}
+.bg-amber-800\/90{background-color:#92400ee5}
+.bg-amber-800\/95{background-color:#92400ef2}
+.bg-amber-900{background-color:#78350f}
+.text-amber-900{color:#78350f}
+.border-amber-900{border-color:#78350f}
+.from-amber-900{--from:#78350f}
+.via-amber-900{--via:#78350f}
+.to-amber-900{--to:#78350f}
+.bg-amber-900\/20{background-color:#78350f33}
+.bg-amber-900\/30{background-color:#78350f4c}
+.bg-amber-900\/40{background-color:#78350f66}
+.bg-amber-900\/50{background-color:#78350f7f}
+.bg-amber-900\/60{background-color:#78350f99}
+.bg-amber-900\/90{background-color:#78350fe5}
+.bg-amber-900\/95{background-color:#78350ff2}
+.bg-amber-950{background-color:#451a03}
+.text-amber-950{color:#451a03}
+.border-amber-950{border-color:#451a03}
+.from-amber-950{--from:#451a03}
+.via-amber-950{--via:#451a03}
+.to-amber-950{--to:#451a03}
+.bg-amber-950\/20{background-color:#451a0333}
+.bg-amber-950\/30{background-color:#451a034c}
+.bg-amber-950\/40{background-color:#451a0366}
+.bg-amber-950\/50{background-color:#451a037f}
+.bg-amber-950\/60{background-color:#451a0399}
+.bg-amber-950\/90{background-color:#451a03e5}
+.bg-amber-950\/95{background-color:#451a03f2}
+.bg-yellow-50{background-color:#fefce8}
+.text-yellow-50{color:#fefce8}
+.border-yellow-50{border-color:#fefce8}
+.from-yellow-50{--from:#fefce8}
+.via-yellow-50{--via:#fefce8}
+.to-yellow-50{--to:#fefce8}
+.bg-yellow-50\/20{background-color:#fefce833}
+.bg-yellow-50\/30{background-color:#fefce84c}
+.bg-yellow-50\/40{background-color:#fefce866}
+.bg-yellow-50\/50{background-color:#fefce87f}
+.bg-yellow-50\/60{background-color:#fefce899}
+.bg-yellow-50\/90{background-color:#fefce8e5}
+.bg-yellow-50\/95{background-color:#fefce8f2}
+.bg-yellow-100{background-color:#fef9c3}
+.text-yellow-100{color:#fef9c3}
+.border-yellow-100{border-color:#fef9c3}
+.from-yellow-100{--from:#fef9c3}
+.via-yellow-100{--via:#fef9c3}
+.to-yellow-100{--to:#fef9c3}
+.bg-yellow-100\/20{background-color:#fef9c333}
+.bg-yellow-100\/30{background-color:#fef9c34c}
+.bg-yellow-100\/40{background-color:#fef9c366}
+.bg-yellow-100\/50{background-color:#fef9c37f}
+.bg-yellow-100\/60{background-color:#fef9c399}
+.bg-yellow-100\/90{background-color:#fef9c3e5}
+.bg-yellow-100\/95{background-color:#fef9c3f2}
+.bg-yellow-200{background-color:#fef08a}
+.text-yellow-200{color:#fef08a}
+.border-yellow-200{border-color:#fef08a}
+.from-yellow-200{--from:#fef08a}
+.via-yellow-200{--via:#fef08a}
+.to-yellow-200{--to:#fef08a}
+.bg-yellow-200\/20{background-color:#fef08a33}
+.bg-yellow-200\/30{background-color:#fef08a4c}
+.bg-yellow-200\/40{background-color:#fef08a66}
+.bg-yellow-200\/50{background-color:#fef08a7f}
+.bg-yellow-200\/60{background-color:#fef08a99}
+.bg-yellow-200\/90{background-color:#fef08ae5}
+.bg-yellow-200\/95{background-color:#fef08af2}
+.bg-yellow-300{background-color:#fde047}
+.text-yellow-300{color:#fde047}
+.border-yellow-300{border-color:#fde047}
+.from-yellow-300{--from:#fde047}
+.via-yellow-300{--via:#fde047}
+.to-yellow-300{--to:#fde047}
+.bg-yellow-300\/20{background-color:#fde04733}
+.bg-yellow-300\/30{background-color:#fde0474c}
+.bg-yellow-300\/40{background-color:#fde04766}
+.bg-yellow-300\/50{background-color:#fde0477f}
+.bg-yellow-300\/60{background-color:#fde04799}
+.bg-yellow-300\/90{background-color:#fde047e5}
+.bg-yellow-300\/95{background-color:#fde047f2}
+.bg-yellow-400{background-color:#facc15}
+.text-yellow-400{color:#facc15}
+.border-yellow-400{border-color:#facc15}
+.from-yellow-400{--from:#facc15}
+.via-yellow-400{--via:#facc15}
+.to-yellow-400{--to:#facc15}
+.bg-yellow-400\/20{background-color:#facc1533}
+.bg-yellow-400\/30{background-color:#facc154c}
+.bg-yellow-400\/40{background-color:#facc1566}
+.bg-yellow-400\/50{background-color:#facc157f}
+.bg-yellow-400\/60{background-color:#facc1599}
+.bg-yellow-400\/90{background-color:#facc15e5}
+.bg-yellow-400\/95{background-color:#facc15f2}
+.bg-yellow-500{background-color:#eab308}
+.text-yellow-500{color:#eab308}
+.border-yellow-500{border-color:#eab308}
+.from-yellow-500{--from:#eab308}
+.via-yellow-500{--via:#eab308}
+.to-yellow-500{--to:#eab308}
+.bg-yellow-500\/20{background-color:#eab30833}
+.bg-yellow-500\/30{background-color:#eab3084c}
+.bg-yellow-500\/40{background-color:#eab30866}
+.bg-yellow-500\/50{background-color:#eab3087f}
+.bg-yellow-500\/60{background-color:#eab30899}
+.bg-yellow-500\/90{background-color:#eab308e5}
+.bg-yellow-500\/95{background-color:#eab308f2}
+.bg-yellow-600{background-color:#ca8a04}
+.text-yellow-600{color:#ca8a04}
+.border-yellow-600{border-color:#ca8a04}
+.from-yellow-600{--from:#ca8a04}
+.via-yellow-600{--via:#ca8a04}
+.to-yellow-600{--to:#ca8a04}
+.bg-yellow-600\/20{background-color:#ca8a0433}
+.bg-yellow-600\/30{background-color:#ca8a044c}
+.bg-yellow-600\/40{background-color:#ca8a0466}
+.bg-yellow-600\/50{background-color:#ca8a047f}
+.bg-yellow-600\/60{background-color:#ca8a0499}
+.bg-yellow-600\/90{background-color:#ca8a04e5}
+.bg-yellow-600\/95{background-color:#ca8a04f2}
+.bg-yellow-700{background-color:#a16207}
+.text-yellow-700{color:#a16207}
+.border-yellow-700{border-color:#a16207}
+.from-yellow-700{--from:#a16207}
+.via-yellow-700{--via:#a16207}
+.to-yellow-700{--to:#a16207}
+.bg-yellow-700\/20{background-color:#a1620733}
+.bg-yellow-700\/30{background-color:#a162074c}
+.bg-yellow-700\/40{background-color:#a1620766}
+.bg-yellow-700\/50{background-color:#a162077f}
+.bg-yellow-700\/60{background-color:#a1620799}
+.bg-yellow-700\/90{background-color:#a16207e5}
+.bg-yellow-700\/95{background-color:#a16207f2}
+.bg-yellow-800{background-color:#854d0e}
+.text-yellow-800{color:#854d0e}
+.border-yellow-800{border-color:#854d0e}
+.from-yellow-800{--from:#854d0e}
+.via-yellow-800{--via:#854d0e}
+.to-yellow-800{--to:#854d0e}
+.bg-yellow-800\/20{background-color:#854d0e33}
+.bg-yellow-800\/30{background-color:#854d0e4c}
+.bg-yellow-800\/40{background-color:#854d0e66}
+.bg-yellow-800\/50{background-color:#854d0e7f}
+.bg-yellow-800\/60{background-color:#854d0e99}
+.bg-yellow-800\/90{background-color:#854d0ee5}
+.bg-yellow-800\/95{background-color:#854d0ef2}
+.bg-yellow-900{background-color:#713f12}
+.text-yellow-900{color:#713f12}
+.border-yellow-900{border-color:#713f12}
+.from-yellow-900{--from:#713f12}
+.via-yellow-900{--via:#713f12}
+.to-yellow-900{--to:#713f12}
+.bg-yellow-900\/20{background-color:#713f1233}
+.bg-yellow-900\/30{background-color:#713f124c}
+.bg-yellow-900\/40{background-color:#713f1266}
+.bg-yellow-900\/50{background-color:#713f127f}
+.bg-yellow-900\/60{background-color:#713f1299}
+.bg-yellow-900\/90{background-color:#713f12e5}
+.bg-yellow-900\/95{background-color:#713f12f2}
+.bg-yellow-950{background-color:#422006}
+.text-yellow-950{color:#422006}
+.border-yellow-950{border-color:#422006}
+.from-yellow-950{--from:#422006}
+.via-yellow-950{--via:#422006}
+.to-yellow-950{--to:#422006}
+.bg-yellow-950\/20{background-color:#42200633}
+.bg-yellow-950\/30{background-color:#4220064c}
+.bg-yellow-950\/40{background-color:#42200666}
+.bg-yellow-950\/50{background-color:#4220067f}
+.bg-yellow-950\/60{background-color:#42200699}
+.bg-yellow-950\/90{background-color:#422006e5}
+.bg-yellow-950\/95{background-color:#422006f2}
+.bg-pink-50{background-color:#fdf2f8}
+.text-pink-50{color:#fdf2f8}
+.border-pink-50{border-color:#fdf2f8}
+.from-pink-50{--from:#fdf2f8}
+.via-pink-50{--via:#fdf2f8}
+.to-pink-50{--to:#fdf2f8}
+.bg-pink-50\/20{background-color:#fdf2f833}
+.bg-pink-50\/30{background-color:#fdf2f84c}
+.bg-pink-50\/40{background-color:#fdf2f866}
+.bg-pink-50\/50{background-color:#fdf2f87f}
+.bg-pink-50\/60{background-color:#fdf2f899}
+.bg-pink-50\/90{background-color:#fdf2f8e5}
+.bg-pink-50\/95{background-color:#fdf2f8f2}
+.bg-pink-100{background-color:#fce7f3}
+.text-pink-100{color:#fce7f3}
+.border-pink-100{border-color:#fce7f3}
+.from-pink-100{--from:#fce7f3}
+.via-pink-100{--via:#fce7f3}
+.to-pink-100{--to:#fce7f3}
+.bg-pink-100\/20{background-color:#fce7f333}
+.bg-pink-100\/30{background-color:#fce7f34c}
+.bg-pink-100\/40{background-color:#fce7f366}
+.bg-pink-100\/50{background-color:#fce7f37f}
+.bg-pink-100\/60{background-color:#fce7f399}
+.bg-pink-100\/90{background-color:#fce7f3e5}
+.bg-pink-100\/95{background-color:#fce7f3f2}
+.bg-pink-200{background-color:#fbcfe8}
+.text-pink-200{color:#fbcfe8}
+.border-pink-200{border-color:#fbcfe8}
+.from-pink-200{--from:#fbcfe8}
+.via-pink-200{--via:#fbcfe8}
+.to-pink-200{--to:#fbcfe8}
+.bg-pink-200\/20{background-color:#fbcfe833}
+.bg-pink-200\/30{background-color:#fbcfe84c}
+.bg-pink-200\/40{background-color:#fbcfe866}
+.bg-pink-200\/50{background-color:#fbcfe87f}
+.bg-pink-200\/60{background-color:#fbcfe899}
+.bg-pink-200\/90{background-color:#fbcfe8e5}
+.bg-pink-200\/95{background-color:#fbcfe8f2}
+.bg-pink-300{background-color:#f9a8d4}
+.text-pink-300{color:#f9a8d4}
+.border-pink-300{border-color:#f9a8d4}
+.from-pink-300{--from:#f9a8d4}
+.via-pink-300{--via:#f9a8d4}
+.to-pink-300{--to:#f9a8d4}
+.bg-pink-300\/20{background-color:#f9a8d433}
+.bg-pink-300\/30{background-color:#f9a8d44c}
+.bg-pink-300\/40{background-color:#f9a8d466}
+.bg-pink-300\/50{background-color:#f9a8d47f}
+.bg-pink-300\/60{background-color:#f9a8d499}
+.bg-pink-300\/90{background-color:#f9a8d4e5}
+.bg-pink-300\/95{background-color:#f9a8d4f2}
+.bg-pink-400{background-color:#f472b6}
+.text-pink-400{color:#f472b6}
+.border-pink-400{border-color:#f472b6}
+.from-pink-400{--from:#f472b6}
+.via-pink-400{--via:#f472b6}
+.to-pink-400{--to:#f472b6}
+.bg-pink-400\/20{background-color:#f472b633}
+.bg-pink-400\/30{background-color:#f472b64c}
+.bg-pink-400\/40{background-color:#f472b666}
+.bg-pink-400\/50{background-color:#f472b67f}
+.bg-pink-400\/60{background-color:#f472b699}
+.bg-pink-400\/90{background-color:#f472b6e5}
+.bg-pink-400\/95{background-color:#f472b6f2}
+.bg-pink-500{background-color:#ec4899}
+.text-pink-500{color:#ec4899}
+.border-pink-500{border-color:#ec4899}
+.from-pink-500{--from:#ec4899}
+.via-pink-500{--via:#ec4899}
+.to-pink-500{--to:#ec4899}
+.bg-pink-500\/20{background-color:#ec489933}
+.bg-pink-500\/30{background-color:#ec48994c}
+.bg-pink-500\/40{background-color:#ec489966}
+.bg-pink-500\/50{background-color:#ec48997f}
+.bg-pink-500\/60{background-color:#ec489999}
+.bg-pink-500\/90{background-color:#ec4899e5}
+.bg-pink-500\/95{background-color:#ec4899f2}
+.bg-pink-600{background-color:#db2777}
+.text-pink-600{color:#db2777}
+.border-pink-600{border-color:#db2777}
+.from-pink-600{--from:#db2777}
+.via-pink-600{--via:#db2777}
+.to-pink-600{--to:#db2777}
+.bg-pink-600\/20{background-color:#db277733}
+.bg-pink-600\/30{background-color:#db27774c}
+.bg-pink-600\/40{background-color:#db277766}
+.bg-pink-600\/50{background-color:#db27777f}
+.bg-pink-600\/60{background-color:#db277799}
+.bg-pink-600\/90{background-color:#db2777e5}
+.bg-pink-600\/95{background-color:#db2777f2}
+.bg-pink-700{background-color:#be185d}
+.text-pink-700{color:#be185d}
+.border-pink-700{border-color:#be185d}
+.from-pink-700{--from:#be185d}
+.via-pink-700{--via:#be185d}
+.to-pink-700{--to:#be185d}
+.bg-pink-700\/20{background-color:#be185d33}
+.bg-pink-700\/30{background-color:#be185d4c}
+.bg-pink-700\/40{background-color:#be185d66}
+.bg-pink-700\/50{background-color:#be185d7f}
+.bg-pink-700\/60{background-color:#be185d99}
+.bg-pink-700\/90{background-color:#be185de5}
+.bg-pink-700\/95{background-color:#be185df2}
+.bg-pink-800{background-color:#9d174d}
+.text-pink-800{color:#9d174d}
+.border-pink-800{border-color:#9d174d}
+.from-pink-800{--from:#9d174d}
+.via-pink-800{--via:#9d174d}
+.to-pink-800{--to:#9d174d}
+.bg-pink-800\/20{background-color:#9d174d33}
+.bg-pink-800\/30{background-color:#9d174d4c}
+.bg-pink-800\/40{background-color:#9d174d66}
+.bg-pink-800\/50{background-color:#9d174d7f}
+.bg-pink-800\/60{background-color:#9d174d99}
+.bg-pink-800\/90{background-color:#9d174de5}
+.bg-pink-800\/95{background-color:#9d174df2}
+.bg-pink-900{background-color:#831843}
+.text-pink-900{color:#831843}
+.border-pink-900{border-color:#831843}
+.from-pink-900{--from:#831843}
+.via-pink-900{--via:#831843}
+.to-pink-900{--to:#831843}
+.bg-pink-900\/20{background-color:#83184333}
+.bg-pink-900\/30{background-color:#8318434c}
+.bg-pink-900\/40{background-color:#83184366}
+.bg-pink-900\/50{background-color:#8318437f}
+.bg-pink-900\/60{background-color:#83184399}
+.bg-pink-900\/90{background-color:#831843e5}
+.bg-pink-900\/95{background-color:#831843f2}
+.bg-pink-950{background-color:#500724}
+.text-pink-950{color:#500724}
+.border-pink-950{border-color:#500724}
+.from-pink-950{--from:#500724}
+.via-pink-950{--via:#500724}
+.to-pink-950{--to:#500724}
+.bg-pink-950\/20{background-color:#50072433}
+.bg-pink-950\/30{background-color:#5007244c}
+.bg-pink-950\/40{background-color:#50072466}
+.bg-pink-950\/50{background-color:#5007247f}
+.bg-pink-950\/60{background-color:#50072499}
+.bg-pink-950\/90{background-color:#500724e5}
+.bg-pink-950\/95{background-color:#500724f2}
+.bg-rose-50{background-color:#fff1f2}
+.text-rose-50{color:#fff1f2}
+.border-rose-50{border-color:#fff1f2}
+.from-rose-50{--from:#fff1f2}
+.via-rose-50{--via:#fff1f2}
+.to-rose-50{--to:#fff1f2}
+.bg-rose-50\/20{background-color:#fff1f233}
+.bg-rose-50\/30{background-color:#fff1f24c}
+.bg-rose-50\/40{background-color:#fff1f266}
+.bg-rose-50\/50{background-color:#fff1f27f}
+.bg-rose-50\/60{background-color:#fff1f299}
+.bg-rose-50\/90{background-color:#fff1f2e5}
+.bg-rose-50\/95{background-color:#fff1f2f2}
+.bg-rose-100{background-color:#ffe4e6}
+.text-rose-100{color:#ffe4e6}
+.border-rose-100{border-color:#ffe4e6}
+.from-rose-100{--from:#ffe4e6}
+.via-rose-100{--via:#ffe4e6}
+.to-rose-100{--to:#ffe4e6}
+.bg-rose-100\/20{background-color:#ffe4e633}
+.bg-rose-100\/30{background-color:#ffe4e64c}
+.bg-rose-100\/40{background-color:#ffe4e666}
+.bg-rose-100\/50{background-color:#ffe4e67f}
+.bg-rose-100\/60{background-color:#ffe4e699}
+.bg-rose-100\/90{background-color:#ffe4e6e5}
+.bg-rose-100\/95{background-color:#ffe4e6f2}
+.bg-rose-200{background-color:#fecdd3}
+.text-rose-200{color:#fecdd3}
+.border-rose-200{border-color:#fecdd3}
+.from-rose-200{--from:#fecdd3}
+.via-rose-200{--via:#fecdd3}
+.to-rose-200{--to:#fecdd3}
+.bg-rose-200\/20{background-color:#fecdd333}
+.bg-rose-200\/30{background-color:#fecdd34c}
+.bg-rose-200\/40{background-color:#fecdd366}
+.bg-rose-200\/50{background-color:#fecdd37f}
+.bg-rose-200\/60{background-color:#fecdd399}
+.bg-rose-200\/90{background-color:#fecdd3e5}
+.bg-rose-200\/95{background-color:#fecdd3f2}
+.bg-rose-300{background-color:#fda4af}
+.text-rose-300{color:#fda4af}
+.border-rose-300{border-color:#fda4af}
+.from-rose-300{--from:#fda4af}
+.via-rose-300{--via:#fda4af}
+.to-rose-300{--to:#fda4af}
+.bg-rose-300\/20{background-color:#fda4af33}
+.bg-rose-300\/30{background-color:#fda4af4c}
+.bg-rose-300\/40{background-color:#fda4af66}
+.bg-rose-300\/50{background-color:#fda4af7f}
+.bg-rose-300\/60{background-color:#fda4af99}
+.bg-rose-300\/90{background-color:#fda4afe5}
+.bg-rose-300\/95{background-color:#fda4aff2}
+.bg-rose-400{background-color:#fb7185}
+.text-rose-400{color:#fb7185}
+.border-rose-400{border-color:#fb7185}
+.from-rose-400{--from:#fb7185}
+.via-rose-400{--via:#fb7185}
+.to-rose-400{--to:#fb7185}
+.bg-rose-400\/20{background-color:#fb718533}
+.bg-rose-400\/30{background-color:#fb71854c}
+.bg-rose-400\/40{background-color:#fb718566}
+.bg-rose-400\/50{background-color:#fb71857f}
+.bg-rose-400\/60{background-color:#fb718599}
+.bg-rose-400\/90{background-color:#fb7185e5}
+.bg-rose-400\/95{background-color:#fb7185f2}
+.bg-rose-500{background-color:#f43f5e}
+.text-rose-500{color:#f43f5e}
+.border-rose-500{border-color:#f43f5e}
+.from-rose-500{--from:#f43f5e}
+.via-rose-500{--via:#f43f5e}
+.to-rose-500{--to:#f43f5e}
+.bg-rose-500\/20{background-color:#f43f5e33}
+.bg-rose-500\/30{background-color:#f43f5e4c}
+.bg-rose-500\/40{background-color:#f43f5e66}
+.bg-rose-500\/50{background-color:#f43f5e7f}
+.bg-rose-500\/60{background-color:#f43f5e99}
+.bg-rose-500\/90{background-color:#f43f5ee5}
+.bg-rose-500\/95{background-color:#f43f5ef2}
+.bg-rose-600{background-color:#e11d48}
+.text-rose-600{color:#e11d48}
+.border-rose-600{border-color:#e11d48}
+.from-rose-600{--from:#e11d48}
+.via-rose-600{--via:#e11d48}
+.to-rose-600{--to:#e11d48}
+.bg-rose-600\/20{background-color:#e11d4833}
+.bg-rose-600\/30{background-color:#e11d484c}
+.bg-rose-600\/40{background-color:#e11d4866}
+.bg-rose-600\/50{background-color:#e11d487f}
+.bg-rose-600\/60{background-color:#e11d4899}
+.bg-rose-600\/90{background-color:#e11d48e5}
+.bg-rose-600\/95{background-color:#e11d48f2}
+.bg-rose-700{background-color:#be123c}
+.text-rose-700{color:#be123c}
+.border-rose-700{border-color:#be123c}
+.from-rose-700{--from:#be123c}
+.via-rose-700{--via:#be123c}
+.to-rose-700{--to:#be123c}
+.bg-rose-700\/20{background-color:#be123c33}
+.bg-rose-700\/30{background-color:#be123c4c}
+.bg-rose-700\/40{background-color:#be123c66}
+.bg-rose-700\/50{background-color:#be123c7f}
+.bg-rose-700\/60{background-color:#be123c99}
+.bg-rose-700\/90{background-color:#be123ce5}
+.bg-rose-700\/95{background-color:#be123cf2}
+.bg-rose-800{background-color:#9f1239}
+.text-rose-800{color:#9f1239}
+.border-rose-800{border-color:#9f1239}
+.from-rose-800{--from:#9f1239}
+.via-rose-800{--via:#9f1239}
+.to-rose-800{--to:#9f1239}
+.bg-rose-800\/20{background-color:#9f123933}
+.bg-rose-800\/30{background-color:#9f12394c}
+.bg-rose-800\/40{background-color:#9f123966}
+.bg-rose-800\/50{background-color:#9f12397f}
+.bg-rose-800\/60{background-color:#9f123999}
+.bg-rose-800\/90{background-color:#9f1239e5}
+.bg-rose-800\/95{background-color:#9f1239f2}
+.bg-rose-900{background-color:#881337}
+.text-rose-900{color:#881337}
+.border-rose-900{border-color:#881337}
+.from-rose-900{--from:#881337}
+.via-rose-900{--via:#881337}
+.to-rose-900{--to:#881337}
+.bg-rose-900\/20{background-color:#88133733}
+.bg-rose-900\/30{background-color:#8813374c}
+.bg-rose-900\/40{background-color:#88133766}
+.bg-rose-900\/50{background-color:#8813377f}
+.bg-rose-900\/60{background-color:#88133799}
+.bg-rose-900\/90{background-color:#881337e5}
+.bg-rose-900\/95{background-color:#881337f2}
+.bg-rose-950{background-color:#4c0519}
+.text-rose-950{color:#4c0519}
+.border-rose-950{border-color:#4c0519}
+.from-rose-950{--from:#4c0519}
+.via-rose-950{--via:#4c0519}
+.to-rose-950{--to:#4c0519}
+.bg-rose-950\/20{background-color:#4c051933}
+.bg-rose-950\/30{background-color:#4c05194c}
+.bg-rose-950\/40{background-color:#4c051966}
+.bg-rose-950\/50{background-color:#4c05197f}
+.bg-rose-950\/60{background-color:#4c051999}
+.bg-rose-950\/90{background-color:#4c0519e5}
+.bg-rose-950\/95{background-color:#4c0519f2}
+.bg-blue-50{background-color:#eff6ff}
+.text-blue-50{color:#eff6ff}
+.border-blue-50{border-color:#eff6ff}
+.from-blue-50{--from:#eff6ff}
+.via-blue-50{--via:#eff6ff}
+.to-blue-50{--to:#eff6ff}
+.bg-blue-50\/20{background-color:#eff6ff33}
+.bg-blue-50\/30{background-color:#eff6ff4c}
+.bg-blue-50\/40{background-color:#eff6ff66}
+.bg-blue-50\/50{background-color:#eff6ff7f}
+.bg-blue-50\/60{background-color:#eff6ff99}
+.bg-blue-50\/90{background-color:#eff6ffe5}
+.bg-blue-50\/95{background-color:#eff6fff2}
+.bg-blue-100{background-color:#dbeafe}
+.text-blue-100{color:#dbeafe}
+.border-blue-100{border-color:#dbeafe}
+.from-blue-100{--from:#dbeafe}
+.via-blue-100{--via:#dbeafe}
+.to-blue-100{--to:#dbeafe}
+.bg-blue-100\/20{background-color:#dbeafe33}
+.bg-blue-100\/30{background-color:#dbeafe4c}
+.bg-blue-100\/40{background-color:#dbeafe66}
+.bg-blue-100\/50{background-color:#dbeafe7f}
+.bg-blue-100\/60{background-color:#dbeafe99}
+.bg-blue-100\/90{background-color:#dbeafee5}
+.bg-blue-100\/95{background-color:#dbeafef2}
+.bg-blue-200{background-color:#bfdbfe}
+.text-blue-200{color:#bfdbfe}
+.border-blue-200{border-color:#bfdbfe}
+.from-blue-200{--from:#bfdbfe}
+.via-blue-200{--via:#bfdbfe}
+.to-blue-200{--to:#bfdbfe}
+.bg-blue-200\/20{background-color:#bfdbfe33}
+.bg-blue-200\/30{background-color:#bfdbfe4c}
+.bg-blue-200\/40{background-color:#bfdbfe66}
+.bg-blue-200\/50{background-color:#bfdbfe7f}
+.bg-blue-200\/60{background-color:#bfdbfe99}
+.bg-blue-200\/90{background-color:#bfdbfee5}
+.bg-blue-200\/95{background-color:#bfdbfef2}
+.bg-blue-300{background-color:#93c5fd}
+.text-blue-300{color:#93c5fd}
+.border-blue-300{border-color:#93c5fd}
+.from-blue-300{--from:#93c5fd}
+.via-blue-300{--via:#93c5fd}
+.to-blue-300{--to:#93c5fd}
+.bg-blue-300\/20{background-color:#93c5fd33}
+.bg-blue-300\/30{background-color:#93c5fd4c}
+.bg-blue-300\/40{background-color:#93c5fd66}
+.bg-blue-300\/50{background-color:#93c5fd7f}
+.bg-blue-300\/60{background-color:#93c5fd99}
+.bg-blue-300\/90{background-color:#93c5fde5}
+.bg-blue-300\/95{background-color:#93c5fdf2}
+.bg-blue-400{background-color:#60a5fa}
+.text-blue-400{color:#60a5fa}
+.border-blue-400{border-color:#60a5fa}
+.from-blue-400{--from:#60a5fa}
+.via-blue-400{--via:#60a5fa}
+.to-blue-400{--to:#60a5fa}
+.bg-blue-400\/20{background-color:#60a5fa33}
+.bg-blue-400\/30{background-color:#60a5fa4c}
+.bg-blue-400\/40{background-color:#60a5fa66}
+.bg-blue-400\/50{background-color:#60a5fa7f}
+.bg-blue-400\/60{background-color:#60a5fa99}
+.bg-blue-400\/90{background-color:#60a5fae5}
+.bg-blue-400\/95{background-color:#60a5faf2}
+.bg-blue-500{background-color:#3b82f6}
+.text-blue-500{color:#3b82f6}
+.border-blue-500{border-color:#3b82f6}
+.from-blue-500{--from:#3b82f6}
+.via-blue-500{--via:#3b82f6}
+.to-blue-500{--to:#3b82f6}
+.bg-blue-500\/20{background-color:#3b82f633}
+.bg-blue-500\/30{background-color:#3b82f64c}
+.bg-blue-500\/40{background-color:#3b82f666}
+.bg-blue-500\/50{background-color:#3b82f67f}
+.bg-blue-500\/60{background-color:#3b82f699}
+.bg-blue-500\/90{background-color:#3b82f6e5}
+.bg-blue-500\/95{background-color:#3b82f6f2}
+.bg-blue-600{background-color:#2563eb}
+.text-blue-600{color:#2563eb}
+.border-blue-600{border-color:#2563eb}
+.from-blue-600{--from:#2563eb}
+.via-blue-600{--via:#2563eb}
+.to-blue-600{--to:#2563eb}
+.bg-blue-600\/20{background-color:#2563eb33}
+.bg-blue-600\/30{background-color:#2563eb4c}
+.bg-blue-600\/40{background-color:#2563eb66}
+.bg-blue-600\/50{background-color:#2563eb7f}
+.bg-blue-600\/60{background-color:#2563eb99}
+.bg-blue-600\/90{background-color:#2563ebe5}
+.bg-blue-600\/95{background-color:#2563ebf2}
+.bg-blue-700{background-color:#1d4ed8}
+.text-blue-700{color:#1d4ed8}
+.border-blue-700{border-color:#1d4ed8}
+.from-blue-700{--from:#1d4ed8}
+.via-blue-700{--via:#1d4ed8}
+.to-blue-700{--to:#1d4ed8}
+.bg-blue-700\/20{background-color:#1d4ed833}
+.bg-blue-700\/30{background-color:#1d4ed84c}
+.bg-blue-700\/40{background-color:#1d4ed866}
+.bg-blue-700\/50{background-color:#1d4ed87f}
+.bg-blue-700\/60{background-color:#1d4ed899}
+.bg-blue-700\/90{background-color:#1d4ed8e5}
+.bg-blue-700\/95{background-color:#1d4ed8f2}
+.bg-blue-800{background-color:#1e40af}
+.text-blue-800{color:#1e40af}
+.border-blue-800{border-color:#1e40af}
+.from-blue-800{--from:#1e40af}
+.via-blue-800{--via:#1e40af}
+.to-blue-800{--to:#1e40af}
+.bg-blue-800\/20{background-color:#1e40af33}
+.bg-blue-800\/30{background-color:#1e40af4c}
+.bg-blue-800\/40{background-color:#1e40af66}
+.bg-blue-800\/50{background-color:#1e40af7f}
+.bg-blue-800\/60{background-color:#1e40af99}
+.bg-blue-800\/90{background-color:#1e40afe5}
+.bg-blue-800\/95{background-color:#1e40aff2}
+.bg-blue-900{background-color:#1e3a8a}
+.text-blue-900{color:#1e3a8a}
+.border-blue-900{border-color:#1e3a8a}
+.from-blue-900{--from:#1e3a8a}
+.via-blue-900{--via:#1e3a8a}
+.to-blue-900{--to:#1e3a8a}
+.bg-blue-900\/20{background-color:#1e3a8a33}
+.bg-blue-900\/30{background-color:#1e3a8a4c}
+.bg-blue-900\/40{background-color:#1e3a8a66}
+.bg-blue-900\/50{background-color:#1e3a8a7f}
+.bg-blue-900\/60{background-color:#1e3a8a99}
+.bg-blue-900\/90{background-color:#1e3a8ae5}
+.bg-blue-900\/95{background-color:#1e3a8af2}
+.bg-blue-950{background-color:#172554}
+.text-blue-950{color:#172554}
+.border-blue-950{border-color:#172554}
+.from-blue-950{--from:#172554}
+.via-blue-950{--via:#172554}
+.to-blue-950{--to:#172554}
+.bg-blue-950\/20{background-color:#17255433}
+.bg-blue-950\/30{background-color:#1725544c}
+.bg-blue-950\/40{background-color:#17255466}
+.bg-blue-950\/50{background-color:#1725547f}
+.bg-blue-950\/60{background-color:#17255499}
+.bg-blue-950\/90{background-color:#172554e5}
+.bg-blue-950\/95{background-color:#172554f2}
+.bg-indigo-50{background-color:#eef2ff}
+.text-indigo-50{color:#eef2ff}
+.border-indigo-50{border-color:#eef2ff}
+.from-indigo-50{--from:#eef2ff}
+.via-indigo-50{--via:#eef2ff}
+.to-indigo-50{--to:#eef2ff}
+.bg-indigo-50\/20{background-color:#eef2ff33}
+.bg-indigo-50\/30{background-color:#eef2ff4c}
+.bg-indigo-50\/40{background-color:#eef2ff66}
+.bg-indigo-50\/50{background-color:#eef2ff7f}
+.bg-indigo-50\/60{background-color:#eef2ff99}
+.bg-indigo-50\/90{background-color:#eef2ffe5}
+.bg-indigo-50\/95{background-color:#eef2fff2}
+.bg-indigo-100{background-color:#e0e7ff}
+.text-indigo-100{color:#e0e7ff}
+.border-indigo-100{border-color:#e0e7ff}
+.from-indigo-100{--from:#e0e7ff}
+.via-indigo-100{--via:#e0e7ff}
+.to-indigo-100{--to:#e0e7ff}
+.bg-indigo-100\/20{background-color:#e0e7ff33}
+.bg-indigo-100\/30{background-color:#e0e7ff4c}
+.bg-indigo-100\/40{background-color:#e0e7ff66}
+.bg-indigo-100\/50{background-color:#e0e7ff7f}
+.bg-indigo-100\/60{background-color:#e0e7ff99}
+.bg-indigo-100\/90{background-color:#e0e7ffe5}
+.bg-indigo-100\/95{background-color:#e0e7fff2}
+.bg-indigo-200{background-color:#c7d2fe}
+.text-indigo-200{color:#c7d2fe}
+.border-indigo-200{border-color:#c7d2fe}
+.from-indigo-200{--from:#c7d2fe}
+.via-indigo-200{--via:#c7d2fe}
+.to-indigo-200{--to:#c7d2fe}
+.bg-indigo-200\/20{background-color:#c7d2fe33}
+.bg-indigo-200\/30{background-color:#c7d2fe4c}
+.bg-indigo-200\/40{background-color:#c7d2fe66}
+.bg-indigo-200\/50{background-color:#c7d2fe7f}
+.bg-indigo-200\/60{background-color:#c7d2fe99}
+.bg-indigo-200\/90{background-color:#c7d2fee5}
+.bg-indigo-200\/95{background-color:#c7d2fef2}
+.bg-indigo-300{background-color:#a5b4fc}
+.text-indigo-300{color:#a5b4fc}
+.border-indigo-300{border-color:#a5b4fc}
+.from-indigo-300{--from:#a5b4fc}
+.via-indigo-300{--via:#a5b4fc}
+.to-indigo-300{--to:#a5b4fc}
+.bg-indigo-300\/20{background-color:#a5b4fc33}
+.bg-indigo-300\/30{background-color:#a5b4fc4c}
+.bg-indigo-300\/40{background-color:#a5b4fc66}
+.bg-indigo-300\/50{background-color:#a5b4fc7f}
+.bg-indigo-300\/60{background-color:#a5b4fc99}
+.bg-indigo-300\/90{background-color:#a5b4fce5}
+.bg-indigo-300\/95{background-color:#a5b4fcf2}
+.bg-indigo-400{background-color:#818cf8}
+.text-indigo-400{color:#818cf8}
+.border-indigo-400{border-color:#818cf8}
+.from-indigo-400{--from:#818cf8}
+.via-indigo-400{--via:#818cf8}
+.to-indigo-400{--to:#818cf8}
+.bg-indigo-400\/20{background-color:#818cf833}
+.bg-indigo-400\/30{background-color:#818cf84c}
+.bg-indigo-400\/40{background-color:#818cf866}
+.bg-indigo-400\/50{background-color:#818cf87f}
+.bg-indigo-400\/60{background-color:#818cf899}
+.bg-indigo-400\/90{background-color:#818cf8e5}
+.bg-indigo-400\/95{background-color:#818cf8f2}
+.bg-indigo-500{background-color:#6366f1}
+.text-indigo-500{color:#6366f1}
+.border-indigo-500{border-color:#6366f1}
+.from-indigo-500{--from:#6366f1}
+.via-indigo-500{--via:#6366f1}
+.to-indigo-500{--to:#6366f1}
+.bg-indigo-500\/20{background-color:#6366f133}
+.bg-indigo-500\/30{background-color:#6366f14c}
+.bg-indigo-500\/40{background-color:#6366f166}
+.bg-indigo-500\/50{background-color:#6366f17f}
+.bg-indigo-500\/60{background-color:#6366f199}
+.bg-indigo-500\/90{background-color:#6366f1e5}
+.bg-indigo-500\/95{background-color:#6366f1f2}
+.bg-indigo-600{background-color:#4f46e5}
+.text-indigo-600{color:#4f46e5}
+.border-indigo-600{border-color:#4f46e5}
+.from-indigo-600{--from:#4f46e5}
+.via-indigo-600{--via:#4f46e5}
+.to-indigo-600{--to:#4f46e5}
+.bg-indigo-600\/20{background-color:#4f46e533}
+.bg-indigo-600\/30{background-color:#4f46e54c}
+.bg-indigo-600\/40{background-color:#4f46e566}
+.bg-indigo-600\/50{background-color:#4f46e57f}
+.bg-indigo-600\/60{background-color:#4f46e599}
+.bg-indigo-600\/90{background-color:#4f46e5e5}
+.bg-indigo-600\/95{background-color:#4f46e5f2}
+.bg-indigo-700{background-color:#4338ca}
+.text-indigo-700{color:#4338ca}
+.border-indigo-700{border-color:#4338ca}
+.from-indigo-700{--from:#4338ca}
+.via-indigo-700{--via:#4338ca}
+.to-indigo-700{--to:#4338ca}
+.bg-indigo-700\/20{background-color:#4338ca33}
+.bg-indigo-700\/30{background-color:#4338ca4c}
+.bg-indigo-700\/40{background-color:#4338ca66}
+.bg-indigo-700\/50{background-color:#4338ca7f}
+.bg-indigo-700\/60{background-color:#4338ca99}
+.bg-indigo-700\/90{background-color:#4338cae5}
+.bg-indigo-700\/95{background-color:#4338caf2}
+.bg-indigo-800{background-color:#3730a3}
+.text-indigo-800{color:#3730a3}
+.border-indigo-800{border-color:#3730a3}
+.from-indigo-800{--from:#3730a3}
+.via-indigo-800{--via:#3730a3}
+.to-indigo-800{--to:#3730a3}
+.bg-indigo-800\/20{background-color:#3730a333}
+.bg-indigo-800\/30{background-color:#3730a34c}
+.bg-indigo-800\/40{background-color:#3730a366}
+.bg-indigo-800\/50{background-color:#3730a37f}
+.bg-indigo-800\/60{background-color:#3730a399}
+.bg-indigo-800\/90{background-color:#3730a3e5}
+.bg-indigo-800\/95{background-color:#3730a3f2}
+.bg-indigo-900{background-color:#312e81}
+.text-indigo-900{color:#312e81}
+.border-indigo-900{border-color:#312e81}
+.from-indigo-900{--from:#312e81}
+.via-indigo-900{--via:#312e81}
+.to-indigo-900{--to:#312e81}
+.bg-indigo-900\/20{background-color:#312e8133}
+.bg-indigo-900\/30{background-color:#312e814c}
+.bg-indigo-900\/40{background-color:#312e8166}
+.bg-indigo-900\/50{background-color:#312e817f}
+.bg-indigo-900\/60{background-color:#312e8199}
+.bg-indigo-900\/90{background-color:#312e81e5}
+.bg-indigo-900\/95{background-color:#312e81f2}
+.bg-indigo-950{background-color:#1e1b4b}
+.text-indigo-950{color:#1e1b4b}
+.border-indigo-950{border-color:#1e1b4b}
+.from-indigo-950{--from:#1e1b4b}
+.via-indigo-950{--via:#1e1b4b}
+.to-indigo-950{--to:#1e1b4b}
+.bg-indigo-950\/20{background-color:#1e1b4b33}
+.bg-indigo-950\/30{background-color:#1e1b4b4c}
+.bg-indigo-950\/40{background-color:#1e1b4b66}
+.bg-indigo-950\/50{background-color:#1e1b4b7f}
+.bg-indigo-950\/60{background-color:#1e1b4b99}
+.bg-indigo-950\/90{background-color:#1e1b4be5}
+.bg-indigo-950\/95{background-color:#1e1b4bf2}
+.bg-cyan-50{background-color:#ecfeff}
+.text-cyan-50{color:#ecfeff}
+.border-cyan-50{border-color:#ecfeff}
+.from-cyan-50{--from:#ecfeff}
+.via-cyan-50{--via:#ecfeff}
+.to-cyan-50{--to:#ecfeff}
+.bg-cyan-50\/20{background-color:#ecfeff33}
+.bg-cyan-50\/30{background-color:#ecfeff4c}
+.bg-cyan-50\/40{background-color:#ecfeff66}
+.bg-cyan-50\/50{background-color:#ecfeff7f}
+.bg-cyan-50\/60{background-color:#ecfeff99}
+.bg-cyan-50\/90{background-color:#ecfeffe5}
+.bg-cyan-50\/95{background-color:#ecfefff2}
+.bg-cyan-100{background-color:#cffafe}
+.text-cyan-100{color:#cffafe}
+.border-cyan-100{border-color:#cffafe}
+.from-cyan-100{--from:#cffafe}
+.via-cyan-100{--via:#cffafe}
+.to-cyan-100{--to:#cffafe}
+.bg-cyan-100\/20{background-color:#cffafe33}
+.bg-cyan-100\/30{background-color:#cffafe4c}
+.bg-cyan-100\/40{background-color:#cffafe66}
+.bg-cyan-100\/50{background-color:#cffafe7f}
+.bg-cyan-100\/60{background-color:#cffafe99}
+.bg-cyan-100\/90{background-color:#cffafee5}
+.bg-cyan-100\/95{background-color:#cffafef2}
+.bg-cyan-200{background-color:#a5f3fc}
+.text-cyan-200{color:#a5f3fc}
+.border-cyan-200{border-color:#a5f3fc}
+.from-cyan-200{--from:#a5f3fc}
+.via-cyan-200{--via:#a5f3fc}
+.to-cyan-200{--to:#a5f3fc}
+.bg-cyan-200\/20{background-color:#a5f3fc33}
+.bg-cyan-200\/30{background-color:#a5f3fc4c}
+.bg-cyan-200\/40{background-color:#a5f3fc66}
+.bg-cyan-200\/50{background-color:#a5f3fc7f}
+.bg-cyan-200\/60{background-color:#a5f3fc99}
+.bg-cyan-200\/90{background-color:#a5f3fce5}
+.bg-cyan-200\/95{background-color:#a5f3fcf2}
+.bg-cyan-300{background-color:#67e8f9}
+.text-cyan-300{color:#67e8f9}
+.border-cyan-300{border-color:#67e8f9}
+.from-cyan-300{--from:#67e8f9}
+.via-cyan-300{--via:#67e8f9}
+.to-cyan-300{--to:#67e8f9}
+.bg-cyan-300\/20{background-color:#67e8f933}
+.bg-cyan-300\/30{background-color:#67e8f94c}
+.bg-cyan-300\/40{background-color:#67e8f966}
+.bg-cyan-300\/50{background-color:#67e8f97f}
+.bg-cyan-300\/60{background-color:#67e8f999}
+.bg-cyan-300\/90{background-color:#67e8f9e5}
+.bg-cyan-300\/95{background-color:#67e8f9f2}
+.bg-cyan-400{background-color:#22d3ee}
+.text-cyan-400{color:#22d3ee}
+.border-cyan-400{border-color:#22d3ee}
+.from-cyan-400{--from:#22d3ee}
+.via-cyan-400{--via:#22d3ee}
+.to-cyan-400{--to:#22d3ee}
+.bg-cyan-400\/20{background-color:#22d3ee33}
+.bg-cyan-400\/30{background-color:#22d3ee4c}
+.bg-cyan-400\/40{background-color:#22d3ee66}
+.bg-cyan-400\/50{background-color:#22d3ee7f}
+.bg-cyan-400\/60{background-color:#22d3ee99}
+.bg-cyan-400\/90{background-color:#22d3eee5}
+.bg-cyan-400\/95{background-color:#22d3eef2}
+.bg-cyan-500{background-color:#06b6d4}
+.text-cyan-500{color:#06b6d4}
+.border-cyan-500{border-color:#06b6d4}
+.from-cyan-500{--from:#06b6d4}
+.via-cyan-500{--via:#06b6d4}
+.to-cyan-500{--to:#06b6d4}
+.bg-cyan-500\/20{background-color:#06b6d433}
+.bg-cyan-500\/30{background-color:#06b6d44c}
+.bg-cyan-500\/40{background-color:#06b6d466}
+.bg-cyan-500\/50{background-color:#06b6d47f}
+.bg-cyan-500\/60{background-color:#06b6d499}
+.bg-cyan-500\/90{background-color:#06b6d4e5}
+.bg-cyan-500\/95{background-color:#06b6d4f2}
+.bg-cyan-600{background-color:#0891b2}
+.text-cyan-600{color:#0891b2}
+.border-cyan-600{border-color:#0891b2}
+.from-cyan-600{--from:#0891b2}
+.via-cyan-600{--via:#0891b2}
+.to-cyan-600{--to:#0891b2}
+.bg-cyan-600\/20{background-color:#0891b233}
+.bg-cyan-600\/30{background-color:#0891b24c}
+.bg-cyan-600\/40{background-color:#0891b266}
+.bg-cyan-600\/50{background-color:#0891b27f}
+.bg-cyan-600\/60{background-color:#0891b299}
+.bg-cyan-600\/90{background-color:#0891b2e5}
+.bg-cyan-600\/95{background-color:#0891b2f2}
+.bg-cyan-700{background-color:#0e7490}
+.text-cyan-700{color:#0e7490}
+.border-cyan-700{border-color:#0e7490}
+.from-cyan-700{--from:#0e7490}
+.via-cyan-700{--via:#0e7490}
+.to-cyan-700{--to:#0e7490}
+.bg-cyan-700\/20{background-color:#0e749033}
+.bg-cyan-700\/30{background-color:#0e74904c}
+.bg-cyan-700\/40{background-color:#0e749066}
+.bg-cyan-700\/50{background-color:#0e74907f}
+.bg-cyan-700\/60{background-color:#0e749099}
+.bg-cyan-700\/90{background-color:#0e7490e5}
+.bg-cyan-700\/95{background-color:#0e7490f2}
+.bg-cyan-800{background-color:#155e75}
+.text-cyan-800{color:#155e75}
+.border-cyan-800{border-color:#155e75}
+.from-cyan-800{--from:#155e75}
+.via-cyan-800{--via:#155e75}
+.to-cyan-800{--to:#155e75}
+.bg-cyan-800\/20{background-color:#155e7533}
+.bg-cyan-800\/30{background-color:#155e754c}
+.bg-cyan-800\/40{background-color:#155e7566}
+.bg-cyan-800\/50{background-color:#155e757f}
+.bg-cyan-800\/60{background-color:#155e7599}
+.bg-cyan-800\/90{background-color:#155e75e5}
+.bg-cyan-800\/95{background-color:#155e75f2}
+.bg-cyan-900{background-color:#164e63}
+.text-cyan-900{color:#164e63}
+.border-cyan-900{border-color:#164e63}
+.from-cyan-900{--from:#164e63}
+.via-cyan-900{--via:#164e63}
+.to-cyan-900{--to:#164e63}
+.bg-cyan-900\/20{background-color:#164e6333}
+.bg-cyan-900\/30{background-color:#164e634c}
+.bg-cyan-900\/40{background-color:#164e6366}
+.bg-cyan-900\/50{background-color:#164e637f}
+.bg-cyan-900\/60{background-color:#164e6399}
+.bg-cyan-900\/90{background-color:#164e63e5}
+.bg-cyan-900\/95{background-color:#164e63f2}
+.bg-cyan-950{background-color:#083344}
+.text-cyan-950{color:#083344}
+.border-cyan-950{border-color:#083344}
+.from-cyan-950{--from:#083344}
+.via-cyan-950{--via:#083344}
+.to-cyan-950{--to:#083344}
+.bg-cyan-950\/20{background-color:#08334433}
+.bg-cyan-950\/30{background-color:#0833444c}
+.bg-cyan-950\/40{background-color:#08334466}
+.bg-cyan-950\/50{background-color:#0833447f}
+.bg-cyan-950\/60{background-color:#08334499}
+.bg-cyan-950\/90{background-color:#083344e5}
+.bg-cyan-950\/95{background-color:#083344f2}
+.bg-sky-50{background-color:#f0f9ff}
+.text-sky-50{color:#f0f9ff}
+.border-sky-50{border-color:#f0f9ff}
+.from-sky-50{--from:#f0f9ff}
+.via-sky-50{--via:#f0f9ff}
+.to-sky-50{--to:#f0f9ff}
+.bg-sky-50\/20{background-color:#f0f9ff33}
+.bg-sky-50\/30{background-color:#f0f9ff4c}
+.bg-sky-50\/40{background-color:#f0f9ff66}
+.bg-sky-50\/50{background-color:#f0f9ff7f}
+.bg-sky-50\/60{background-color:#f0f9ff99}
+.bg-sky-50\/90{background-color:#f0f9ffe5}
+.bg-sky-50\/95{background-color:#f0f9fff2}
+.bg-sky-100{background-color:#e0f2fe}
+.text-sky-100{color:#e0f2fe}
+.border-sky-100{border-color:#e0f2fe}
+.from-sky-100{--from:#e0f2fe}
+.via-sky-100{--via:#e0f2fe}
+.to-sky-100{--to:#e0f2fe}
+.bg-sky-100\/20{background-color:#e0f2fe33}
+.bg-sky-100\/30{background-color:#e0f2fe4c}
+.bg-sky-100\/40{background-color:#e0f2fe66}
+.bg-sky-100\/50{background-color:#e0f2fe7f}
+.bg-sky-100\/60{background-color:#e0f2fe99}
+.bg-sky-100\/90{background-color:#e0f2fee5}
+.bg-sky-100\/95{background-color:#e0f2fef2}
+.bg-sky-200{background-color:#bae6fd}
+.text-sky-200{color:#bae6fd}
+.border-sky-200{border-color:#bae6fd}
+.from-sky-200{--from:#bae6fd}
+.via-sky-200{--via:#bae6fd}
+.to-sky-200{--to:#bae6fd}
+.bg-sky-200\/20{background-color:#bae6fd33}
+.bg-sky-200\/30{background-color:#bae6fd4c}
+.bg-sky-200\/40{background-color:#bae6fd66}
+.bg-sky-200\/50{background-color:#bae6fd7f}
+.bg-sky-200\/60{background-color:#bae6fd99}
+.bg-sky-200\/90{background-color:#bae6fde5}
+.bg-sky-200\/95{background-color:#bae6fdf2}
+.bg-sky-300{background-color:#7dd3fc}
+.text-sky-300{color:#7dd3fc}
+.border-sky-300{border-color:#7dd3fc}
+.from-sky-300{--from:#7dd3fc}
+.via-sky-300{--via:#7dd3fc}
+.to-sky-300{--to:#7dd3fc}
+.bg-sky-300\/20{background-color:#7dd3fc33}
+.bg-sky-300\/30{background-color:#7dd3fc4c}
+.bg-sky-300\/40{background-color:#7dd3fc66}
+.bg-sky-300\/50{background-color:#7dd3fc7f}
+.bg-sky-300\/60{background-color:#7dd3fc99}
+.bg-sky-300\/90{background-color:#7dd3fce5}
+.bg-sky-300\/95{background-color:#7dd3fcf2}
+.bg-sky-400{background-color:#38bdf8}
+.text-sky-400{color:#38bdf8}
+.border-sky-400{border-color:#38bdf8}
+.from-sky-400{--from:#38bdf8}
+.via-sky-400{--via:#38bdf8}
+.to-sky-400{--to:#38bdf8}
+.bg-sky-400\/20{background-color:#38bdf833}
+.bg-sky-400\/30{background-color:#38bdf84c}
+.bg-sky-400\/40{background-color:#38bdf866}
+.bg-sky-400\/50{background-color:#38bdf87f}
+.bg-sky-400\/60{background-color:#38bdf899}
+.bg-sky-400\/90{background-color:#38bdf8e5}
+.bg-sky-400\/95{background-color:#38bdf8f2}
+.bg-sky-500{background-color:#0ea5e9}
+.text-sky-500{color:#0ea5e9}
+.border-sky-500{border-color:#0ea5e9}
+.from-sky-500{--from:#0ea5e9}
+.via-sky-500{--via:#0ea5e9}
+.to-sky-500{--to:#0ea5e9}
+.bg-sky-500\/20{background-color:#0ea5e933}
+.bg-sky-500\/30{background-color:#0ea5e94c}
+.bg-sky-500\/40{background-color:#0ea5e966}
+.bg-sky-500\/50{background-color:#0ea5e97f}
+.bg-sky-500\/60{background-color:#0ea5e999}
+.bg-sky-500\/90{background-color:#0ea5e9e5}
+.bg-sky-500\/95{background-color:#0ea5e9f2}
+.bg-sky-600{background-color:#0284c7}
+.text-sky-600{color:#0284c7}
+.border-sky-600{border-color:#0284c7}
+.from-sky-600{--from:#0284c7}
+.via-sky-600{--via:#0284c7}
+.to-sky-600{--to:#0284c7}
+.bg-sky-600\/20{background-color:#0284c733}
+.bg-sky-600\/30{background-color:#0284c74c}
+.bg-sky-600\/40{background-color:#0284c766}
+.bg-sky-600\/50{background-color:#0284c77f}
+.bg-sky-600\/60{background-color:#0284c799}
+.bg-sky-600\/90{background-color:#0284c7e5}
+.bg-sky-600\/95{background-color:#0284c7f2}
+.bg-sky-700{background-color:#0369a1}
+.text-sky-700{color:#0369a1}
+.border-sky-700{border-color:#0369a1}
+.from-sky-700{--from:#0369a1}
+.via-sky-700{--via:#0369a1}
+.to-sky-700{--to:#0369a1}
+.bg-sky-700\/20{background-color:#0369a133}
+.bg-sky-700\/30{background-color:#0369a14c}
+.bg-sky-700\/40{background-color:#0369a166}
+.bg-sky-700\/50{background-color:#0369a17f}
+.bg-sky-700\/60{background-color:#0369a199}
+.bg-sky-700\/90{background-color:#0369a1e5}
+.bg-sky-700\/95{background-color:#0369a1f2}
+.bg-sky-800{background-color:#075985}
+.text-sky-800{color:#075985}
+.border-sky-800{border-color:#075985}
+.from-sky-800{--from:#075985}
+.via-sky-800{--via:#075985}
+.to-sky-800{--to:#075985}
+.bg-sky-800\/20{background-color:#07598533}
+.bg-sky-800\/30{background-color:#0759854c}
+.bg-sky-800\/40{background-color:#07598566}
+.bg-sky-800\/50{background-color:#0759857f}
+.bg-sky-800\/60{background-color:#07598599}
+.bg-sky-800\/90{background-color:#075985e5}
+.bg-sky-800\/95{background-color:#075985f2}
+.bg-sky-900{background-color:#0c4a6e}
+.text-sky-900{color:#0c4a6e}
+.border-sky-900{border-color:#0c4a6e}
+.from-sky-900{--from:#0c4a6e}
+.via-sky-900{--via:#0c4a6e}
+.to-sky-900{--to:#0c4a6e}
+.bg-sky-900\/20{background-color:#0c4a6e33}
+.bg-sky-900\/30{background-color:#0c4a6e4c}
+.bg-sky-900\/40{background-color:#0c4a6e66}
+.bg-sky-900\/50{background-color:#0c4a6e7f}
+.bg-sky-900\/60{background-color:#0c4a6e99}
+.bg-sky-900\/90{background-color:#0c4a6ee5}
+.bg-sky-900\/95{background-color:#0c4a6ef2}
+.bg-sky-950{background-color:#082f49}
+.text-sky-950{color:#082f49}
+.border-sky-950{border-color:#082f49}
+.from-sky-950{--from:#082f49}
+.via-sky-950{--via:#082f49}
+.to-sky-950{--to:#082f49}
+.bg-sky-950\/20{background-color:#082f4933}
+.bg-sky-950\/30{background-color:#082f494c}
+.bg-sky-950\/40{background-color:#082f4966}
+.bg-sky-950\/50{background-color:#082f497f}
+.bg-sky-950\/60{background-color:#082f4999}
+.bg-sky-950\/90{background-color:#082f49e5}
+.bg-sky-950\/95{background-color:#082f49f2}
+.bg-fuchsia-50{background-color:#fdf4ff}
+.text-fuchsia-50{color:#fdf4ff}
+.border-fuchsia-50{border-color:#fdf4ff}
+.from-fuchsia-50{--from:#fdf4ff}
+.via-fuchsia-50{--via:#fdf4ff}
+.to-fuchsia-50{--to:#fdf4ff}
+.bg-fuchsia-50\/20{background-color:#fdf4ff33}
+.bg-fuchsia-50\/30{background-color:#fdf4ff4c}
+.bg-fuchsia-50\/40{background-color:#fdf4ff66}
+.bg-fuchsia-50\/50{background-color:#fdf4ff7f}
+.bg-fuchsia-50\/60{background-color:#fdf4ff99}
+.bg-fuchsia-50\/90{background-color:#fdf4ffe5}
+.bg-fuchsia-50\/95{background-color:#fdf4fff2}
+.bg-fuchsia-100{background-color:#fae8ff}
+.text-fuchsia-100{color:#fae8ff}
+.border-fuchsia-100{border-color:#fae8ff}
+.from-fuchsia-100{--from:#fae8ff}
+.via-fuchsia-100{--via:#fae8ff}
+.to-fuchsia-100{--to:#fae8ff}
+.bg-fuchsia-100\/20{background-color:#fae8ff33}
+.bg-fuchsia-100\/30{background-color:#fae8ff4c}
+.bg-fuchsia-100\/40{background-color:#fae8ff66}
+.bg-fuchsia-100\/50{background-color:#fae8ff7f}
+.bg-fuchsia-100\/60{background-color:#fae8ff99}
+.bg-fuchsia-100\/90{background-color:#fae8ffe5}
+.bg-fuchsia-100\/95{background-color:#fae8fff2}
+.bg-fuchsia-200{background-color:#f5d0fe}
+.text-fuchsia-200{color:#f5d0fe}
+.border-fuchsia-200{border-color:#f5d0fe}
+.from-fuchsia-200{--from:#f5d0fe}
+.via-fuchsia-200{--via:#f5d0fe}
+.to-fuchsia-200{--to:#f5d0fe}
+.bg-fuchsia-200\/20{background-color:#f5d0fe33}
+.bg-fuchsia-200\/30{background-color:#f5d0fe4c}
+.bg-fuchsia-200\/40{background-color:#f5d0fe66}
+.bg-fuchsia-200\/50{background-color:#f5d0fe7f}
+.bg-fuchsia-200\/60{background-color:#f5d0fe99}
+.bg-fuchsia-200\/90{background-color:#f5d0fee5}
+.bg-fuchsia-200\/95{background-color:#f5d0fef2}
+.bg-fuchsia-300{background-color:#f0abfc}
+.text-fuchsia-300{color:#f0abfc}
+.border-fuchsia-300{border-color:#f0abfc}
+.from-fuchsia-300{--from:#f0abfc}
+.via-fuchsia-300{--via:#f0abfc}
+.to-fuchsia-300{--to:#f0abfc}
+.bg-fuchsia-300\/20{background-color:#f0abfc33}
+.bg-fuchsia-300\/30{background-color:#f0abfc4c}
+.bg-fuchsia-300\/40{background-color:#f0abfc66}
+.bg-fuchsia-300\/50{background-color:#f0abfc7f}
+.bg-fuchsia-300\/60{background-color:#f0abfc99}
+.bg-fuchsia-300\/90{background-color:#f0abfce5}
+.bg-fuchsia-300\/95{background-color:#f0abfcf2}
+.bg-fuchsia-400{background-color:#e879f9}
+.text-fuchsia-400{color:#e879f9}
+.border-fuchsia-400{border-color:#e879f9}
+.from-fuchsia-400{--from:#e879f9}
+.via-fuchsia-400{--via:#e879f9}
+.to-fuchsia-400{--to:#e879f9}
+.bg-fuchsia-400\/20{background-color:#e879f933}
+.bg-fuchsia-400\/30{background-color:#e879f94c}
+.bg-fuchsia-400\/40{background-color:#e879f966}
+.bg-fuchsia-400\/50{background-color:#e879f97f}
+.bg-fuchsia-400\/60{background-color:#e879f999}
+.bg-fuchsia-400\/90{background-color:#e879f9e5}
+.bg-fuchsia-400\/95{background-color:#e879f9f2}
+.bg-fuchsia-500{background-color:#d946ef}
+.text-fuchsia-500{color:#d946ef}
+.border-fuchsia-500{border-color:#d946ef}
+.from-fuchsia-500{--from:#d946ef}
+.via-fuchsia-500{--via:#d946ef}
+.to-fuchsia-500{--to:#d946ef}
+.bg-fuchsia-500\/20{background-color:#d946ef33}
+.bg-fuchsia-500\/30{background-color:#d946ef4c}
+.bg-fuchsia-500\/40{background-color:#d946ef66}
+.bg-fuchsia-500\/50{background-color:#d946ef7f}
+.bg-fuchsia-500\/60{background-color:#d946ef99}
+.bg-fuchsia-500\/90{background-color:#d946efe5}
+.bg-fuchsia-500\/95{background-color:#d946eff2}
+.bg-fuchsia-600{background-color:#c026d3}
+.text-fuchsia-600{color:#c026d3}
+.border-fuchsia-600{border-color:#c026d3}
+.from-fuchsia-600{--from:#c026d3}
+.via-fuchsia-600{--via:#c026d3}
+.to-fuchsia-600{--to:#c026d3}
+.bg-fuchsia-600\/20{background-color:#c026d333}
+.bg-fuchsia-600\/30{background-color:#c026d34c}
+.bg-fuchsia-600\/40{background-color:#c026d366}
+.bg-fuchsia-600\/50{background-color:#c026d37f}
+.bg-fuchsia-600\/60{background-color:#c026d399}
+.bg-fuchsia-600\/90{background-color:#c026d3e5}
+.bg-fuchsia-600\/95{background-color:#c026d3f2}
+.bg-fuchsia-700{background-color:#a21caf}
+.text-fuchsia-700{color:#a21caf}
+.border-fuchsia-700{border-color:#a21caf}
+.from-fuchsia-700{--from:#a21caf}
+.via-fuchsia-700{--via:#a21caf}
+.to-fuchsia-700{--to:#a21caf}
+.bg-fuchsia-700\/20{background-color:#a21caf33}
+.bg-fuchsia-700\/30{background-color:#a21caf4c}
+.bg-fuchsia-700\/40{background-color:#a21caf66}
+.bg-fuchsia-700\/50{background-color:#a21caf7f}
+.bg-fuchsia-700\/60{background-color:#a21caf99}
+.bg-fuchsia-700\/90{background-color:#a21cafe5}
+.bg-fuchsia-700\/95{background-color:#a21caff2}
+.bg-fuchsia-800{background-color:#86198f}
+.text-fuchsia-800{color:#86198f}
+.border-fuchsia-800{border-color:#86198f}
+.from-fuchsia-800{--from:#86198f}
+.via-fuchsia-800{--via:#86198f}
+.to-fuchsia-800{--to:#86198f}
+.bg-fuchsia-800\/20{background-color:#86198f33}
+.bg-fuchsia-800\/30{background-color:#86198f4c}
+.bg-fuchsia-800\/40{background-color:#86198f66}
+.bg-fuchsia-800\/50{background-color:#86198f7f}
+.bg-fuchsia-800\/60{background-color:#86198f99}
+.bg-fuchsia-800\/90{background-color:#86198fe5}
+.bg-fuchsia-800\/95{background-color:#86198ff2}
+.bg-fuchsia-900{background-color:#701a75}
+.text-fuchsia-900{color:#701a75}
+.border-fuchsia-900{border-color:#701a75}
+.from-fuchsia-900{--from:#701a75}
+.via-fuchsia-900{--via:#701a75}
+.to-fuchsia-900{--to:#701a75}
+.bg-fuchsia-900\/20{background-color:#701a7533}
+.bg-fuchsia-900\/30{background-color:#701a754c}
+.bg-fuchsia-900\/40{background-color:#701a7566}
+.bg-fuchsia-900\/50{background-color:#701a757f}
+.bg-fuchsia-900\/60{background-color:#701a7599}
+.bg-fuchsia-900\/90{background-color:#701a75e5}
+.bg-fuchsia-900\/95{background-color:#701a75f2}
+.bg-fuchsia-950{background-color:#4a044e}
+.text-fuchsia-950{color:#4a044e}
+.border-fuchsia-950{border-color:#4a044e}
+.from-fuchsia-950{--from:#4a044e}
+.via-fuchsia-950{--via:#4a044e}
+.to-fuchsia-950{--to:#4a044e}
+.bg-fuchsia-950\/20{background-color:#4a044e33}
+.bg-fuchsia-950\/30{background-color:#4a044e4c}
+.bg-fuchsia-950\/40{background-color:#4a044e66}
+.bg-fuchsia-950\/50{background-color:#4a044e7f}
+.bg-fuchsia-950\/60{background-color:#4a044e99}
+.bg-fuchsia-950\/90{background-color:#4a044ee5}
+.bg-fuchsia-950\/95{background-color:#4a044ef2}
+.bg-purple-50{background-color:#faf5ff}
+.text-purple-50{color:#faf5ff}
+.border-purple-50{border-color:#faf5ff}
+.from-purple-50{--from:#faf5ff}
+.via-purple-50{--via:#faf5ff}
+.to-purple-50{--to:#faf5ff}
+.bg-purple-50\/20{background-color:#faf5ff33}
+.bg-purple-50\/30{background-color:#faf5ff4c}
+.bg-purple-50\/40{background-color:#faf5ff66}
+.bg-purple-50\/50{background-color:#faf5ff7f}
+.bg-purple-50\/60{background-color:#faf5ff99}
+.bg-purple-50\/90{background-color:#faf5ffe5}
+.bg-purple-50\/95{background-color:#faf5fff2}
+.bg-purple-100{background-color:#f3e8ff}
+.text-purple-100{color:#f3e8ff}
+.border-purple-100{border-color:#f3e8ff}
+.from-purple-100{--from:#f3e8ff}
+.via-purple-100{--via:#f3e8ff}
+.to-purple-100{--to:#f3e8ff}
+.bg-purple-100\/20{background-color:#f3e8ff33}
+.bg-purple-100\/30{background-color:#f3e8ff4c}
+.bg-purple-100\/40{background-color:#f3e8ff66}
+.bg-purple-100\/50{background-color:#f3e8ff7f}
+.bg-purple-100\/60{background-color:#f3e8ff99}
+.bg-purple-100\/90{background-color:#f3e8ffe5}
+.bg-purple-100\/95{background-color:#f3e8fff2}
+.bg-purple-200{background-color:#e9d5ff}
+.text-purple-200{color:#e9d5ff}
+.border-purple-200{border-color:#e9d5ff}
+.from-purple-200{--from:#e9d5ff}
+.via-purple-200{--via:#e9d5ff}
+.to-purple-200{--to:#e9d5ff}
+.bg-purple-200\/20{background-color:#e9d5ff33}
+.bg-purple-200\/30{background-color:#e9d5ff4c}
+.bg-purple-200\/40{background-color:#e9d5ff66}
+.bg-purple-200\/50{background-color:#e9d5ff7f}
+.bg-purple-200\/60{background-color:#e9d5ff99}
+.bg-purple-200\/90{background-color:#e9d5ffe5}
+.bg-purple-200\/95{background-color:#e9d5fff2}
+.bg-purple-300{background-color:#d8b4fe}
+.text-purple-300{color:#d8b4fe}
+.border-purple-300{border-color:#d8b4fe}
+.from-purple-300{--from:#d8b4fe}
+.via-purple-300{--via:#d8b4fe}
+.to-purple-300{--to:#d8b4fe}
+.bg-purple-300\/20{background-color:#d8b4fe33}
+.bg-purple-300\/30{background-color:#d8b4fe4c}
+.bg-purple-300\/40{background-color:#d8b4fe66}
+.bg-purple-300\/50{background-color:#d8b4fe7f}
+.bg-purple-300\/60{background-color:#d8b4fe99}
+.bg-purple-300\/90{background-color:#d8b4fee5}
+.bg-purple-300\/95{background-color:#d8b4fef2}
+.bg-purple-400{background-color:#c084fc}
+.text-purple-400{color:#c084fc}
+.border-purple-400{border-color:#c084fc}
+.from-purple-400{--from:#c084fc}
+.via-purple-400{--via:#c084fc}
+.to-purple-400{--to:#c084fc}
+.bg-purple-400\/20{background-color:#c084fc33}
+.bg-purple-400\/30{background-color:#c084fc4c}
+.bg-purple-400\/40{background-color:#c084fc66}
+.bg-purple-400\/50{background-color:#c084fc7f}
+.bg-purple-400\/60{background-color:#c084fc99}
+.bg-purple-400\/90{background-color:#c084fce5}
+.bg-purple-400\/95{background-color:#c084fcf2}
+.bg-purple-500{background-color:#a855f7}
+.text-purple-500{color:#a855f7}
+.border-purple-500{border-color:#a855f7}
+.from-purple-500{--from:#a855f7}
+.via-purple-500{--via:#a855f7}
+.to-purple-500{--to:#a855f7}
+.bg-purple-500\/20{background-color:#a855f733}
+.bg-purple-500\/30{background-color:#a855f74c}
+.bg-purple-500\/40{background-color:#a855f766}
+.bg-purple-500\/50{background-color:#a855f77f}
+.bg-purple-500\/60{background-color:#a855f799}
+.bg-purple-500\/90{background-color:#a855f7e5}
+.bg-purple-500\/95{background-color:#a855f7f2}
+.bg-purple-600{background-color:#9333ea}
+.text-purple-600{color:#9333ea}
+.border-purple-600{border-color:#9333ea}
+.from-purple-600{--from:#9333ea}
+.via-purple-600{--via:#9333ea}
+.to-purple-600{--to:#9333ea}
+.bg-purple-600\/20{background-color:#9333ea33}
+.bg-purple-600\/30{background-color:#9333ea4c}
+.bg-purple-600\/40{background-color:#9333ea66}
+.bg-purple-600\/50{background-color:#9333ea7f}
+.bg-purple-600\/60{background-color:#9333ea99}
+.bg-purple-600\/90{background-color:#9333eae5}
+.bg-purple-600\/95{background-color:#9333eaf2}
+.bg-purple-700{background-color:#7e22ce}
+.text-purple-700{color:#7e22ce}
+.border-purple-700{border-color:#7e22ce}
+.from-purple-700{--from:#7e22ce}
+.via-purple-700{--via:#7e22ce}
+.to-purple-700{--to:#7e22ce}
+.bg-purple-700\/20{background-color:#7e22ce33}
+.bg-purple-700\/30{background-color:#7e22ce4c}
+.bg-purple-700\/40{background-color:#7e22ce66}
+.bg-purple-700\/50{background-color:#7e22ce7f}
+.bg-purple-700\/60{background-color:#7e22ce99}
+.bg-purple-700\/90{background-color:#7e22cee5}
+.bg-purple-700\/95{background-color:#7e22cef2}
+.bg-purple-800{background-color:#6b21a8}
+.text-purple-800{color:#6b21a8}
+.border-purple-800{border-color:#6b21a8}
+.from-purple-800{--from:#6b21a8}
+.via-purple-800{--via:#6b21a8}
+.to-purple-800{--to:#6b21a8}
+.bg-purple-800\/20{background-color:#6b21a833}
+.bg-purple-800\/30{background-color:#6b21a84c}
+.bg-purple-800\/40{background-color:#6b21a866}
+.bg-purple-800\/50{background-color:#6b21a87f}
+.bg-purple-800\/60{background-color:#6b21a899}
+.bg-purple-800\/90{background-color:#6b21a8e5}
+.bg-purple-800\/95{background-color:#6b21a8f2}
+.bg-purple-900{background-color:#581c87}
+.text-purple-900{color:#581c87}
+.border-purple-900{border-color:#581c87}
+.from-purple-900{--from:#581c87}
+.via-purple-900{--via:#581c87}
+.to-purple-900{--to:#581c87}
+.bg-purple-900\/20{background-color:#581c8733}
+.bg-purple-900\/30{background-color:#581c874c}
+.bg-purple-900\/40{background-color:#581c8766}
+.bg-purple-900\/50{background-color:#581c877f}
+.bg-purple-900\/60{background-color:#581c8799}
+.bg-purple-900\/90{background-color:#581c87e5}
+.bg-purple-900\/95{background-color:#581c87f2}
+.bg-purple-950{background-color:#3b0764}
+.text-purple-950{color:#3b0764}
+.border-purple-950{border-color:#3b0764}
+.from-purple-950{--from:#3b0764}
+.via-purple-950{--via:#3b0764}
+.to-purple-950{--to:#3b0764}
+.bg-purple-950\/20{background-color:#3b076433}
+.bg-purple-950\/30{background-color:#3b07644c}
+.bg-purple-950\/40{background-color:#3b076466}
+.bg-purple-950\/50{background-color:#3b07647f}
+.bg-purple-950\/60{background-color:#3b076499}
+.bg-purple-950\/90{background-color:#3b0764e5}
+.bg-purple-950\/95{background-color:#3b0764f2}
+.bg-gradient-to-r{background-image:linear-gradient(to right,var(--from,#fff),var(--via,var(--to,#eee)),var(--to,#eee))}
+.bg-gradient-to-b{background-image:linear-gradient(to bottom,var(--from,#fff),var(--via,var(--to,#eee)),var(--to,#eee))}
+.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--from,#fff),var(--via,var(--to,#eee)),var(--to,#eee))}
+.space-y-1 > * + *{margin-top:4px}
+.space-y-1\.5 > * + *{margin-top:6.0px}
+.space-y-2 > * + *{margin-top:8px}
+.space-y-2\.5 > * + *{margin-top:10.0px}
+.space-y-3 > * + *{margin-top:12px}
+.space-y-4 > * + *{margin-top:16px}
+.focus\:border-emerald-500:focus{border-color:#10b981}
+.focus\:outline-none:focus{outline:none}
+.hover\:bg-amber-100:hover{background-color:#fef3c7}
+.hover\:bg-amber-200:hover{background-color:#fde68a}
+.hover\:bg-amber-500:hover{background-color:#f59e0b}
+.hover\:bg-amber-600:hover{background-color:#d97706}
+.hover\:bg-cyan-200:hover{background-color:#a5f3fc}
+.hover\:bg-emerald-100:hover{background-color:#d1fae5}
+.hover\:bg-emerald-700:hover{background-color:#047857}
+.hover\:bg-fuchsia-200:hover{background-color:#f5d0fe}
+.hover\:bg-fuchsia-700:hover{background-color:#a21caf}
+.hover\:bg-indigo-100:hover{background-color:#e0e7ff}
+.hover\:bg-indigo-50:hover{background-color:#eef2ff}
+.hover\:bg-indigo-700:hover{background-color:#4338ca}
+.hover\:bg-pink-100:hover{background-color:#fce7f3}
+.hover\:bg-rose-100:hover{background-color:#ffe4e6}
+.hover\:bg-sky-100:hover{background-color:#e0f2fe}
+.hover\:bg-sky-50:hover{background-color:#f0f9ff}
+.hover\:bg-slate-100:hover{background-color:#f1f5f9}
+.hover\:bg-slate-200:hover{background-color:#e2e8f0}
+.hover\:bg-slate-50:hover{background-color:#f8fafc}
+.hover\:bg-white\/30:hover{background-color:#ffffff4c}
+.hover\:bg-white\/60:hover{background-color:#ffffff99}
+@media(min-width:768px){.md\:flex-row{flex-direction:row}}
+@media(min-width:768px){.md\:w-60{width:240px}}
+@media(min-width:640px){.sm\:col-span-2{grid-column:span 2/span 2}}
+@media(min-width:640px){.sm\:flex-row{flex-direction:row}}
+@media(min-width:640px){.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:640px){.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:640px){.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:640px){.sm\:h-80{height:320px}}
+@media(min-width:640px){.sm\:p-4{padding:16px}}
+@media(min-width:640px){.sm\:p-5{padding:20px}}
+@media(min-width:640px){.sm\:text-base{font-size:1.0rem}}
+@media(min-width:640px){.sm\:text-lg{font-size:1.125rem}}
+@media(min-width:640px){.sm\:text-sm{font-size:0.875rem}}
+@media(min-width:640px){.sm\:text-xs{font-size:0.75rem}}
+</style>
+<style id="game-upgrade-styles">
+/* Additions use the original soft campus palette and reusable game controls. */
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #619fdb;outline-offset:2px}
+.new-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:10px 0 0}.new-toolbar button,.game-btn{border:1px solid #d6e4dd;border-radius:13px;background:#f5fbf8;padding:7px 12px;font-size:14px;font-weight:800;color:#34584b;cursor:pointer;line-height:1.35}.new-toolbar button:hover,.game-btn:hover{background:#e1f4e8}.game-btn.primary,.new-toolbar .primary{background:#3e9e78;color:#fff;border-color:#3e9e78}.game-btn:disabled,.new-toolbar button:disabled{opacity:.55;cursor:default}.new-toolbar #save-indicator{font-size:13px;color:#307b55;font-weight:700;margin-left:auto}.new-toolbar select,.new-dialog select{padding:8px;border:1px solid #c1d9cd;border-radius:10px;font-size:15px}
+.login-overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:11000;padding:18px;background:linear-gradient(160deg,#d8f7e8dd,#d4e9f8e8),#e3f6e8;backdrop-filter:blur(7px);overflow-y:auto}.login-card{width:min(600px,100%);background:#fffefa;box-shadow:0 20px 70px #3b745a35;border:3px solid #b5e3c8;border-radius:30px;padding:clamp(20px,5vw,40px);text-align:center}.login-title{font-size:clamp(26px,5vw,42px);font-weight:900;color:#24795c;letter-spacing:.03em}.login-card p{color:#668276;font-size:16px;margin:12px 0 22px}.login-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.login-person{border:2px solid #dce9e0;border-radius:22px;background:#f2fbf6;display:grid;gap:4px;padding:14px 4px;color:#405849;font-size:18px;transition:.2s}.login-person:nth-child(2){background:#edf7ff}.login-person:nth-child(3){background:#f6efff}.login-person.selected{border-color:#34ad81;box-shadow:0 0 0 3px #c8f0df;transform:translateY(-3px)}.login-person svg{width:100%;height:128px;margin:auto}.login-card form{display:grid;gap:10px;margin:22px auto 0;width:min(340px,100%)}.login-card label{font-weight:800;color:#436b56}.login-card input{border:2px solid #c7e1d1;border-radius:14px;font-size:20px;text-align:center;padding:12px;letter-spacing:3px;width:100%;background:#f8fdf9}.login-card input:disabled{background:#eef3ef}.login-card #login-submit{background:#42a982;border:none;color:#fff;font-size:18px;font-weight:900;padding:13px;border-radius:15px;box-shadow:0 5px 0 #2c8461}.login-card #login-error{font-size:14px;color:#b94567;min-height:19px}.login-card button:disabled{opacity:.5}
+.new-overlay{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:#25384c76;backdrop-filter:blur(4px);padding:12px}.new-dialog{width:min(780px,100%);max-height:92vh;background:#fffefa;border:3px solid #c5e8d5;border-radius:24px;box-shadow:0 18px 70px #193f3e42;display:flex;flex-direction:column;overflow:hidden}.new-dialog>header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:linear-gradient(110deg,#5bb993,#459f9c);color:white}.new-dialog h2{font-size:20px;font-weight:900}.new-dialog>header button{width:36px;height:36px;border-radius:50%;background:#ffffff30;color:white;font-size:20px}.new-dialog #extra-body{overflow-y:auto;padding:18px;font-size:16px;line-height:1.6;min-height:0}.new-dialog h3{font-size:17px;font-weight:900;margin:16px 0 8px}.new-dialog p{margin:9px 0}.new-dialog details{margin:14px 0;background:#f3f8fb;padding:12px;border-radius:13px}.new-dialog summary{cursor:pointer;font-weight:800}
+.subject-full{grid-column:1/-1}.subject-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.subject-unit{border:2px solid #cbe5f0;background:#edf8ff;border-radius:15px;text-align:left;padding:12px;display:grid;gap:4px;cursor:pointer;color:#26475e}.subject-unit:hover{background:#e0f3ff}.subject-unit small{font-size:13px;font-weight:600;color:#487280}.subject-unit.empty{background:#f4f4f5;border-color:#dedfe0}.subject-unit b{font-size:16px}.answer-choice{width:100%;text-align:left;border:2px solid #d2dde6;background:#fff;padding:13px;border-radius:16px;font-size:16px;font-weight:700;display:flex;align-items:center;gap:12px}.answer-choice b{width:32px;height:32px;flex-shrink:0;border-radius:50%;background:#e9f0f5;display:grid;place-items:center;color:#365168}.answer-choice:hover{background:#eef8fc}.answer-choice.correct{background:#daf5dd;border-color:#6abd89;color:#255939}.answer-choice.incorrect{background:#fff0ef;border-color:#e994a0;color:#a73851}.answer-choice.chosen{background:#e2edff;border-color:#7198d7}.answer-choice.muted{background:#f5f6f7;color:#657681}.answer-choice:disabled{opacity:1}.score-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:10px 0}.score-row>div{background:#f2f9f4;border:1px solid #d5e5d7;border-radius:14px;display:grid;text-align:center;padding:12px 4px;color:#486355;font-size:13px}.score-row b{font-size:25px;color:#388b6b}.review-card{border:1px solid #dbe7e1;background:#f9fbfa;padding:13px;border-radius:13px;margin:8px 0}.review-card p{font-size:14px;line-height:1.55;margin:4px 0}
+.pet-care{text-align:center}.pet-care h3{font-size:24px;margin:0}.pet-care #pet-care-sprite{height:170px;width:170px;margin:auto;background:#eaf8f2;border-radius:50%;padding:14px}.pet-care svg{width:100%;height:100%}.pet-care .new-toolbar{justify-content:center}.pet-care .progress-track{max-width:250px;margin:8px auto}.progress-track{height:10px;border-radius:999px;background:#dde8df;overflow:hidden;margin:7px 0}.progress-track i{height:100%;background:#69b991;display:block;border-radius:inherit;transition:width .2s}.pet-happy{animation:happy .55s ease}@keyframes happy{0%,100%{transform:translateY(0) rotate(0)}45%{transform:translateY(-15px) rotate(-5deg)}75%{transform:translateY(-3px) rotate(5deg)}}
+.room-scene{position:relative;aspect-ratio:1.85;overflow:hidden;background:linear-gradient(to bottom,var(--wall) 0 47%,var(--floor) 47% 100%);border:3px solid #a9c6b6;border-radius:18px;touch-action:manipulation;isolation:isolate}.room-scene:after{content:"";position:absolute;left:0;right:0;top:48%;bottom:0;background:repeating-linear-gradient(15deg,#96694411 0 2px,transparent 2px 38px);pointer-events:none;z-index:-1}.room-baseboard{position:absolute;top:45%;width:100%;height:12px;background:#fff7db;box-shadow:0 3px 0 #b6946a70;z-index:-1}.room-window{position:absolute;left:42%;top:6%;width:18%;height:30%;border:5px solid #fff7e8;border-radius:14px 14px 6px 6px;background:linear-gradient(#bce5ff 0 70%,#b7db9b 70%);box-shadow:0 0 0 2px #c2a78c}.room-window:before,.room-window:after{content:"";position:absolute;background:#fff7e8;left:48%;height:100%;width:4px}.room-window:after{left:0;top:48%;width:100%;height:4px}.room-item{position:absolute;transform:translate(-50%,-50%);width:23%;background:transparent;padding:0;border:2px solid transparent;border-radius:10px;cursor:grab;z-index:2}.room-item.on{border:2px dashed #579bc6;background:#ffffff22}.room-item svg{width:100%;height:auto}.room-avatar{position:absolute;bottom:3%;left:7%;width:12%;pointer-events:none;z-index:3}.room-avatar svg{width:100%}.furniture-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.furniture-card{border:1px solid #d6e4df;background:#fff;border-radius:14px;padding:6px;display:grid;justify-items:center;font-size:14px;gap:2px}.furniture-card svg{width:100%;height:85px}.furniture-card small{color:#89642e}.furniture-card:disabled{opacity:.65}.task-card{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #d6e5d9;border-radius:14px;margin:9px 0;background:#f7fcf8}.task-card>div{flex:1}.task-card small{display:block;color:#62826f;font-size:13px}.badge-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.achievement{border:1px solid #d5e5dc;border-radius:16px;background:#f3fbf5;padding:10px 4px;text-align:center;display:grid;gap:4px}.achievement span{font-size:32px}.achievement small{font-size:12px;line-height:1.3}.achievement.earned{background:#fff8dd;border-color:#ebd58f}.achievement.locked span{filter:grayscale(1);opacity:.45}.achievement.locked{color:#87928b}.achievement b{font-size:14px}
+.calendar-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.calendar-grid>button{border:1px solid #e0e6e3;border-radius:10px;padding:5px;min-height:43px;display:grid;place-items:center;background:#f7fbfa;font-weight:700}.calendar-grid small{font-size:11px}.calendar-grid button.studied{background:#d9f2df;color:#28724c}.calendar-grid button.active{border:2px solid #459b7b}.parent-wide{max-width:540px!important;max-height:92vh;overflow-y:auto}.gym-label{position:absolute;left:12px;top:12px;border-radius:20px;background:#fffdf0;padding:7px 15px;font-size:14px;font-weight:900}.sport-smooth svg{animation:sportflash .36s ease}@keyframes sportflash{0%{filter:brightness(.95)}100%{filter:brightness(1)}}#pet-follower{cursor:pointer}#pet-follower svg{width:100%;height:100%}#wardrobe-items-grid button{min-height:130px}#outfit-presets{margin-top:6px}#q-options button{font-size:16px}#subject-menu-modal>div,#quiz-modal>div,#wrong-modal>div,#shop-modal>div,#analytics-modal>div,#avatar-wardrobe-modal>div,#gym-modal>div{max-height:92vh}#parent-profiles .score-row{margin:8px 0}
+@media(max-width:620px){.login-choices{gap:6px}.login-person{padding:6px 2px;border-radius:14px}.login-person svg{height:92px}.login-card{padding:20px}.login-title{font-size:27px}.new-toolbar{gap:6px}.new-toolbar button,.game-btn{font-size:13px;padding:7px 9px}.subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.badge-grid,.furniture-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.new-dialog #extra-body{padding:12px}.new-dialog h2{font-size:18px}.score-row b{font-size:20px}.room-item{width:25%}.campus-frame{border-radius:16px}#save-indicator{flex-basis:100%;text-align:right}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition:none!important}}
+
+</style>
   <style>
     :root {
       --bg-mint: #e8f8ee;
@@ -154,7 +2570,7 @@
   <canvas id="confetti-canvas"></canvas>
   <div id="toast-box" role="status" aria-live="polite"></div>
 
-  <div class="max-w-6xl mx-auto space-y-3">
+  <div id="game-shell" class="max-w-6xl mx-auto space-y-3">
     <!-- Top Control Bar -->
     <header class="bg-white/95 backdrop-blur rounded-3xl p-3 sm:p-4 shadow-md border-2 border-emerald-100">
       <div class="flex flex-wrap items-center justify-between gap-2.5">
@@ -163,8 +2579,8 @@
             東
           </div>
           <div>
-            <h1 class="text-base sm:text-lg font-black text-slate-800 leading-tight">學習大冒險</h1>
-            <p class="text-[11px] sm:text-xs font-bold text-emerald-700 leading-tight">讀書是唯一不會背叛妳的事。</p>
+            <h1 class="text-base sm:text-lg font-black text-slate-800 leading-tight">學習大冒險 2.0</h1>
+            <p class="text-[11px] sm:text-xs font-bold text-emerald-700 leading-tight">每天進步一點點，開心探索校園。</p>
           </div>
         </div>
 
@@ -188,7 +2604,7 @@
           </button>
           <button id="btn-avatar-freddy" type="button" onclick="selectAvatar('freddy')" class="px-3 py-1 rounded-full text-xs sm:text-sm font-black transition text-indigo-700 hover:bg-indigo-100">
             👦 FREDDY
-          </button>
+          </button><button id="btn-avatar-harper" type="button" onclick="selectAvatar('harper')" class="px-3 py-1 rounded-full text-sm font-black">👧 HARPER</button>
         </div>
 
         <button type="button" onclick="openWrongRebirth()" class="px-3 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs sm:text-sm font-black transition shadow-sm">
@@ -200,7 +2616,7 @@
         </button>
 
         <button type="button" onclick="openParentModal()" class="px-3 py-1.5 rounded-full bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 text-xs sm:text-sm font-black transition shadow-sm">
-          👨‍👩‍👧 加碼星
+          👨‍👩‍👧 家長區
         </button>
 
         <button type="button" onclick="openShopModal('pets')" class="px-3 py-1.5 rounded-full bg-amber-400 hover:bg-amber-500 text-amber-950 text-xs sm:text-sm font-black transition shadow-sm">
@@ -228,7 +2644,7 @@
           <input type="file" accept=".json,application/json" class="hidden" onchange="importAllRpgBackup(this.files[0]); this.value='';" />
         </label>
       </div>
-    </header>
+    <div class="new-toolbar"><button onclick="openPetCare()">🐾 寵物互動</button><button onclick="openHome()">🏡 專屬小屋</button><button onclick="openDaily()">📋 每日任務</button><button onclick="openBadges()">🏅 成就</button><button onclick="openCalendar()">📅 學習日曆</button><button onclick="resumeLatest()">▶ 繼續挑戰</button><button onclick="toggleFullscreen()">⛶ 全螢幕</button><button onclick="logoutGame()">登出</button><span id="save-indicator" role="status">尚未登入</span></div></header>
 
     <!-- Interactive Dongmen Campus Map -->
     <main>
@@ -363,7 +2779,7 @@
             <button type="button" onclick="switchWardrobeCat('hair')" id="wcat-hair" class="px-3 py-1.5 rounded-full text-xs font-black">💇 髮型</button>
             <button type="button" onclick="switchWardrobeCat('hat')" id="wcat-hat" class="px-3 py-1.5 rounded-full text-xs font-black">🧢 帽子</button>
             <button type="button" onclick="switchWardrobeCat('bottom')" id="wcat-bottom" class="px-3 py-1.5 rounded-full text-xs font-black">👗 裙裝／褲裝</button>
-            <button type="button" onclick="switchWardrobeCat('bag')" id="wcat-bag" class="px-3 py-1.5 rounded-full text-xs font-black">🎒 背包／提袋</button>
+            <button type="button" onclick="switchWardrobeCat('top')" id="wcat-top" class="px-3 py-1.5 rounded-full text-xs font-black">👚 上衣</button><button type="button" onclick="switchWardrobeCat('extra')" id="wcat-extra" class="px-3 py-1.5 rounded-full text-xs font-black">✨ 飾品</button><button type="button" onclick="switchWardrobeCat('bag')" id="wcat-bag" class="px-3 py-1.5 rounded-full text-xs font-black">🎒 背包／提袋</button>
           </div>
 
           <div>
@@ -371,7 +2787,7 @@
             <div id="wardrobe-color-swatches" class="flex flex-wrap gap-2"></div>
           </div>
 
-          <div id="wardrobe-items-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+          <div id="outfit-presets" class="new-toolbar"></div><div id="wardrobe-items-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
         </div>
       </div>
     </div>
@@ -540,7 +2956,7 @@
           <p id="parent-pin-error" class="hidden text-xs font-black text-rose-600">密碼不正確，請再試一次。</p>
         </div>
 
-        <div id="parent-bonus-box" class="hidden space-y-4">
+        <div id="parent-bonus-box" class="hidden space-y-4"><div id="parent-profiles"></div>
           <p class="text-sm font-bold text-slate-600 leading-relaxed">
             已解鎖！孩子願意把紙本考卷完成、或把錯題重練完，都是超棒的努力！
           </p>
@@ -566,7 +2982,7 @@
 
   <script>
     const DEFAULT_BANK_FILES = {
-      shared: ['questions.js'],
+      shared: [],
       kylie: [
         { file: 'kylie_social.js', subject: 'social' },
         { file: 'kylie_science.js', subject: 'science' },
@@ -631,50 +3047,34 @@
     function loadSingleScriptSafe(src) {
       return new Promise((resolve) => {
         const s = document.createElement('script');
-        s.src = src + '?v=' + Date.now(); s.async = false;
-        s.onload = () => resolve(true); s.onerror = () => resolve(false);
+        s.src = src; s.async = false;
+        s.onload = () => { s.remove(); resolve(true); }; s.onerror = () => { s.remove(); resolve(false); };
         document.body.appendChild(s);
       });
     }
 
+    const bankCache = {};
     async function loadAllBanksForAvatar(avatar) {
       const av = avatar === 'freddy' ? 'freddy' : 'kylie';
-      const bySubject = { social: [], science: [], chinese: [], math: [] };
-      const summary = [];
-      for (const entry of (DEFAULT_BANK_FILES[av] || [])) {
+      if(bankCache[av]) { questionBank=bankCache[av].questions; loadedFileSummary=bankCache[av].summary; return false; }
+      const list=[], summary=[];
+      for(const entry of DEFAULT_BANK_FILES[av]){
         clearBankGlobals();
-        const ok = await loadSingleScriptSafe(entry.file);
-        if (ok) {
-          const items = extractArrayFromScope(entry.subject);
-          if (items.length > 0) { bySubject[entry.subject].push(...items); summary.push(`${entry.file}(${items.length})`); }
+        if(await loadSingleScriptSafe(entry.file)){
+          const items=extractArrayFromScope(entry.subject).filter(q=>q.id && q.options.length>1 && q.answer>=0 && q.answer<q.options.length);
+          list.push(...items); if(items.length)summary.push(entry.file+'('+items.length+')');
         }
       }
-      clearBankGlobals();
-      const sharedOk = await loadSingleScriptSafe(DEFAULT_BANK_FILES.shared[0]);
-      if (sharedOk) {
-        const sharedItems = extractArrayFromScope('social');
-        if (sharedItems.length > 0) {
-          ['social', 'science', 'chinese', 'math'].forEach(sub => {
-            if (bySubject[sub].length === 0) {
-              const matched = sharedItems.filter(q => (q.subject || 'social') === sub);
-              if (matched.length > 0) { bySubject[sub].push(...matched); summary.push(`questions.js→${sub}(${matched.length})`); }
-            }
-          });
-        }
-      }
-      const combined = [...bySubject.social, ...bySubject.science, ...bySubject.chinese, ...bySubject.math];
-      loadedFileSummary = summary;
-      if (combined.length > 0) { questionBank = combined; return false; }
-      questionBank = FALLBACK_QUESTIONS.slice();
-      return true;
+      clearBankGlobals(); const seen=new Set();
+      questionBank=list.filter(q=>!seen.has(q.id)&&(seen.add(q.id),true));
+      loadedFileSummary=summary; bankCache[av]={questions:questionBank,summary}; return false;
     }
-
     const STORE_KEY = 'dongmen_rpg_v6';
     const ACTIVE_AVATAR_KEY = 'dongmen_rpg_v6_active_avatar';
     const PARENT_PIN = '825982';
     let parentUnlocked = false;
 
-    function getProfileKey(avatar) { return STORE_KEY + '_' + (avatar === 'freddy' ? 'freddy' : 'kylie'); }
+    function getProfileKey(avatar) { return STORE_KEY + '_' + (['kylie','freddy','harper'].includes(avatar) ? avatar : 'kylie'); }
     function getBackupKey(avatar) { return getProfileKey(avatar) + '_bak'; }
 
     const DEFAULT_STATE = {
@@ -683,7 +3083,7 @@
       petOutfits: {}, petAffection: {},
       ownedAvatarItems: ['hair_default', 'hat_none', 'bottom_default', 'bag_none'],
       avatarStyle: {
-        hair: 'hair_default', hairColor: '#3b2416', hat: 'hat_none', hatColor: '#f43f5e',
+        hair: 'hair_short', hairColor: '#3b2416', hat: 'hat_none', hatColor: '#f43f5e',
         bottom: 'bottom_default', bottomColor: '#7c3aed', bag: 'bag_none', bagColor: '#fb7185'
       },
       wishes: [], wrongIds: [], wrongBySubject: { social: [], science: [], chinese: [], math: [] },
@@ -691,8 +3091,8 @@
     };
 
     function sanitizeState(raw) {
-      const s = Object.assign({}, DEFAULT_STATE, (raw && typeof raw === 'object') ? raw : {});
-      if (s.avatar !== 'kylie' && s.avatar !== 'freddy') s.avatar = 'kylie';
+      const s = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), (raw && typeof raw === 'object') ? raw : {});
+      if (!['kylie','freddy','harper'].includes(s.avatar)) s.avatar = 'kylie';
       s.normalStars = Math.max(0, Number(s.normalStars) || 0);
       s.rainbowStars = Math.max(0, Number(s.rainbowStars) || 0);
       s.masteredIds = Array.isArray(s.masteredIds) ? Array.from(new Set(s.masteredIds)) : [];
@@ -703,12 +3103,12 @@
       s.ownedAvatarItems = Array.from(new Set(['hair_default', 'hat_none', 'bottom_default', 'bag_none', ...(Array.isArray(s.ownedAvatarItems) ? s.ownedAvatarItems : [])]));
       const baseStyle = s.avatar === 'freddy'
         ? { hair: 'hair_short', hairColor: '#2c1d11', hat: 'hat_none', hatColor: '#2563eb', bottom: 'bottom_pants', bottomColor: '#1e3a8a', bag: 'bag_backpack', bagColor: '#f97316' }
-        : { hair: 'hair_bob', hairColor: '#3b2416', hat: 'hat_none', hatColor: '#f43f5e', bottom: 'bottom_pleated', bottomColor: '#ec4899', bag: 'bag_tote', bagColor: '#fb7185' };
+        : { hair: s.avatar === 'kylie' ? 'hair_short' : 'hair_bob', hairColor: '#3b2416', hat: 'hat_none', hatColor: '#f43f5e', bottom: 'bottom_pleated', bottomColor: '#ec4899', bag: 'bag_tote', bagColor: '#fb7185' };
       s.avatarStyle = Object.assign({}, baseStyle, (s.avatarStyle && typeof s.avatarStyle === 'object') ? s.avatarStyle : {});
       s.wishes = Array.isArray(s.wishes) ? s.wishes : [];
       s.wrongIds = Array.isArray(s.wrongIds) ? s.wrongIds : [];
       const wb = (s.wrongBySubject && typeof s.wrongBySubject === 'object') ? s.wrongBySubject : {};
-      s.wrongBySubject = { social: wb.social || [], science: wb.science || [], chinese: wb.chinese || [], math: wb.math || [] };
+      s.wrongBySubject = { ...wb, social: wb.social || [], science: wb.science || [], chinese: wb.chinese || [], math: wb.math || [] };
       s.wrongByExam = (s.wrongByExam && typeof s.wrongByExam === 'object') ? s.wrongByExam : {};
       if (!['g4a','g4b','g5a','g5b','g6a','g6b'].includes(s.selectedGrade)) s.selectedGrade = 'g6a';
       s.topicStats = (s.topicStats && typeof s.topicStats === 'object') ? s.topicStats : {};
@@ -717,7 +3117,7 @@
       return s;
     }
 
-    function getPetOutfit(petId) { return petId && state.petOutfits?.[petId] ? state.petOutfits[petId] : (state.equippedOutfit || ''); }
+    function getPetOutfit(petId) { return petId && Object.hasOwn(state.petOutfits||{},petId) ? state.petOutfits[petId] : (petId===state.equippedPet ? state.equippedOutfit||'' : ''); }
     function getPetAffection(petId) { return petId ? Math.max(0, Number(state.petAffection?.[petId] || 0)) : 0; }
     function addPetAffection(petId, delta) {
       if (!petId) return 0;
@@ -731,12 +3131,12 @@
 
     function loadState(targetAvatar) {
       try {
-        const av = targetAvatar === 'freddy' || targetAvatar === 'kylie' ? targetAvatar : (localStorage.getItem(ACTIVE_AVATAR_KEY) === 'freddy' ? 'freddy' : 'kylie');
+        const av = ['kylie','freddy','harper'].includes(targetAvatar) ? targetAvatar : 'kylie';
         let text = localStorage.getItem(getProfileKey(av)) || localStorage.getItem(getBackupKey(av));
         if (!text && av === 'kylie') text = localStorage.getItem(STORE_KEY);
-        if (!text) return sanitizeState(Object.assign({}, DEFAULT_STATE, { avatar: av }));
+        if (!text) return sanitizeState({avatar: av,selectedGrade:av==='freddy'?'g4a':'g6a',avatarStyle:av==='harper'?{hair:'hair_twintails',hairColor:'#76513e',hat:'hat_none',bottom:'bottom_pleated',bottomColor:'#a78bfa',bag:'bag_none'}:{}});
         const parsed = sanitizeState(JSON.parse(text)); parsed.avatar = av; return parsed;
-      } catch (e) { return sanitizeState(Object.assign({}, DEFAULT_STATE, { avatar: targetAvatar === 'freddy' ? 'freddy' : 'kylie' })); }
+      } catch (e) { return sanitizeState(Object.assign({}, DEFAULT_STATE, { avatar: ['kylie','freddy','harper'].includes(targetAvatar)?targetAvatar:'kylie' })); }
     }
 
     let state = sanitizeState(DEFAULT_STATE);
@@ -1081,7 +3481,7 @@
 
     function renderAvatarHairOverlay(hairId, hairColor, dir = 'front') {
       if (!hairId || hairId === 'hair_default') return '';
-      if (hairId === 'hair_short') return `<path d="M-11,-15 A11,10 0 0 1 11,-15 L10,-10 L-10,-10 Z" fill="${hairColor}"/>`;
+      if (hairId === 'hair_short') return `<path d="M-11,-17.2 C-12,-22.4 -7.8,-26.4 -1.5,-26.5 C4.5,-27.1 10.9,-24.3 11,-17.3 L8.5,-18.2 L5.8,-20 L3.4,-17.5 L0,-19 L-3.4,-17.4 L-6.5,-19 L-9.5,-17.2 Z" fill="${hairColor}"/>`;
       if (hairId === 'hair_bob') return `<path d="M-12,-18 A12,11 0 0 1 12,-18 L12.5,-8.5 L-12.5,-8.5 Z" fill="${hairColor}"/><line x1="-8" y1="-12" x2="8" y2="-12" stroke="${hairColor}" stroke-width="2.5"/>`;
       if (hairId === 'hair_long') return `<path d="M-12.5,-17 A12.5,12 0 0 1 12.5,-17 L13.5,12 Q0,15 -13.5,12 Z" fill="${hairColor}"/>`;
       if (hairId === 'hair_long_wavy') return `<path d="M-12.5,-18 A12.5,12 0 0 1 12.5,-18 C16,-9 11,-2 15,6 C12,13 15,18 11,21 Q0,19 -11,21 C-15,18 -12,13 -15,6 C-11,-2 -16,-9 -12.5,-18 Z" fill="${hairColor}"/>`;
@@ -1128,7 +3528,7 @@
     function renderChibiSprite(role, dir, stepPhase, customStyle = null) {
       const s = Math.sin(stepPhase || 0), bob = stepPhase ? -Math.abs(s) * 2.2 : 0, legSwing = stepPhase ? s * 4.2 : 0, armSwing = stepPhase ? s * 3.8 : 0;
       const st = customStyle || {}, skin = '#fbd3b4', hair = st.hairColor || role.hair || '#2c1d11', hairId = st.hair || 'hair_default';
-      const top = role.top || '#5db2ff', sleeve = role.sleeve || '#ffd166', accent = role.accent || '#ffffff';
+      const top = (st.top && st.top!=='top_default' && st.topColor) || role.top || '#5db2ff', sleeve = (st.top && st.top!=='top_default' && st.topColor) || role.sleeve || '#ffd166', accent = role.accent || '#ffffff';
       const bottom = (st.bottom && st.bottom !== 'bottom_default') ? (st.bottomColor || role.bottom) : (role.bottom || '#1e3a8a');
       const shoe = '#334155', bagColor = (st.bag && st.bag !== 'bag_none') ? (st.bagColor || role.bag) : (role.bag || '#f97316');
       const shadow = `<ellipse cx="0" cy="18" rx="9.5" ry="2.8" fill="#14532d" opacity="0.22"/>`;
@@ -1141,15 +3541,15 @@
         if (role.hairStyle === 'bob' && hairId === 'hair_default') headTop = `<rect x="-11.5" y="-23" width="23" height="16" rx="8" fill="${hair}"/><circle cx="0" cy="-14.5" r="10.2" fill="${skin}"/><path d="M-10.5,-16.5 A10.5,10.5 0 0 1 10.5,-16.5 Z" fill="${hair}"/>`;
         const backHair = (hairId === 'hair_long' || hairId === 'hair_long_wavy') ? hairOverlay : '';
         const frontHair = backHair ? '' : hairOverlay;
-        return `${shadow}<g transform="translate(0, ${bob.toFixed(2)})">${backHair}<rect x="-6.2" y="5" width="4.8" height="${(lFootY - 5).toFixed(1)}" rx="2.4" fill="${bottom}"/><rect x="-6.8" y="${lFootY.toFixed(1)}" width="6" height="3.4" rx="1.7" fill="${shoe}"/><rect x="1.4" y="5" width="4.8" height="${(rFootY - 5).toFixed(1)}" rx="2.4" fill="${bottom}"/><rect x="0.8" y="${rFootY.toFixed(1)}" width="6" height="3.4" rx="1.7" fill="${shoe}"/><rect x="-11.2" y="${(-4.2 + armSwing * 0.35).toFixed(1)}" width="4" height="8.5" rx="2" fill="${sleeve}"/><circle cx="-9.2" cy="${(4.6 + armSwing * 0.35).toFixed(1)}" r="2.1" fill="${skin}"/><rect x="7.2" y="${(-4.2 - armSwing * 0.35).toFixed(1)}" width="4" height="8.5" rx="2" fill="${sleeve}"/><circle cx="9.2" cy="${(4.6 - armSwing * 0.35).toFixed(1)}" r="2.1" fill="${skin}"/><rect x="-8" y="-5" width="16" height="12.5" rx="4.5" fill="${top}"/><rect x="-8" y="0.5" width="16" height="3.2" fill="${accent}" opacity="0.9"/>${bottomOverlay}${headTop}${frontHair}${hatOverlay}<circle cx="-3.5" cy="-13.6" r="1.35" fill="#1e293b"/><circle cx="3.5" cy="-13.6" r="1.35" fill="#1e293b"/><ellipse cx="-5.8" cy="-11" rx="2" ry="1.05" fill="#f472b6" opacity="0.5"/><ellipse cx="5.8" cy="-11" rx="2" ry="1.05" fill="#f472b6" opacity="0.5"/><path d="M-2,-10 Q0,-8.3 2,-10" fill="none" stroke="#92400e" stroke-width="1.15" stroke-linecap="round"/>${bagOverlay}</g>`;
+        return `${shadow}<g transform="translate(0, ${bob.toFixed(2)})">${backHair}<rect x="-6.2" y="5" width="4.8" height="${(lFootY - 5).toFixed(1)}" rx="2.4" fill="${bottom}"/><rect x="-6.8" y="${lFootY.toFixed(1)}" width="6" height="3.4" rx="1.7" fill="${shoe}"/><rect x="1.4" y="5" width="4.8" height="${(rFootY - 5).toFixed(1)}" rx="2.4" fill="${bottom}"/><rect x="0.8" y="${rFootY.toFixed(1)}" width="6" height="3.4" rx="1.7" fill="${shoe}"/><rect x="-11.2" y="${(-4.2 + armSwing * 0.35).toFixed(1)}" width="4" height="8.5" rx="2" fill="${sleeve}"/><circle cx="-9.2" cy="${(4.6 + armSwing * 0.35).toFixed(1)}" r="2.1" fill="${skin}"/><rect x="7.2" y="${(-4.2 - armSwing * 0.35).toFixed(1)}" width="4" height="8.5" rx="2" fill="${sleeve}"/><circle cx="9.2" cy="${(4.6 - armSwing * 0.35).toFixed(1)}" r="2.1" fill="${skin}"/><rect x="-8" y="-5" width="16" height="12.5" rx="4.5" fill="${top}"/><rect x="-8" y="0.5" width="16" height="3.2" fill="${accent}" opacity="0.9"/>${bottomOverlay}${headTop}${frontHair}${hatOverlay}<circle cx="-3.5" cy="-13.6" r="1.35" fill="#1e293b"/><circle cx="3.5" cy="-13.6" r="1.35" fill="#1e293b"/><ellipse cx="-5.8" cy="-11" rx="2" ry="1.05" fill="#f472b6" opacity="0.5"/><ellipse cx="5.8" cy="-11" rx="2" ry="1.05" fill="#f472b6" opacity="0.5"/><path d="M-2,-10 Q0,-8.3 2,-10" fill="none" stroke="#92400e" stroke-width="1.15" stroke-linecap="round"/>${bagOverlay}${renderExtraWear(st,dir)}</g>`;
       }
       if (dir === 'back') {
         const lFootY = 12 + (stepPhase ? Math.max(0, -s) * 2.5 : 0), rFootY = 12 + (stepPhase ? Math.max(0, s) * 2.5 : 0);
-        return `${shadow}<g transform="translate(0, ${bob.toFixed(2)})">${hairOverlay}<rect x="-6.2" y="5" width="4.8" height="${(lFootY - 5).toFixed(1)}" rx="2.4" fill="${bottom}"/><rect x="-6.8" y="${lFootY.toFixed(1)}" width="6" height="3.4" rx="1.7" fill="${shoe}"/><rect x="1.4" y="5" width="4.8" height="${(rFootY - 5).toFixed(1)}" rx="2.4" fill="${bottom}"/><rect x="0.8" y="${rFootY.toFixed(1)}" width="6" height="3.4" rx="1.7" fill="${shoe}"/><rect x="-11.2" y="${(-4.2 - armSwing * 0.35).toFixed(1)}" width="4" height="8.5" rx="2" fill="${sleeve}"/><rect x="7.2" y="${(-4.2 + armSwing * 0.35).toFixed(1)}" width="4" height="8.5" rx="2" fill="${sleeve}"/><rect x="-8" y="-5" width="16" height="12.5" rx="4.5" fill="${top}"/>${bottomOverlay}<circle cx="0" cy="-14.5" r="10.4" fill="${hair}"/>${hatOverlay}${bagOverlay}</g>`;
+        return `${shadow}<g transform="translate(0, ${bob.toFixed(2)})">${hairOverlay}<rect x="-6.2" y="5" width="4.8" height="${(lFootY - 5).toFixed(1)}" rx="2.4" fill="${bottom}"/><rect x="-6.8" y="${lFootY.toFixed(1)}" width="6" height="3.4" rx="1.7" fill="${shoe}"/><rect x="1.4" y="5" width="4.8" height="${(rFootY - 5).toFixed(1)}" rx="2.4" fill="${bottom}"/><rect x="0.8" y="${rFootY.toFixed(1)}" width="6" height="3.4" rx="1.7" fill="${shoe}"/><rect x="-11.2" y="${(-4.2 - armSwing * 0.35).toFixed(1)}" width="4" height="8.5" rx="2" fill="${sleeve}"/><rect x="7.2" y="${(-4.2 + armSwing * 0.35).toFixed(1)}" width="4" height="8.5" rx="2" fill="${sleeve}"/><rect x="-8" y="-5" width="16" height="12.5" rx="4.5" fill="${top}"/>${bottomOverlay}<circle cx="0" cy="-14.5" r="10.4" fill="${hair}"/>${hatOverlay}${bagOverlay}${renderExtraWear(st,dir)}</g>`;
       }
       const isRight = dir === 'right', faceSign = isRight ? 1 : -1, eyeX = 4.6 * faceSign, blushX = 3.2 * faceSign, earX = -2.2 * faceSign;
       const sideHair = isRight ? `<path d="M10.1,-16.4 C10.2,-22.1 5.4,-25.2 0,-25.2 C-6.1,-25.2 -10.8,-20.6 -10.8,-14.5 Z" fill="${hair}"/>` : `<path d="M-10.1,-16.4 C-10.2,-22.1 -5.4,-25.2 0,-25.2 C6.1,-25.2 10.8,-20.6 10.8,-14.5 Z" fill="${hair}"/>`;
-      return `${shadow}<g transform="translate(0, ${bob.toFixed(2)})">${hairOverlay}<rect x="${(-2.4 - legSwing).toFixed(2)}" y="5" width="4.8" height="8" rx="2.4" fill="${bottom}" opacity="0.82"/><rect x="${(-2.4 + legSwing).toFixed(2)}" y="5" width="4.8" height="8" rx="2.4" fill="${bottom}"/><rect x="-6.2" y="-5" width="12.4" height="12.5" rx="4.5" fill="${top}"/>${bottomOverlay}<rect x="${(-2 - armSwing * 0.7).toFixed(2)}" y="-3.5" width="4" height="8.5" rx="2" fill="${sleeve}"/><circle cx="0" cy="-14.5" r="10.2" fill="${skin}"/>${sideHair}${hatOverlay}<circle cx="${earX}" cy="-13.5" r="2.3" fill="${skin}"/><circle cx="${eyeX}" cy="-13.8" r="1.4" fill="#1e293b"/><ellipse cx="${blushX}" cy="-11" rx="2" ry="1.05" fill="#f472b6" opacity="0.5"/>${bagOverlay}</g>`;
+      return `${shadow}<g transform="translate(0, ${bob.toFixed(2)})">${hairOverlay}<rect x="${(-2.4 - legSwing).toFixed(2)}" y="5" width="4.8" height="8" rx="2.4" fill="${bottom}" opacity="0.82"/><rect x="${(-2.4 + legSwing).toFixed(2)}" y="5" width="4.8" height="8" rx="2.4" fill="${bottom}"/><rect x="-6.2" y="-5" width="12.4" height="12.5" rx="4.5" fill="${top}"/>${bottomOverlay}<rect x="${(-2 - armSwing * 0.7).toFixed(2)}" y="-3.5" width="4" height="8.5" rx="2" fill="${sleeve}"/><circle cx="0" cy="-14.5" r="10.2" fill="${skin}"/>${sideHair}${hatOverlay}<circle cx="${earX}" cy="-13.5" r="2.3" fill="${skin}"/><circle cx="${eyeX}" cy="-13.8" r="1.4" fill="#1e293b"/><ellipse cx="${blushX}" cy="-11" rx="2" ry="1.05" fill="#f472b6" opacity="0.5"/>${bagOverlay}${renderExtraWear(st,dir)}</g>`;
     }
 
     function renderGrassDecor() {
@@ -1174,7 +3574,8 @@
     ];
 
     function renderTreeSprite(t) {
-      return `<g transform="translate(${t.x}, ${t.y}) scale(${t.s})">
+      const scale=t.s*1.30, baseY=t.y+26*t.s;
+      return `<g pointer-events="none" transform="translate(${t.x}, ${baseY-26*scale}) scale(${scale})">
         <ellipse cx="0" cy="24" rx="18" ry="5" fill="#14532d" opacity="0.18"/>
         <rect x="-6" y="0" width="12" height="26" rx="4" fill="#8d5524" stroke="#5c3317" stroke-width="1.4"/>
         <circle cx="-12" cy="-6" r="17" fill="#2f9e44"/>
@@ -1289,8 +3690,9 @@
     }
 
     function getProtagonistRole() {
+      if (state.avatar === 'harper') return {top:'#c4a8ed',sleeve:'#b0e0dc',accent:'#ffffff',bottom:'#8b73c9',hair:'#76513e',hairStyle:'bob',bag:'#a78bfa'};
       if (state.avatar === 'freddy') return { top: '#5db2ff', sleeve: '#ffd166', accent: '#ffffff', bottom: '#1e3a8a', hair: '#2c1d11', hairStyle: 'short', bag: '#f97316' };
-      return { top: '#d8a7f5', sleeve: '#ff9ec4', accent: '#f472b6', bottom: '#7c3aed', hair: '#3b2416', hairStyle: 'bob', bag: '#fb7185' };
+      return { top: '#d8a7f5', sleeve: '#ff9ec4', accent: '#f472b6', bottom: '#7c3aed', hair: '#3b2416', hairStyle: 'short', bag: '#fb7185' };
     }
 
     function updatePetFollowerDom(dt) {
@@ -1391,7 +3793,7 @@
       if (worldLayer) {
         const drawList = [];
         CLASSMATES.forEach(m => drawList.push({ y: m.y + 18, svg: `<g transform="translate(${m.x.toFixed(1)}, ${m.y.toFixed(1)}) scale(1.06)">${renderChibiSprite(m.role, m.dir, m.phase)}</g>` }));
-        const label = state.avatar === 'kylie' ? 'KYLIE' : 'FREDDY';
+        const label = state.avatar.toUpperCase();
         drawList.push({
           y: player.y + 20,
           svg: `<g transform="translate(${player.x.toFixed(1)}, ${player.y.toFixed(1)}) scale(1.22)">${renderChibiSprite(getProtagonistRole(), player.dir, player.moving ? player.phase : 0, state.avatarStyle)}<rect x="-19" y="-38" width="38" height="11.5" rx="5.75" fill="#1e293b" opacity="0.9"/><text x="0" y="-29.5" text-anchor="middle" font-size="7.2" font-weight="900" fill="#facc15">${label}</text></g>`
@@ -1415,7 +3817,7 @@
     function getWardrobeDraftCost() {
       if (!wardrobeDraftStyle) return 0;
       let total = 0;
-      ['hair', 'hat', 'bottom', 'bag'].forEach(c => {
+      Object.keys(AVATAR_CATALOG).forEach(c => {
         const id = wardrobeDraftStyle[c];
         if (!id || state.ownedAvatarItems.includes(id)) return;
         const found = (AVATAR_CATALOG[c] || []).find(it => it.id === id);
@@ -1427,16 +3829,16 @@
       if (!wardrobeDraftStyle) return;
       const cost = getWardrobeDraftCost();
       if (state.normalStars < cost) { sfxWrong(); showToast(`還差 ${cost - state.normalStars} 顆 ⭐ 普通星才能兌換喔！`); return; }
-      ['hair', 'hat', 'bottom', 'bag'].forEach(c => { const id = wardrobeDraftStyle[c]; if (id && !state.ownedAvatarItems.includes(id)) state.ownedAvatarItems.push(id); });
+      Object.keys(AVATAR_CATALOG).forEach(c => { const id = wardrobeDraftStyle[c]; if (id && !state.ownedAvatarItems.includes(id)) state.ownedAvatarItems.push(id); });
       state.normalStars -= cost; state.avatarStyle = Object.assign({}, wardrobeDraftStyle); saveState();
       if (cost > 0) { sfxWin(); launchConfetti(); showToast(`✨ 已兌換並穿戴（花費 ⭐ ${cost}）！`); } else { sfxCorrect(); showToast('👗 已更新穿搭！'); }
       renderAvatarWardrobe();
     }
     function renderAvatarWardrobe() {
       if (!wardrobeDraftStyle) wardrobeDraftStyle = Object.assign({}, state.avatarStyle);
-      document.getElementById('wardrobe-role-name').textContent = state.avatar === 'freddy' ? 'FREDDY' : 'KYLIE';
+      document.getElementById('wardrobe-role-name').textContent = state.avatar.toUpperCase();
       document.getElementById('wardrobe-stars').textContent = state.normalStars;
-      ['hair', 'hat', 'bottom', 'bag'].forEach(c => {
+      Object.keys(AVATAR_CATALOG).forEach(c => {
         const btn = document.getElementById('wcat-' + c);
         if (btn) btn.className = c === wardrobeCat ? 'px-3 py-1.5 rounded-full text-xs font-black bg-fuchsia-600 text-white shadow-sm' : 'px-3 py-1.5 rounded-full text-xs font-black bg-fuchsia-50 text-fuchsia-900 border border-fuchsia-200';
       });
@@ -1444,13 +3846,13 @@
       document.getElementById('wardrobe-color-swatches').innerHTML = AVATAR_COLORS.map(c => `<button type="button" title="${c.name}" onclick="selectWardrobeColor('${c.hex}')" class="w-7 h-7 rounded-full border-2 ${activeColor === c.hex ? 'border-slate-900 scale-110' : 'border-white shadow'}" style="background:${c.hex}"></button>`).join('');
       const items = AVATAR_CATALOG[wardrobeCat] || [], currentId = wardrobeDraftStyle[wardrobeCat];
       document.getElementById('wardrobe-items-grid').innerHTML = items.map(it => {
-        const owned = state.ownedAvatarItems.includes(it.id), trying = currentId === it.id;
-        return `<button type="button" onclick="handleWardrobeItemClick('${it.id}')" class="p-3 rounded-2xl border-2 text-left transition shadow-sm ${trying ? 'border-fuchsia-500 bg-fuchsia-50' : 'border-slate-200 bg-white hover:bg-slate-50'}"><div class="font-black text-sm text-slate-800">${it.name}</div><div class="text-xs font-bold mt-1 ${trying ? 'text-fuchsia-700' : (owned ? 'text-emerald-700' : 'text-amber-700')}">${trying ? '試穿中 👁️' : (owned ? '已擁有' : `⭐ ${it.cost}`)}</div></button>`;
+        const owned = state.ownedAvatarItems.includes(it.id), trying = currentId === it.id; const preview={...wardrobeDraftStyle,[wardrobeCat]:it.id};
+        return `<button type="button" onclick="handleWardrobeItemClick('${it.id}')" class="p-3 rounded-2xl border-2 text-left transition shadow-sm ${trying ? 'border-fuchsia-500 bg-fuchsia-50' : 'border-slate-200 bg-white hover:bg-slate-50'}"><svg viewBox="-23 -44 46 67" width="66" height="86" style="display:block;margin:auto">${renderChibiSprite(getProtagonistRole(),wardrobeDir,0,preview)}</svg><div class="font-black text-sm text-slate-800">${it.name}</div><div class="text-xs font-bold mt-1 ${trying ? 'text-fuchsia-700' : (owned ? 'text-emerald-700' : 'text-amber-700')}">${trying ? '試穿中 👁️' : (owned ? '已擁有' : `⭐ ${it.cost}`)}</div></button>`;
       }).join('');
       const cost = getWardrobeDraftCost();
       document.getElementById('wardrobe-tryon-summary').textContent = cost > 0 ? `試穿中：需花費 ⭐ ${cost}` : '試穿中：已擁有／無新增花費';
       document.getElementById('btn-confirm-wardrobe').textContent = cost > 0 ? `確認兌換 (⭐ ${cost})` : '確認穿戴';
-      document.getElementById('wardrobe-preview-svg').innerHTML = `<g transform="scale(1.38)">${renderChibiSprite(getProtagonistRole(), wardrobeDir, 0, wardrobeDraftStyle)}</g>`;
+      renderPresets(); document.getElementById('wardrobe-preview-svg').innerHTML = `<g transform="scale(1.38)">${renderChibiSprite(getProtagonistRole(), wardrobeDir, 0, wardrobeDraftStyle)}</g>`;
     }
 
     /* ================= 體育館 ================= */
@@ -1599,7 +4001,7 @@
           <svg viewBox="0 0 800 320" class="w-full h-full">
             <ellipse cx="400" cy="260" rx="280" ry="30" fill="#ffffff" opacity="0.18"/>
             <g transform="translate(360, ${215 + hop}) rotate(${tilt}) scale(2.4)">${renderChibiSprite(getProtagonistRole(), 'front', danceRounds * 0.8, state.avatarStyle)}</g>
-            ${petId ? `<g transform="translate(475, ${225 - hop}) rotate(${-tilt}) scale(1.5)">${renderPetSvg(petId, petOutfit, 'front', danceRounds * 0.8)}</g>` : ''}
+            ${petId ? `<g transform="translate(475, ${225 - hop}) rotate(${-tilt}) scale(1.5)">${renderPetSpriteInline(petId, petOutfit, 'front', danceRounds * 0.8)}</g>` : ''}
           </svg>
           <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 text-fuchsia-900 text-xs font-black">🎵 節奏舞步 #${danceStep + 1} · 已跳 ${danceRounds} 拍</div>
         `;
@@ -1614,7 +4016,7 @@
             <rect x="0" y="245" width="800" height="75" fill="#f59e0b"/>
             <rect x="520" y="245" width="240" height="75" fill="#fde68a"/>
             <g transform="translate(${runX}, ${215 + airY}) scale(2.2)">${renderChibiSprite(getProtagonistRole(), 'right', jumpRun * 0.25, state.avatarStyle)}</g>
-            ${petId ? `<g transform="translate(${runX + 75}, ${225 + airY * 0.85}) scale(1.35)">${renderPetSvg(petId, petOutfit, 'right', jumpRun * 0.25)}</g>` : ''}
+            ${petId ? `<g transform="translate(${runX + 75}, ${225 + airY * 0.85}) scale(1.35)">${renderPetSpriteInline(petId, petOutfit, 'right', jumpRun * 0.25)}</g>` : ''}
           </svg>
           <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 text-amber-900 text-xs font-black">🏃 助跑 ${jumpRun}% ${jumpDist ? `· 成績 ${jumpDist}cm` : ''}</div>
         `;
@@ -1683,7 +4085,7 @@
     function openSubjectMenu(subjectId) {
       activeSubject = subjectId || 'social';
       const curGrade = state.selectedGrade || 'g6a', curGradeLabel = (GRADE_LIST.find(g => g.id === curGrade) || {}).label || '六上';
-      const cfg = SUBJECT_UNITS[activeSubject] || SUBJECT_UNITS.social, roleName = state.avatar === 'freddy' ? 'FREDDY' : 'KYLIE';
+      const cfg = SUBJECT_UNITS[activeSubject] || SUBJECT_UNITS.social, roleName = state.avatar.toUpperCase();
       document.getElementById('subject-menu-title').textContent = `${BLDG_META[activeSubject]?.title || '學科挑戰'}（${roleName} · ${curGradeLabel}）`;
       const subjectQs = getSubjectQuestions(activeSubject, curGrade);
       const midWrongIds = state.wrongByExam?.[getWrongExamKey(activeSubject, curGrade, 'mid')] || [];
@@ -1815,7 +4217,7 @@
         const activePetId = state.equippedPet && state.ownedPets.includes(state.equippedPet) ? state.equippedPet : ownedPetList[0].id;
         box.innerHTML = `<div class="flex flex-col sm:flex-row gap-4 items-start"><div class="w-48 rounded-3xl bg-sky-50 border-2 border-emerald-200 p-3 text-center"><div class="w-28 h-28 mx-auto">${renderPetSvg(activePetId, getPetOutfit(activePetId), 'front', 0)}</div><div class="text-xs font-black text-rose-600 mt-1">❤️ 親密度 ${getPetAffection(activePetId)}</div></div><div class="flex-1 space-y-3"><div class="flex flex-wrap gap-1.5">${ownedPetList.map(p => `<button type="button" onclick="equipPet('${p.id}')" class="px-2.5 py-1 rounded-xl text-xs font-black ${activePetId === p.id ? 'bg-amber-500 text-white' : 'bg-slate-100'}">${p.name} (❤️${getPetAffection(p.id)})</button>`).join('')}</div><div class="flex flex-wrap gap-1.5"><button type="button" onclick="equipOutfitForPet('${activePetId}', '')" class="px-2.5 py-1 rounded-xl text-xs font-black bg-slate-100">無配件</button>${OUTFITS.filter(o => state.ownedOutfits.includes(o.id)).map(o => `<button type="button" onclick="equipOutfitForPet('${activePetId}', '${o.id}')" class="px-2.5 py-1 rounded-xl text-xs font-black ${getPetOutfit(activePetId) === o.id ? 'bg-emerald-500 text-white' : 'bg-slate-100'}">${o.name}</button>`).join('')}</div></div></div>`;
       } else {
-        box.innerHTML = `<div class="flex gap-2"><input id="wish-input" type="text" placeholder="輸入心願（50 🌈）" class="flex-1 px-3 py-2 rounded-xl border-2 text-sm font-bold"/><button type="button" onclick="submitWish()" class="px-4 py-2 rounded-xl bg-pink-500 text-white font-black text-sm">送出</button></div><div class="mt-3 space-y-1.5">${state.wishes.map(w => `<div class="p-2 rounded-xl bg-slate-50 border text-sm font-bold">🌈 ${w.text}</div>`).join('')}</div>`;
+        box.innerHTML = `<div class="flex gap-2"><input id="wish-input" type="text" placeholder="輸入心願（50 🌈）" class="flex-1 px-3 py-2 rounded-xl border-2 text-sm font-bold"/><button type="button" onclick="submitWish()" class="px-4 py-2 rounded-xl bg-pink-500 text-white font-black text-sm">送出</button></div><div class="mt-3 space-y-1.5">${state.wishes.map(w => `<div class="p-2 rounded-xl bg-slate-50 border text-sm font-bold">🌈 ${esc(w.text)}</div>`).join('')}</div>`;
       }
     }
 
@@ -1864,7 +4266,440 @@
       updateBankPill(isFallback);
     }
 
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initApp); else initApp();
+
   </script>
+<script id="game-upgrade">
+'use strict';
+/* The original campus and question banks are kept intact. The additions below
+   share the original browser-local save namespace so old backups can be restored. */
+const PROFILES={kylie:{name:'Kylie',pin:'79729',grade:'g6a',color:'#e7a0c4'},freddy:{name:'Freddy',pin:'72192',grade:'g4a',color:'#81b7e9'},harper:{name:'Harper',pin:'12345',grade:'g6a',color:'#ae9ce7'}};
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const cp=v=>JSON.parse(JSON.stringify(v));
+const today=()=>new Date().toLocaleDateString('sv-SE');
+const shuffled=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const cats=()=>Object.keys(AVATAR_CATALOG);
+let loggedIn=false, loginChoice='', busyLogin=false, examMode=false, roundStart={stars:0,rainbow:0}, activeFilter='all', activeGrade='g6a', activeQuizOrders=[], activeRoundId='', parentTarget='kylie', calendarDate=new Date(), roomSelected='';
+function defaults(s){
+ for(const key of ['drafts','seenIds','reviewCounts','graduated','days','taskClaims','petNames','rewardedRainbows','room','sports','examResults','outfitPresets','badges']) {
+   if(key==='seenIds'||key==='outfitPresets'||key==='badges'||key==='examResults') {if(!Array.isArray(s[key]))s[key]=[];}
+   else if(!s[key]||typeof s[key]!=='object'||Array.isArray(s[key]))s[key]={};
+ }
+ s.seenIds=Array.from(new Set([...s.seenIds,...s.masteredIds,...Object.values(s.wrongBySubject||{}).flat()]));
+ s.completedRounds=Number(s.completedRounds)||0;s.perfectRounds=Number(s.perfectRounds)||0;s.reviewSuccess=Number(s.reviewSuccess)||0;
+ s.room.wall ||= '#fae5f0';s.room.floor ||= '#e2b38b';s.room.items ||= [{id:'bed',key:'starter-bed',x:26,y:47},{id:'desk',key:'starter-desk',x:65,y:47},{id:'rug',key:'starter-rug',x:47,y:77}];s.room.owned ||= ['bed','desk','rug'];
+ if(s.avatar==='kylie'&&!s.kylieShortDefaultApplied){
+   if(['hair_default','hair_bob'].includes(s.avatarStyle.hair)&&s.avatarStyle.hairColor==='#3b2416')s.avatarStyle.hair='hair_short';
+   s.kylieShortDefaultApplied=true;
+ }
+ s.avatarStyle.top ||= 'top_default';s.avatarStyle.topColor ||= '#c99fe7';s.avatarStyle.extra ||= 'extra_none';s.avatarStyle.extraColor ||= '#ff91bb';
+ s.ownedAvatarItems=[...new Set([...s.ownedAvatarItems,'top_default','extra_none',...cats().map(c=>s.avatarStyle[c]).filter(Boolean)])];
+ return s;
+}
+const oldSanitize=sanitizeState;
+sanitizeState=raw=>defaults(oldSanitize(raw));
+function dayRecord(date=today()){
+ return state.days[date] ||= {answered:0,right:0,corrected:0,rounds:0,pet:0,stars:0,subjects:{},sport:0};
+}
+const badgeDefs=[
+ ['first','🌱','冒險新手','完成1次挑戰',s=>s.completedRounds>=1],['five','📘','勤學小隊長','完成5次挑戰',s=>s.completedRounds>=5],['twenty','🏆','挑戰達人','完成20次挑戰',s=>s.completedRounds>=20],['perfect','💯','滿分達人','首次滿分',s=>s.perfectRounds>=1],['perfect5','🌟','五次滿分','完成5次滿分',s=>s.perfectRounds>=5],['know10','✏️','知識小芽','累積答對10題',s=>s.masteredIds.length>=10],['know50','📚','知識探險家','累積答對50題',s=>s.masteredIds.length>=50],['know100','🎓','知識達人','累積答對100題',s=>s.masteredIds.length>=100],['know300','🏅','博學探險家','累積答對300題',s=>s.masteredIds.length>=300],['correct1','🌷','重新出發','成功畢業1題',s=>Object.keys(s.graduated).length>=1],['correct10','💡','觀念小老師','成功畢業10題',s=>Object.keys(s.graduated).length>=10],['correct50','🌈','錯題終結者','成功畢業50題',s=>Object.keys(s.graduated).length>=50],['pet','🐾','動物好朋友','首次領養寵物',s=>s.ownedPets.length>=1],['pet3','🐶','寵物之家','領養3隻寵物',s=>s.ownedPets.length>=3],['bond','💗','最佳拍檔','親密度達100',s=>Object.values(s.petAffection).some(n=>n>=100)],['fashion','🎀','穿搭達人','收藏20款配件',s=>s.ownedAvatarItems.filter(id=>!id.endsWith('_none')&&!id.endsWith('_default')).length+s.ownedOutfits.length>=20],['room','🏡','小小設計師','首次布置新家具',s=>s.room.owned.length>3],['exam','📝','考試勇者','完成1次考試',s=>s.examResults.length>=1],['sports','🏅','運動健將','完成3種運動',s=>['swim','dance','jump'].every(k=>s.sports[k]>0)],['calendar','📅','學習旅人','在3個不同日期學習',s=>Object.values(s.days).filter(d=>d.answered>0).length>=3],['all','🎖️','跨科冒險家','答過3科',s=>new Set(Object.values(s.days).flatMap(d=>Object.keys(d.subjects||{}))).size>=3]
+];
+function awardBadges(s){for(const b of badgeDefs){if(!s.badges.includes(b[0])&&b[4](s))s.badges.push(b[0]);}}
+function storeProfile(s,active=false){
+ awardBadges(s);
+ const payload=JSON.stringify(s);localStorage.setItem(getProfileKey(s.avatar),payload);localStorage.setItem(getBackupKey(s.avatar),payload);
+ if(active)localStorage.setItem(ACTIVE_AVATAR_KEY,s.avatar);
+}
+saveState=function(){
+ if(!loggedIn)return;
+ try{storeProfile(state,true);$('save-indicator').textContent='✓ 已儲存 '+new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'});}
+ catch(e){$('save-indicator').textContent='⚠ 存檔失敗，請匯出備份';console.warn(e);}
+ updateHud();
+};
+const baseHud=updateHud;
+updateHud=function(){baseHud();$('btn-avatar-harper').className=state.avatar==='harper'?'px-3 py-1 rounded-full text-sm font-black bg-indigo-600 text-white':'px-3 py-1 rounded-full text-sm font-black text-indigo-700';};
+const origOpenModal=openModal, origCloseModal=closeModal;
+openModal=function(id){if(loggedIn)origOpenModal(id)};
+closeModal=function(id){if(id==='quiz-modal')saveQuizDraft();origCloseModal(id)};
+const origImport=importAllRpgBackup;
+importAllRpgBackup=function(file){if(file&&confirm('匯入會覆蓋備份中相同的角色資料和答題進度。請先匯出目前存檔。確定還原？'))origImport(file)};
+function openLogin(preselect=''){
+ $('login-overlay').classList.remove('hidden');$('game-shell').inert=true;loginChoice=preselect;renderLogin();$('login-pin').value='';$('login-error').textContent='';
+}
+function renderLogin(){
+ $('login-choices').innerHTML=Object.entries(PROFILES).map(([id,p])=>{
+  const role=id==='freddy'?{top:'#77b8e7',sleeve:'#f5d48a',hair:'#36291d',bottom:'#446da3'}:{top:p.color,sleeve:'#f5bbd5',hair:'#6f4d3c',bottom:p.color,hairStyle:'bob'};
+  const st=id==='harper'?{hair:'hair_twintails',hairColor:'#76513e',bottom:'bottom_pleated',bottomColor:p.color}:id==='kylie'?{hair:'hair_short',hairColor:'#6f4d3c',bottom:'bottom_pleated',bottomColor:p.color}:{hair:'hair_short',hairColor:'#36291d'};
+  return '<button type="button" class="login-person '+(loginChoice===id?'selected':'')+'" onclick="chooseLogin(\''+id+'\')"><svg viewBox="-27 -43 54 66">'+renderChibiSprite(role,'front',0,st)+'</svg><b>'+p.name+'</b></button>';
+ }).join('');
+ $('login-chosen').textContent=loginChoice?'登入 '+PROFILES[loginChoice].name:'請先選擇角色';
+ $('login-pin').disabled=!loginChoice;$('login-submit').disabled=!loginChoice||busyLogin;
+}
+function chooseLogin(id){loginChoice=id;renderLogin();$('login-pin').value='';$('login-error').textContent='';$('login-pin').focus()}
+async function loginGame(ev){
+ ev?.preventDefault();if(busyLogin||!loginChoice)return;
+ if($('login-pin').value.trim()!==PROFILES[loginChoice].pin){$('login-error').textContent='密碼不正確，再試一次。';return;}
+ busyLogin=true;renderLogin();$('login-error').textContent='正在載入題庫…';
+ if(loggedIn)saveQuizDraft();closeAllGameModals();const chosen=loginChoice;state=loadState(chosen);state.avatar=chosen;state=defaults(state);
+ activeQuizKey='';activeQuestions=[];activeQuizOrders=[];currentIdx=0;userAnswers=[];quizStreak=0;pendingBuildingId=null;wardrobeDraftStyle=null;currentWrongTab='social';
+ try{await loadAllBanksForAvatar(chosen);updateBankPill(false);loggedIn=true;saveState();$('login-overlay').classList.add('hidden');$('game-shell').inert=false;$('login-pin').value='';showToast('歡迎，'+PROFILES[chosen].name+'！');}
+ catch(e){$('login-error').textContent='題庫載入失敗，請重試。';console.error(e);}
+ finally{busyLogin=false;renderLogin();}
+}
+function closeAllGameModals(){document.querySelectorAll('[id$="-modal"]').forEach(m=>m.classList.add('hidden'));stopDanceLoop();parentUnlocked=false;syncParentModalLockUi();pendingBuildingId=null;}
+function logoutGame(){if(loggedIn){saveQuizDraft();saveState()}closeAllGameModals();loggedIn=false;activeQuizKey='';activeQuestions=[];openLogin()}
+selectAvatar=function(type){if(loggedIn&&type===state.avatar)return;if(loggedIn){saveQuizDraft();saveState();closeAllGameModals()}openLogin(type)};
+function setupUI(){
+ document.body.insertAdjacentHTML('beforeend','<section id="login-overlay" class="login-overlay"><div class="login-card"><div class="login-title">學習大冒險 2.0</div><p>選擇你的冒險夥伴，輸入個人密碼。</p><div id="login-choices" class="login-choices"></div><form onsubmit="loginGame(event)"><label for="login-pin" id="login-chosen">請先選擇角色</label><input id="login-pin" type="password" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="輸入密碼"><div id="login-error" role="status"></div><button type="submit" id="login-submit">開始冒險</button></form></div></section><div id="extra-modal" class="new-overlay hidden"><section class="new-dialog"><header><h2 id="extra-title"></h2><button onclick="closeModal(\'extra-modal\')" aria-label="關閉">✕</button></header><div id="extra-body"></div></section></div>');
+ $('pet-follower').style.pointerEvents='auto';$('pet-follower').addEventListener('click',e=>{e.stopPropagation();openPetCare()});
+ $('parent-modal').querySelector('.max-w-md')?.classList.add('parent-wide');
+}
+function extra(title,body){if(!loggedIn)return;$('extra-title').textContent=title;$('extra-body').innerHTML=body;openModal('extra-modal')}
+function btn(label,action,cls=''){return '<button class="game-btn '+cls+'" onclick="'+action+'">'+label+'</button>'}
+function val(v){return Number(v)||0}
+function filteredQs(subject,grade,filter,rebirth){
+ let qs=rebirth&&filter==='wrong'?questionBank.filter(q=>q.subject===subject):getSubjectQuestions(subject,grade);
+ if(rebirth){
+ const ids=filter==='wrong'?state.wrongBySubject[subject]||[]:state.wrongByExam[getWrongExamKey(subject,grade,filter==='final'?'final':'mid')]||[];
+ qs=qs.filter(q=>ids.includes(q.id));
+ } else if(filter==='mid'||filter==='final') qs=qs.filter(q=>getExamPart(subject,q.unit)===filter);
+ else if(filter!=='all')qs=qs.filter(q=>q.unit===filter);
+ return qs;
+}
+function draftKey(sub,grade,filter,rebirth,exam=0){return getQuizDraftKey(grade,sub,filter,rebirth)+(exam?'_exam_'+exam:'')}
+function readDraft(key){
+ const own=state.drafts[key];if(own?.ids?.length)return own;
+ try{return JSON.parse(localStorage.getItem(key)||'null')}catch{return null}
+}
+function roundDraft(){return {ids:activeQuestions.map(q=>q.id),orders:activeQuizOrders,currentIdx,userAnswers:[...userAnswers],quizStreak,updatedAt:Date.now(),subject:activeSubject,grade:activeGrade,filter:activeFilter,rebirth:isRebirthMode,exam:examMode,roundId:activeRoundId,roundStart,examCount:currentExamCount}}
+let currentExamCount=0;
+saveQuizDraft=function(){
+ if(!loggedIn||!activeQuizKey||!activeQuestions.length)return;
+ state.drafts[activeQuizKey]=roundDraft();
+ try{localStorage.setItem(activeQuizKey,JSON.stringify(state.drafts[activeQuizKey]));}catch(e){}
+ saveState();
+};
+clearQuizDraft=function(key){delete state.drafts[key]; try{localStorage.removeItem(key)}catch{}};
+function uniqueQs(qs){const seen=new Set();return qs.filter(q=>{const key=q.question.trim().replace(/\s+/g,'')+'|'+[...q.options].sort().join('|');if(seen.has(key))return false;seen.add(key);return true})}
+function reshuffleQuestion(q,order){return {...q,options:order.map(i=>q.options[i]),answer:order.indexOf(q.answer)}}
+function safeOrder(q,o){return Array.isArray(o)&&o.length===q.options.length&&new Set(o).size===o.length&&o.every(i=>Number.isInteger(i)&&i>=0&&i<q.options.length)?o:q.options.map((_,i)=>i)}
+function startQuizV2(rebirth,subjectId,unitFilter='all',examCount=0){
+ if(!loggedIn)return;closeModal('extra-modal');const sub=subjectId||'social',grade=state.selectedGrade||PROFILES[state.avatar].grade;
+ const key=draftKey(sub,grade,unitFilter,rebirth,examCount);
+ let original=filteredQs(sub,grade,unitFilter,rebirth);
+ let d=readDraft(key);const all=new Map((rebirth&&unitFilter==='wrong'?questionBank.filter(q=>q.subject===sub):getSubjectQuestions(sub,grade)).map(q=>[q.id,q]));
+ // Rebirth drafts may contain a just-graduated question, so recover from the full current bank.
+ if(d?.ids?.length&&d.ids.every(id=>all.has(id))){
+  original=d.ids.map(id=>all.get(id));activeQuizOrders=original.map((q,i)=>safeOrder(q,d.orders?.[i]));
+  currentIdx=Math.min(original.length-1,Math.max(0,val(d.currentIdx)));
+  userAnswers=original.map((q,i)=>Number.isInteger(d.userAnswers?.[i])&&d.userAnswers[i]>=0&&d.userAnswers[i]<q.options.length?d.userAnswers[i]:null);
+  quizStreak=Math.max(0,val(d.quizStreak));roundStart=d.roundStart||{stars:state.normalStars,rainbow:state.rainbowStars};activeRoundId=d.roundId||'legacy-'+key+'-'+d.updatedAt;
+ }else{
+  original=uniqueQs(original);if(!original.length){showToast('此範圍尚無題目或待複習錯題。');return;}
+  if(!rebirth){let unseen=shuffled(original.filter(q=>!state.seenIds.includes(q.id))),seen=shuffled(original.filter(q=>state.seenIds.includes(q.id)));original=[...unseen,...seen];}
+  else original=shuffled(original);
+  if(examCount&&original.length<examCount){showToast('這個範圍只有 '+original.length+' 道不重複題目，請選較短的考卷。');return}
+  if(examCount)original=original.slice(0,examCount);
+  activeQuizOrders=original.map(q=>shuffled(q.options.map((_,i)=>i)));currentIdx=0;userAnswers=original.map(()=>null);quizStreak=0;
+  roundStart={stars:state.normalStars,rainbow:state.rainbowStars};activeRoundId=Date.now()+'-'+Math.random().toString(36).slice(2);
+ }
+ activeQuestions=original.map((q,i)=>reshuffleQuestion(q,activeQuizOrders[i]));activeQuizKey=key;activeSubject=sub;activeFilter=unitFilter;activeGrade=grade;isRebirthMode=!!rebirth;examMode=!!examCount;currentExamCount=examCount;
+ $('quiz-title').textContent=(SUBJECT_NAMES[sub]||sub)+'｜'+(examMode?'考試模式':rebirth?'錯題複習':rangeLabel(sub,unitFilter));
+ closeModal('subject-menu-modal');closeModal('wrong-modal');openModal('quiz-modal');renderQuestion();saveQuizDraft();
+}
+startQuiz=startQuizV2;
+function rangeLabel(sub,f){const cfg=SUBJECT_UNITS[sub];return f==='all'?'全部單元':f==='mid'?'期中':f==='final'?'期末':f==='wrong'?'錯題本':cfg?.label(parseInt(f.replace(/\D/g,''),10))||f}
+function resumeLatest(){
+ let entries=Object.entries(state.drafts);
+ for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(key?.startsWith('dongmen_rpg_v6_draft_'+state.avatar+'_')&&!state.drafts[key]){const d=readDraft(key);if(d)entries.push([key,d])}}
+ entries=entries.filter(([key,d])=>d?.ids?.length&&/_draft_[a-z]+_g[456][ab]_(social|science|chinese|math)_/.test(key)).sort((a,b)=>b[1].updatedAt-a[1].updatedAt);
+ if(!entries.length){showToast('目前沒有未完成挑戰，選擇學科開始吧！');return;}
+ const [key,d]=entries[0];const m=key.match(/_draft_[a-z]+_(g[456][ab])_(social|science|chinese|math)_(rebirth|normal)_(.+?)(?:_exam_(\d+))?$/);
+ if(!m){showToast('找不到草稿對應的題庫');return;}
+ state.selectedGrade=d.grade||m[1];startQuiz(d.rebirth??m[3]==='rebirth',d.subject||m[2],d.filter||m[4],d.examCount||Number(m[5])||0)
+}
+function progressLabel(qs){if(!qs.length)return '待提供題庫';const seen=qs.filter(q=>state.seenIds.includes(q.id)).length;return (seen===qs.length?'✓ 已練完':seen?'練習中':'尚未練習')+' · '+seen+'/'+qs.length}
+openSubjectMenu=function(subjectId){
+ if(!loggedIn)return;activeSubject=subjectId||'social';const grade=state.selectedGrade,cfg=SUBJECT_UNITS[activeSubject]||SUBJECT_UNITS.social,qs=getSubjectQuestions(activeSubject,grade);
+ $('subject-menu-title').textContent=SUBJECT_NAMES[activeSubject]+' · '+PROFILES[state.avatar].name+' · '+(GRADE_LIST.find(g=>g.id===grade)?.label||grade);
+ const unit=(f,label)=>{const list=filteredQs(activeSubject,grade,f,false),d=readDraft(draftKey(activeSubject,grade,f,false));return '<button class="subject-unit '+(!list.length?'empty':'')+'" '+(!list.length?'disabled':'')+' onclick="startQuiz(false,\''+activeSubject+'\',\''+f+'\')"><b>'+label+'</b><small>'+progressLabel(list)+(d?' · 接續第 '+(val(d.currentIdx)+1)+' 題':'')+'</small></button>'}
+ let html='<div class="subject-full new-toolbar">'+GRADE_LIST.map(g=>btn(g.label,'selectGradeAndRefresh(\''+g.id+'\')',g.id===grade?'primary':'')).join('')+'</div><div class="subject-full">已練習 '+qs.filter(q=>state.seenIds.includes(q.id)).length+' / '+qs.length+' 題</div>';
+ html+='<div class="subject-full subject-grid">'+Array.from({length:cfg.count},(_,i)=>unit(cfg.prefix+(i+1),cfg.label(i+1))).join('')+'</div>';
+ html+='<div class="subject-full subject-grid">'+unit('mid','📝 '+cfg.midLabel)+unit('final','🏁 '+cfg.finalLabel)+unit('all','📚 全部單元')+'</div>';
+ html+='<div class="subject-full new-toolbar">'+btn('期中錯題 '+(state.wrongByExam[getWrongExamKey(activeSubject,grade,'mid')]||[]).length,"startQuiz(true,'"+activeSubject+"','mid')")+btn('期末錯題 '+(state.wrongByExam[getWrongExamKey(activeSubject,grade,'final')]||[]).length,"startQuiz(true,'"+activeSubject+"','final')")+btn('📝 考試模式',"openExamMenu('"+activeSubject+"')",'primary')+'</div>';
+ if(!qs.length)html+='<p class="subject-full">這個科目或年級尚未提供題庫，沒有混用其他人的題目。</p>';
+ $('subject-menu-options').innerHTML=html;openModal('subject-menu-modal')
+};
+function openExamMenu(sub){closeModal('subject-menu-modal');extra('📝 考試模式','<p>全部答完才顯示得分與答案。中途離開可以接續。</p><label>範圍 <select id="exam-range"><option value="all">全部單元</option><option value="mid">期中</option><option value="final">期末</option>'+Array.from({length:SUBJECT_UNITS[sub].count},(_,i)=>'<option value="'+SUBJECT_UNITS[sub].prefix+(i+1)+'">'+SUBJECT_UNITS[sub].label(i+1)+'</option>').join('')+'</select></label><div class="new-toolbar">'+[10,20,50].map(n=>btn(n+' 題',"startQuiz(false,'"+sub+"',document.getElementById('exam-range').value,"+n+")",'primary')).join('')+'</div><p>若題庫不足所選題數，請選較少的題數。</p>')}
+function renderQuestionV2(){
+ const q=activeQuestions[currentIdx];if(!q)return;const chosen=userAnswers[currentIdx];
+ $('q-index').textContent=currentIdx+1;$('q-total').textContent=activeQuestions.length;$('q-topic').textContent=q.unitName||q.topic;$('q-streak').textContent=examMode?'—':quizStreak;$('q-text').textContent=q.question;
+ $('q-meta-badges').textContent=examMode?'考試中 · '+userAnswers.filter(v=>v!==null).length+' / '+activeQuestions.length+' 已作答':(state.masteredIds.includes(q.id)?'已獲過首次答對星星':'首次答對可得⭐')+(isRebirthMode?' · 畢業進度 '+(state.reviewCounts[q.id]||0)+'/3':'');
+ const pet=state.equippedPet;$('quiz-pet-icon').innerHTML=pet?renderPetSvg(pet,getPetOutfit(pet),'front',0):'⭐';
+ $('q-options').innerHTML=q.options.map((opt,i)=>'<button class="answer-choice '+(examMode?(chosen===i?'chosen':''):chosen===null?'':i===q.answer?'correct':i===chosen?'incorrect':'muted')+'" '+(!examMode&&chosen!==null?'disabled':'')+' onclick="answerQuestion('+i+')"><b>'+String.fromCharCode(65+i)+'</b><span>'+esc(opt)+'</span></button>').join('');
+ const exp=$('q-explain-box');exp.classList.toggle('hidden',examMode||chosen===null);
+ if(!examMode&&chosen!==null){$('q-explain-title').textContent=chosen===q.answer?'🎉 答對了！':'💡 正確答案：'+q.options[q.answer];$('q-explain-text').innerHTML=esc(q.whyWrong||q.explanation||'').replace(/&lt;mark&gt;/g,'<mark>').replace(/&lt;\/mark&gt;/g,'</mark>');$('q-tip-box').textContent=q.tip||'';$('q-tip-box').classList.toggle('hidden',!q.tip);}
+ $('btn-prev-q').disabled=currentIdx===0;$('btn-next-q').disabled=chosen===null;$('btn-next-q').textContent=currentIdx===activeQuestions.length-1?(examMode?'交卷':'完成挑戰'):'下一題';$('quiz-mode-badge').textContent=examMode?'考試模式':isRebirthMode?'錯題重練':'進度自動儲存';
+}
+renderQuestion=renderQuestionV2;
+function recordScore(q,idx,rebirth){
+ const sub=q.subject||activeSubject,t=q.unitName||SUBJECT_NAMES[sub],exKey=getWrongExamKey(sub,q.grade||activeGrade,getExamPart(sub,q.unit)),ok=idx===q.answer;
+ const d=dayRecord(),ds=d.subjects[sub]||={answered:0,right:0};d.answered++;ds.answered++;state.seenIds=Array.from(new Set([...state.seenIds,q.id]));
+ state.topicStats[t] ||= {right:0,total:0};state.topicStats[t].total++;
+ state.wrongBySubject[sub] ||= [];state.wrongByExam[exKey] ||= [];
+ if(ok){
+  state.topicStats[t].right++;d.right++;ds.right++;quizStreak++;
+  if(!state.masteredIds.includes(q.id)){state.masteredIds.push(q.id);state.normalStars++;d.stars++;}
+  if(quizStreak%10===0){
+   const block=activeQuestions.slice(Math.max(0,currentIdx-9),currentIdx+1).map(x=>x.id).sort().join('|');if(!state.rewardedRainbows[block]){state.rewardedRainbows[block]=true;state.rainbowStars++;}
+  }
+  if(rebirth&&state.wrongBySubject[sub].includes(q.id)){
+    state.reviewCounts[q.id]=(state.reviewCounts[q.id]||0)+1;d.corrected++;state.reviewSuccess++;
+    if(state.reviewCounts[q.id]>=3){state.graduated[q.id]={subject:sub,date:today()};state.wrongBySubject[sub]=state.wrongBySubject[sub].filter(id=>id!==q.id);for(const k of Object.keys(state.wrongByExam))state.wrongByExam[k]=state.wrongByExam[k].filter(id=>id!==q.id);}
+  }
+ }else{
+  quizStreak=0;state.reviewCounts[q.id]=0;delete state.graduated[q.id];if(!state.wrongBySubject[sub].includes(q.id))state.wrongBySubject[sub].push(q.id);if(!state.wrongByExam[exKey].includes(q.id))state.wrongByExam[exKey].push(q.id);
+ }
+ return ok;
+}
+answerQuestion=function(idx){
+ if(!activeQuestions[currentIdx]||!Number.isInteger(idx)||idx<0||idx>=activeQuestions[currentIdx].options.length||(!examMode&&userAnswers[currentIdx]!==null))return;
+ userAnswers[currentIdx]=idx;
+ if(!examMode){const ok=recordScore(activeQuestions[currentIdx],idx,isRebirthMode);ok?sfxCorrect():sfxWrong();}
+ saveQuizDraft();renderQuestion();
+};
+prevQuestion=function(){if(currentIdx>0){currentIdx--;renderQuestion();saveQuizDraft()}};
+nextQuestion=function(){
+ if(userAnswers[currentIdx]===null)return;
+ if(currentIdx<activeQuestions.length-1){currentIdx++;renderQuestion();saveQuizDraft();return;}
+ const missing=userAnswers.findIndex(v=>v===null);if(missing>=0){currentIdx=missing;renderQuestion();saveQuizDraft();return}
+ finishRound()
+};
+function finishRound(){
+ if(!activeQuizKey)return;const questions=activeQuestions.slice(),answers=userAnswers.slice(),wasExam=examMode,sub=activeSubject;
+ if(examMode){quizStreak=0;questions.forEach((q,i)=>{currentIdx=i;recordScore(q,answers[i],false)});}
+ const rights=questions.filter((q,i)=>q.answer===answers[i]).length,pct=Math.round(100*rights/questions.length),d=dayRecord();
+ d.rounds++;state.completedRounds++;if(pct===100)state.perfectRounds++;
+ if(wasExam)state.examResults.unshift({date:today(),subject:sub,grade:activeGrade,range:activeFilter,count:questions.length,right:rights});
+ const earned=Math.max(0,state.normalStars-roundStart.stars),rb=Math.max(0,state.rainbowStars-roundStart.rainbow),key=activeQuizKey;
+ clearQuizDraft(key);activeQuizKey='';activeQuestions=[];origCloseModal('quiz-modal');saveState();sfxWin();launchConfetti();
+ const wrong=questions.map((q,i)=>({q,a:answers[i]})).filter(x=>x.q.answer!==x.a);
+ extra(wasExam?'📝 考試完成':'🏆 挑戰完成','<div class="score-row"><div><b>'+rights+'/'+questions.length+'</b>答對</div><div><b>'+pct+'%</b>正確率</div><div><b>+'+earned+' ⭐</b>星星 · 🌈 '+rb+'</div></div><p>每一道題都是一次學習機會！</p><div class="new-toolbar">'+btn('複習錯題',"closeModal('extra-modal');openWrongRebirth();switchWrongTab('"+sub+"')",'primary')+btn('回到校園',"closeModal('extra-modal')")+'</div><h3>本次待加強題目 ('+wrong.length+')</h3>'+wrong.map(({q,a})=>'<article class="review-card"><b>'+esc(q.question)+'</b><p>你的答案：'+esc(q.options[a])+'</p><p>正確答案：'+esc(q.options[q.answer])+'</p><p>'+esc(q.whyWrong||q.explanation)+'</p></article>').join(''));
+}
+renderWrongTabContent=function(){
+ const sub=currentWrongTab,list=questionBank.filter(q=>q.subject===sub&&(state.wrongBySubject[sub]||[]).includes(q.id)),grad=questionBank.filter(q=>q.subject===sub&&state.graduated[q.id]);
+ $('wrong-modal-content').innerHTML='<div class="new-toolbar">'+btn('開始重練 '+list.length+' 題',"startQuiz(true,'"+sub+"','wrong')",'primary')+'<span>畢業 '+grad.length+' 題</span></div>'+(!list.length?'<p>目前沒有待複習錯題。</p>':'')+list.map(q=>'<article class="review-card"><b>'+esc(q.question)+'</b><p>連續複習答對 '+(state.reviewCounts[q.id]||0)+' / 3</p></article>').join('')+'<details><summary>已學會（'+grad.length+' 題）</summary>'+grad.map(q=>'<p>'+esc(q.question)+'</p>').join('')+'</details>';
+};
+/* Original illustrated character system, extended with wearable vector layers. */
+PETS.forEach(p=>p.cost=50);OUTFITS.forEach(o=>o.cost=5);
+const wearItems={
+ hair:[['sidepart','旁分短髮'],['braids','雙辮子'],['highpony','高馬尾'],['lowpony','低馬尾'],['doublebun','雙丸子頭'],['fluffy','蓬鬆短捲髮']],
+ hat:[['bow','蝴蝶結髮飾'],['bunny','兔耳髮箍'],['bear','小熊帽'],['flower','小花髮夾'],['crown','小皇冠'],['straw','草編遮陽帽'],['star','星星髮夾'],['headset','耳罩式耳機'],['beanie','針織毛帽'],['rain','雨帽'],['frog','青蛙帽'],['ribbon','絲帶髮箍']],
+ bottom:[['overalls','吊帶褲'],['culottes','寬褲'],['sport','運動短褲'],['denim','牛仔裙'],['tutu','蓬蓬裙'],['overdress','吊帶裙']],
+ bag:[['bear','小熊背包'],['rabbit','兔兔提袋'],['satchel','郵差包'],['heart','愛心小包'],['star','星星背包'],['lunch','便當袋'],['bottle','水壺'],['book','小書包']],
+ top:[['default','預設上衣'],['hoodie','連帽外套'],['sailor','水手服'],['collar','學院襯衫'],['bow','蝴蝶結上衣'],['sport','運動球衣'],['cardigan','針織開衫'],['stripe','條紋上衣'],['rain','雨衣'],['pocket','口袋上衣'],['vest','背心外套'],['floral','花朵上衣']],
+ extra:[['none','無飾品'],['glasses','圓圓眼鏡'],['heartglass','愛心眼鏡'],['scarf','小圍巾'],['tie','絲帶領結'],['wings','蝴蝶翅膀'],['cape','短披風'],['wand','星星手杖'],['umbrella','彩色雨傘'],['drink','珍珠奶茶'],['flower','小花束'],['book','閱讀小書'],['medal','運動獎牌'],['necklace','星星項鍊']]
+};
+for(const [cat,items] of Object.entries(wearItems)){
+ AVATAR_CATALOG[cat] ||= []; for(const [id,name] of items)AVATAR_CATALOG[cat].push({id:cat+'_'+id,name,cost:['default','none'].includes(id)?0:['hair','hat','extra'].includes(cat)?5:10});
+}
+for(const [cat,items] of Object.entries(AVATAR_CATALOG))for(const i of items)i.cost=i.cost===0?0:(['hair','hat','extra'].includes(cat)?5:10);
+const oldHair=renderAvatarHairOverlay,oldHat=renderAvatarHatOverlay,oldBottom=renderAvatarBottomOverlay,oldBag=renderAvatarBagOverlay;
+renderAvatarHairOverlay=function(id,c,d){
+ c=c||'#6e4c37';if(id==='hair_bob'&&d==='front')return '<path d="M-10.6 -17 Q-12 -25 0 -26 Q12 -25 10.6 -17 L7 -18 L4 -20 L2 -17 L-3 -20 L-7 -17Z" fill="'+c+'"/><path d="M-10 -17 L-11 -9 L-8 -11 L-8 -17Z M10 -17 L11 -9 L8 -11 L8 -17Z" fill="'+c+'"/>'; const base=oldHair(id,c,d);if(base||!id||id==='hair_default')return base;
+ const side=d==='left'?-1:1;
+ const shapes={
+  sidepart:'<path d="M-11 -16 Q-14 -28 1 -26 Q13 -25 12 -16 Q4 -19 0 -23 Q-3 -17 -11 -16Z" />',
+  braids:'<path d="M-12 -19 Q-18 -13 -12 -3 Q-17 1 -11 8 M12 -19 Q18 -13 12 -3 Q17 1 11 8" stroke-width="6" stroke-linecap="round" fill="none"/>',
+  highpony:'<path d="M7 -22 Q24 -30 17 -6 Q9 -8 12 -18Z"/>',
+  lowpony:'<path d="M-7 -14 Q-23 -10 -13 10 Q-3 7 -9 -3Z"/>',
+  doublebun:'<circle cx="-10" cy="-25" r="6"/><circle cx="10" cy="-25" r="6"/>',
+  fluffy:'<path d="M-12 -15 Q-18 -24 -10 -25 Q-7 -32 0 -27 Q8 -31 11 -25 Q19 -23 12 -15 Q0 -21 -12 -15Z"/>'
+ };
+ return '<g fill="'+c+'" stroke="'+c+'" '+(d==='left'?'transform="scale(-1 1)"':'')+'>'+(shapes[id.slice(5)]||'')+'</g>';
+};
+renderAvatarHatOverlay=function(id,c,d){
+ const base=oldHat(id,c,d);if(base||!id||id==='hat_none')return base;c=c||'#f499bc';
+ const bow='<path d="M0 -25 L-9 -29 Q-11 -24 -9 -21 L0 -24 L9 -29 Q11 -24 9 -21Z" fill="'+c+'" stroke="#fff" stroke-width=".7"/><circle cy="-25" r="2.8" fill="#fff0c2"/>';
+ const flower='<g transform="translate(8 -22)">'+[0,72,144,216,288].map(a=>'<ellipse transform="rotate('+a+')" cy="-3" rx="2.4" ry="3.4" fill="'+c+'"/>').join('')+'<circle r="2.1" fill="#ffe17a"/></g>';
+ const star='<path d="M8 -30 L10 -25 16 -25 11 -21 13 -15 8 -19 3 -15 5 -21 0 -25 6 -25Z" fill="'+c+'" stroke="#fff" stroke-width=".9"/>';
+ const map={
+ bow:bow,bunny:'<ellipse cx="-6" cy="-30" rx="3.9" ry="10" fill="#fff8ef" stroke="'+c+'"/><ellipse cx="6" cy="-30" rx="3.9" ry="10" fill="#fff8ef" stroke="'+c+'"/><ellipse cx="-6" cy="-30" rx="1.7" ry="7" fill="'+c+'"/><ellipse cx="6" cy="-30" rx="1.7" ry="7" fill="'+c+'"/><path d="M-11 -21 Q0 -28 11 -21" fill="none" stroke="'+c+'" stroke-width="2.5"/>',
+ bear:'<circle cx="-9" cy="-28" r="5.5" fill="'+c+'"/><circle cx="9" cy="-28" r="5.5" fill="'+c+'"/><path d="M-12 -20 A12 11 0 0 1 12 -20Z" fill="'+c+'"/><circle cy="-24" r="3.6" fill="#fff0d4"/>',
+ flower:flower,crown:'<path d="M-10 -26 L-7 -33 -2 -27 2 -34 7 -27 11 -33 9 -21 -9 -21Z" fill="#f8cb60" stroke="#aa7d2c"/><circle cy="-28" r="1.8" fill="'+c+'"/>',
+ straw:'<ellipse cy="-21" rx="17" ry="4" fill="#e5bf75"/><path d="M-10 -22 Q-10 -31 0 -31 Q10 -31 10 -22Z" fill="#f1d49d"/><path d="M-10 -23 H10" stroke="'+c+'" stroke-width="3"/>',
+ star:star,headset:'<path d="M-11 -16 C-17 -36 17 -36 11 -16" fill="none" stroke="'+c+'" stroke-width="3.5"/><rect x="-14" y="-20" width="5.5" height="11" rx="2.5" fill="'+c+'"/><rect x="8.5" y="-20" width="5.5" height="11" rx="2.5" fill="'+c+'"/>',
+ beanie:'<circle cy="-32" r="4" fill="#fff3d0"/><path d="M-11 -20 Q-13 -32 0 -32 Q13 -32 11 -20Z" fill="'+c+'"/><rect x="-12" y="-22" width="24" height="4" rx="2" fill="'+c+'" stroke="#fff" stroke-width=".7"/>',
+ rain:'<path d="M-15 -20 Q0 -38 15 -20 L14 -17 H-14Z" fill="'+c+'" stroke="#fff" stroke-width=".9"/>',
+ frog:'<circle cx="-8" cy="-28" r="4.6" fill="#98daa3"/><circle cx="8" cy="-28" r="4.6" fill="#98daa3"/><circle cx="-8" cy="-29" r="1.5" fill="#253b30"/><circle cx="8" cy="-29" r="1.5" fill="#253b30"/><path d="M-12 -20 Q0 -33 12 -20Z" fill="#98daa3"/>',
+ ribbon:'<path d="M-11 -21 Q0 -31 11 -21" stroke="'+c+'" stroke-width="3" fill="none"/><g transform="translate(8 -1) scale(.7)">'+bow+'</g>'
+ };return '<g '+(d==='left'?'transform="scale(-1 1)"':'')+'>'+(map[id.slice(4)]||'')+'</g>'
+};
+renderAvatarBottomOverlay=function(id,c){
+ const k=id?.slice(7);
+ if(k==='overalls'||k==='overdress')return '<path d="M-6 -4 H-3 V2 H3 V-4 H6 V7 H-6Z" fill="'+c+'" stroke="#fff" stroke-width=".55"/><path d="M-7 4 H7 L'+(k==='overdress'?'12 15 H-12':'7 13 H-7')+'Z" fill="'+c+'"/><circle cx="-4" cy="1" r="1" fill="#ffe38d"/><circle cx="4" cy="1" r="1" fill="#ffe38d"/>';
+ if(k==='tutu')return '<path d="M-8 4 H8 L13 13 Q8 16 3 13 Q0 16 -3 13 Q-8 16 -13 13Z" fill="'+c+'" stroke="#fff" stroke-width=".8"/>';
+ if(k==='denim')return '<path d="M-8 4 H8 L10 13 H-10Z" fill="'+c+'"/><path d="M-6 6 H6 M0 6 V13" stroke="#fff" stroke-width=".7"/>';
+ if(k==='culottes'||k==='sport')return '<path d="M-8 4 H8 L10 13 H2 L0 7 -2 13 H-10Z" fill="'+c+'"/><path d="M-7 6 V12 M7 6 V12" stroke="#fff" stroke-width=".7"/>';
+ return oldBottom(id,c);
+};
+renderAvatarBagOverlay=function(id,c,d){
+ if(!id||!wearItems.bag.find(([k])=>'bag_'+k===id))return oldBag(id,c,d);
+ const k=id.slice(4),x=d==='left'?-9:d==='right'?5:d==='back'?-5:5,y=d==='back'?-4:1,handle='<path d="M2 0 Q4 -5 7 0" fill="none" stroke="#fff" stroke-width="1.2"/>';
+ let body='<rect width="10" height="10" rx="3" fill="'+c+'" stroke="#fff" stroke-width=".7"/>'+handle;
+ if(k==='bear'||k==='rabbit'){body+='<circle cx="1" cy="0" r="2.2" fill="'+c+'"/><circle cx="9" cy="0" r="2.2" fill="'+c+'"/>'+(k==='rabbit'?'<ellipse cx="2" cy="-3" rx="2" ry="4" fill="'+c+'"/><ellipse cx="8" cy="-3" rx="2" ry="4" fill="'+c+'"/>':'')+'<circle cx="3" cy="4" r=".7" fill="#493522"/><circle cx="7" cy="4" r=".7" fill="#493522"/><ellipse cx="5" cy="6" rx="2" ry="1.5" fill="#fff1d8"/>'}
+ if(k==='heart')body='<path d="M5 10 C-8 3 0 -6 5 0 C11 -6 18 3 5 10Z" fill="'+c+'" stroke="#fff" stroke-width=".7"/>';
+ if(k==='star')body+='<path d="M5 1 L6 4 9 4 7 6 8 9 5 7 2 9 3 6 1 4 4 4Z" fill="#ffef9d"/>';
+ if(k==='bottle')body='<rect x="2" width="6" height="13" rx="3" fill="'+c+'" stroke="#fff" stroke-width=".8"/><rect x="3" y="-2" width="4" height="3" rx="1" fill="#e3e3e3"/>';
+ if(k==='book'||k==='satchel'||k==='lunch')body+='<path d="M1 2 Q5 6 9 2" stroke="#fff" stroke-width="1" fill="none"/><circle cx="5" cy="5" r="1" fill="#ffe8a8"/>';
+ return '<g transform="translate('+x+' '+y+')">'+body+'</g>';
+};
+function renderExtraWear(st,d){
+ if(!st)return '';const c=st.extraColor||'#f499bc', t=st.top||'top_default',tc=st.topColor||'#d7b5ed', k=st.extra||'extra_none', side=d==='left'?-1:1;let s='';
+ if(t!=='top_default'){
+ const topShape={hoodie:'<path d="M-7 -5 Q0 1 7 -5 M-2 -3 V2 M2 -3 V2" stroke="#fff" fill="none" stroke-width=".9"/>',sailor:'<path d="M-7 -5 L0 2 7 -5" fill="none" stroke="#fff" stroke-width="2.2"/>',collar:'<path d="M-7 -5 L-2 -1 0 -4 2 -1 7 -5" fill="#fff"/>',bow:'<path d="M-4 -3 L0 0 -4 3Z M4 -3 L0 0 4 3Z" fill="#fff5d2"/>',sport:'<path d="M-5 -1 H5 M-3 2 H3" stroke="#fff" stroke-width="1.5"/>',cardigan:'<path d="M0 -5 V6" stroke="#fff"/><circle cy="0" r=".8" fill="#fff"/><circle cy="3" r=".8" fill="#fff"/>',stripe:'<path d="M-7 -2 H7 M-7 2 H7 M-6 5 H6" stroke="#fff" stroke-width="1"/>',rain:'<path d="M0 -5 V6" stroke="#fff" stroke-width="1.3"/><circle cy="0" r="1" fill="#fff"/>',pocket:'<rect x="2" y="0" width="4" height="4" rx="1" fill="#fff9" stroke="#fff" stroke-width=".6"/>',vest:'<path d="M-7 -5 L-3 1 0 -4 3 1 7 -5" stroke="#fff" fill="none"/>',floral:'<circle cx="-3" cy="0" r="2.4" fill="#fff"/><circle cx="3" cy="3" r="2.4" fill="#fff"/><circle cx="-3" cy="0" r=".9" fill="#f9d36e"/><circle cx="3" cy="3" r=".9" fill="#f9d36e"/>'};
+ if(d!=='back')s+='<g '+(d==='left'||d==='right'?'transform="scale(.68 1)"':'')+'>'+(topShape[t.slice(4)]||'')+'</g>';
+ else s+='<path d="M-5 -4 Q0 -1 5 -4" stroke="#fff" stroke-width=".9" fill="none"/>';
+ }
+ const glasses=d==='front'?'<circle cx="-4" cy="-14" r="3.6"/><circle cx="4" cy="-14" r="3.6"/><path d="M-.4 -14 H.4"/>':d==='back'?'':'<circle cx="'+(side*4.4)+'" cy="-14" r="3.5"/><path d="M-8 -14 H8"/>';
+ const map={glasses:'<g stroke="'+c+'" stroke-width="1.1" fill="none">'+glasses+'</g>',heartglass:'<g stroke="'+c+'" stroke-width="1.4" fill="none">'+glasses+'</g>',scarf:'<path d="M-8 -5 Q0 -1 8 -5" stroke="'+c+'" stroke-width="4" fill="none"/><rect x="4" y="-4" width="3" height="10" rx="1" fill="'+c+'"/>',tie:'<path d="M-5 -4 L0 -1 -5 2Z M5 -4 L0 -1 5 2Z" fill="'+c+'"/><circle cy="-1" r="1.3" fill="#fff"/>',wings:'<path d="M-8 -2 Q-24 -17 -19 2 Q-23 14 -7 5 M8 -2 Q24 -17 19 2 Q23 14 7 5" fill="'+c+'" opacity=".86" stroke="#fff" stroke-width="1"/>',cape:'<path d="M-7 -4 H7 L13 13 Q0 9 -13 13Z" fill="'+c+'" opacity=".8"/>',wand:'<path d="M13 7 L17 -10" stroke="#a8794a" stroke-width="1.7"/><path d="M17 -16 L18 -12 23 -12 19 -9 20 -5 17 -8 13 -5 14 -9 11 -12 16 -12Z" fill="'+c+'"/>',umbrella:'<path d="M15 7 V-31 Q15 -35 11 -35" fill="none" stroke="#805840" stroke-width="1.5"/><path d="M-3 -32 Q15 -56 33 -32 Q24 -35 15 -32 Q6 -35 -3 -32Z" fill="'+c+'" stroke="#fff" stroke-width=".8"/>',drink:'<path d="M11 0 H18 L17 12 H12Z" fill="#d6a977" stroke="#fff" stroke-width=".8"/><path d="M14 0 L16 -5" stroke="'+c+'" stroke-width="1.2"/><circle cx="14" cy="9" r="1.1" fill="#60412c"/><circle cx="16" cy="10" r="1.1" fill="#60412c"/>',flower:'<path d="M14 9 L17 -2 M14 9 L11 -2" stroke="#65a46c" stroke-width="1.3"/><circle cx="16" cy="-4" r="4" fill="'+c+'"/><circle cx="10" cy="-1" r="3.5" fill="#ffdda0"/>',book:'<rect x="10" y="-1" width="9" height="12" rx="1" fill="'+c+'" stroke="#fff"/><path d="M13 0 V10" stroke="#fff"/>',medal:'<path d="M-3 -5 L0 1 3 -5" stroke="'+c+'" stroke-width="2" fill="none"/><circle cy="3" r="3" fill="#f6ce55" stroke="#ce9a32"/>',necklace:'<path d="M-6 -5 Q0 4 6 -5" fill="none" stroke="'+c+'" stroke-width="1.4"/><circle cy="1" r="2" fill="#ffdc7c"/>'};
+ if(k!=='extra_none'&&(!(d==='back')||['extra_wings','extra_cape','extra_umbrella','extra_wand','extra_drink','extra_book','extra_flower'].includes(k)))s+='<g '+(d==='left'?'transform="scale(-1 1)"':'')+'>'+(map[k.slice(6)]||'')+'</g>';
+ return s;
+}
+function renderPresets(){
+ $('outfit-presets').innerHTML=btn('＋收藏目前穿搭','savePreset()')+state.outfitPresets.map((p,i)=>btn(esc(p.name),'applyPreset('+i+')')+btn('×','deletePreset('+i+')')).join('');
+}
+function savePreset(){if(state.outfitPresets.length>=12){showToast('最多收藏12套造型');return}let name=prompt('為這套穿搭取名字','造型 '+(state.outfitPresets.length+1));if(!name?.trim())return;state.outfitPresets.push({name:name.trim().slice(0,20),style:cp(state.avatarStyle)});saveState();renderPresets()}
+function applyPreset(i){const p=state.outfitPresets[i];if(!p)return;wardrobeDraftStyle=cp(p.style);confirmWardrobeOutfit()}
+function deletePreset(i){state.outfitPresets.splice(i,1);saveState();renderPresets()}
+buyPet=function(id){const p=PETS.find(p=>p.id===id);if(!p)return;if(state.ownedPets.includes(id)){equipPet(id);return}if(state.normalStars<p.cost){showToast('需要 ⭐ '+p.cost);return}state.normalStars-=p.cost;state.ownedPets.push(id);state.equippedPet=id;state.equippedOutfit='';state.petOutfits[id]='';state.petAffection[id] ||= 0;saveState();sfxWin();renderShopContent();showToast('新的寵物夥伴加入了！')};
+buyOutfit=function(id){const o=OUTFITS.find(o=>o.id===id);if(!o)return;if(!state.ownedOutfits.includes(id)){if(state.normalStars<o.cost){showToast('星星不足');return}state.normalStars-=o.cost;state.ownedOutfits.push(id);}if(state.equippedPet)state.petOutfits[state.equippedPet]=id;saveState();renderShopContent()};
+const originalEquipPet=equipPet;
+equipPet=function(id){if(!state.ownedPets.includes(id))return;originalEquipPet(id)};
+const originalEquipOutfit=equipOutfitForPet;
+equipOutfitForPet=function(pet,id){if(!state.ownedPets.includes(pet)||id&&!state.ownedOutfits.includes(id))return;originalEquipOutfit(pet,id)};
+function openPetCare(){
+ const id=state.equippedPet,p=PETS.find(x=>x.id===id);
+ if(!p){extra('🐾 寵物互動','<p>目前還沒有跟隨寵物，可以到許願屋挑選夥伴，每隻50顆星星。</p>'+btn('前往寵物店',"closeModal('extra-modal');openShopModal('pets')",'primary'));return}
+ extra('🐾 寵物互動','<div class="pet-care"><div id="pet-care-sprite">'+renderPetSvg(id,getPetOutfit(id),'front',0)+'</div><h3>'+esc(state.petNames[id]||p.name)+'</h3><div>❤️ '+getPetAffection(id)+' 親密度</div><div class="progress-track"><i style="width:'+Math.min(100,getPetAffection(id))+'%"></i></div><p id="pet-message">和寵物一起休息一下吧！</p><div class="new-toolbar">'+btn('✋ 摸摸頭',"petInteract('pat')",'primary')+btn('🥕 餵食',"petInteract('feed')")+btn('取名字','renamePet()')+btn('🎀 換裝',"closeModal('extra-modal');openShopModal('dressing')")+'</div><div class="new-toolbar">'+state.ownedPets.map(x=>btn(esc(state.petNames[x]||PETS.find(p=>p.id===x)?.name),"switchCarePet('"+x+"')",x===id?'primary':'')).join('')+'</div></div>')
+}
+function switchCarePet(id){if(state.ownedPets.includes(id)){state.equippedPet=id;saveState();openPetCare()}}
+function renamePet(){let n=prompt('寵物的新名字',state.petNames[state.equippedPet]||'');if(n?.trim()){state.petNames[state.equippedPet]=n.trim().slice(0,16);saveState();openPetCare()}}
+function petInteract(action){if(!state.equippedPet)return;const d=dayRecord();d.pet++;addPetAffection(state.equippedPet,action==='feed'?3:2);saveState();openPetCare();$('pet-care-sprite').classList.add('pet-happy');$('pet-message').textContent=action==='feed'?'好吃！謝謝你！ ❤️':'好開心！ ❤️';sfxCorrect()}
+/* Room: free placement within the floor, persistent inventory and decoration. */
+const furniture=[
+ ['bed','小床',10,'#efabc9'],['desk','書桌',10,'#ddb387'],['rug','圓地毯',5,'#a9c9ed'],['chair','椅子',5,'#97cbbb'],['shelf','書櫃',10,'#e5b582'],['lamp','檯燈',5,'#ffd878'],['plant','盆栽',5,'#90caa0'],['sofa','小沙發',10,'#bca5e4'],['petbed','寵物床',5,'#f6b5af'],['toy','熊熊玩偶',5,'#d6a782'],['curtain','窗簾',5,'#b5d5f1'],['picture','牆面小畫',5,'#f7cf7c']
+];
+function furnitureSVG(id,c){
+ const p='#634e4b',w='#fffaf0',g='stroke="'+p+'" stroke-width="2" stroke-linejoin="round"';
+ const d={
+ bed:'<path d="M9 72 V23 H20 V51 H85 V72" fill="#b48163" '+g+'/><rect x="15" y="42" width="72" height="30" rx="6" fill="'+c+'" '+g+'/><rect x="19" y="43" width="22" height="17" rx="5" fill="'+w+'"/><path d="M44 44 H86 V63 H44Z" fill="#ffdce9"/><path d="M20 72 V80 M82 72 V80" '+g+'/>',
+ desk:'<rect x="13" y="36" width="74" height="12" rx="4" fill="'+c+'" '+g+'/><path d="M18 48 V78 M80 48 V78" stroke="#9a6b4e" stroke-width="8"/><rect x="57" y="49" width="25" height="18" rx="3" fill="#e9c7a9" '+g+'/><circle cx="70" cy="57" r="2" fill="'+p+'"/><rect x="26" y="23" width="31" height="13" rx="2" fill="#f4fbff" '+g+'/>',
+ rug:'<ellipse cx="50" cy="61" rx="43" ry="22" fill="'+c+'" '+g+'/><ellipse cx="50" cy="61" rx="31" ry="14" fill="#ffffff55" stroke="#fff" stroke-dasharray="4 4"/><path d="M38 61 Q50 49 62 61 Q50 73 38 61Z" fill="#fff8"/>',
+ chair:'<rect x="30" y="20" width="42" height="35" rx="9" fill="'+c+'" '+g+'/><rect x="24" y="52" width="51" height="14" rx="5" fill="#def4de" '+g+'/><path d="M31 66 V82 M68 66 V82" stroke="#9a6b4e" stroke-width="5"/>',
+ shelf:'<rect x="17" y="12" width="63" height="70" rx="4" fill="'+c+'" '+g+'/><path d="M20 37 H77 M20 59 H77" stroke="#986f53" stroke-width="4"/>'+[0,1,2,3,4].map((x)=>'<rect x="'+(23+x*10)+'" y="'+(x%2?22:18)+'" width="8" height="'+(x%2?14:18)+'" fill="'+['#d787a8','#8eb9de','#f7d882','#99cdb4','#bca1df'][x]+'"/>').join('')+'<rect x="27" y="42" width="17" height="15" rx="4" fill="#c5a089"/><rect x="49" y="65" width="21" height="13" rx="3" fill="#fff5ce"/>',
+ lamp:'<path d="M50 35 V76" stroke="#b78869" stroke-width="5"/><ellipse cx="50" cy="78" rx="18" ry="5" fill="#b78869"/><path d="M29 40 L36 15 H65 L72 40Z" fill="'+c+'" '+g+'/><ellipse cx="50" cy="40" rx="21" ry="4" fill="#ffedb7"/>',
+ plant:'<path d="M50 60 V22 M50 41 Q15 14 21 43 Q34 52 50 49 M50 50 Q82 24 83 45 Q62 62 50 57" fill="'+c+'" stroke="#518e58" stroke-width="3"/><path d="M34 58 H66 L61 82 H39Z" fill="#d69a78" '+g+'/>',
+ sofa:'<rect x="17" y="24" width="66" height="38" rx="13" fill="'+c+'" '+g+'/><rect x="10" y="45" width="80" height="27" rx="10" fill="'+c+'" '+g+'/><rect x="23" y="52" width="54" height="14" rx="5" fill="#fff4"/><rect x="8" y="38" width="16" height="34" rx="7" fill="'+c+'" '+g+'/><rect x="76" y="38" width="16" height="34" rx="7" fill="'+c+'" '+g+'/><path d="M20 73 V81 M80 73 V81" '+g+'/>',
+ petbed:'<ellipse cx="50" cy="65" rx="39" ry="21" fill="'+c+'" '+g+'/><ellipse cx="50" cy="59" rx="27" ry="12" fill="#fff4dd"/><path d="M46 70 Q50 64 54 70" fill="none" stroke="#fff" stroke-width="3"/>',
+ toy:'<circle cx="31" cy="27" r="11" fill="'+c+'" '+g+'/><circle cx="69" cy="27" r="11" fill="'+c+'" '+g+'/><ellipse cx="50" cy="66" rx="20" ry="20" fill="'+c+'" '+g+'/><circle cx="50" cy="42" r="25" fill="'+c+'" '+g+'/><ellipse cx="50" cy="49" rx="11" ry="8" fill="#fbe5c9"/><circle cx="42" cy="40" r="2.3" fill="'+p+'"/><circle cx="58" cy="40" r="2.3" fill="'+p+'"/><ellipse cx="50" cy="46" rx="3" ry="2" fill="'+p+'"/>',
+ curtain:'<rect x="14" y="14" width="72" height="54" rx="3" fill="#dff1ff" '+g+'/><path d="M50 14 V68 M14 40 H86" '+g+'/><path d="M14 13 Q40 40 26 68 H9 V13Z M86 13 Q60 40 74 68 H91 V13Z" fill="'+c+'" '+g+'/><path d="M8 12 H92" stroke="#b98b68" stroke-width="5"/>',
+ picture:'<rect x="20" y="15" width="60" height="50" rx="3" fill="'+c+'" '+g+'/><rect x="26" y="21" width="48" height="38" fill="#e4f2ff"/><circle cx="62" cy="30" r="6" fill="#f8d97f"/><path d="M26 58 L43 34 55 48 64 38 74 58Z" fill="#8ebb9b"/>'
+ };
+ return '<svg viewBox="0 0 100 90" aria-hidden="true">'+(d[id]||'')+'</svg>';
+}
+function openHome(){
+ roomSelected=state.room.items.some(x=>x.key===roomSelected)?roomSelected:'';
+ const room=state.room,selected=room.items.find(x=>x.key===roomSelected);
+ let html='<div class="room-scene" id="room-scene" style="--wall:'+room.wall+';--floor:'+room.floor+'" onclick="placeRoomItem(event)"><div class="room-window"><i></i><i></i></div><div class="room-baseboard"></div>';
+ html+=room.items.map(item=>{const f=furniture.find(x=>x[0]===item.id);return f?'<button title="'+f[1]+'" class="room-item '+(item.key===roomSelected?'on':'')+'" style="left:'+item.x+'%;top:'+item.y+'%" onclick="event.stopPropagation();selectRoomItem(\''+item.key+'\')">'+furnitureSVG(f[0],f[3])+'</button>':''}).join('');
+ html+='<div class="room-avatar"><svg viewBox="-28 -43 56 66">'+renderChibiSprite(getProtagonistRole(),'front',0,state.avatarStyle)+'</svg></div></div><p>點選家具，再點房間內想擺放的位置。'+(selected?' 已選取 '+furniture.find(f=>f[0]===selected.id)?.[1]:'')+'</p><div class="new-toolbar">'+(selected?btn('收回家具','removeRoomItem()'):'')+'<label>牆面 <input type="color" value="'+room.wall+'" onchange="setRoomColor(\'wall\',this.value)"></label><label>地板 <input type="color" value="'+room.floor+'" onchange="setRoomColor(\'floor\',this.value)"></label></div><h3>家具商店與收藏</h3><div class="furniture-grid">';
+ html+=furniture.map(f=>{const owned=room.owned.includes(f[0]),placed=room.items.some(x=>x.id===f[0]);return '<button class="furniture-card" '+(placed?'disabled':'')+' onclick="getFurniture(\''+f[0]+'\')">'+furnitureSVG(f[0],f[3])+'<b>'+f[1]+'</b><small>'+(placed?'已擺放':owned?'擺放':'⭐ '+f[2])+'</small></button>'}).join('');html+='</div>';extra('🏡 '+PROFILES[state.avatar].name+' 的專屬小屋',html)
+}
+function selectRoomItem(key){roomSelected=key;openHome()}
+function placeRoomItem(e){if(!roomSelected)return;const r=$('room-scene').getBoundingClientRect(),item=state.room.items.find(x=>x.key===roomSelected);if(!item)return;item.x=Math.max(12,Math.min(88,(e.clientX-r.left)/r.width*100));item.y=Math.max(20,Math.min(91,(e.clientY-r.top)/r.height*100));saveState();openHome()}
+function removeRoomItem(){state.room.items=state.room.items.filter(x=>x.key!==roomSelected);roomSelected='';saveState();openHome()}
+function setRoomColor(key,v){if(/^#[0-9a-f]{6}$/i.test(v)){state.room[key]=v;saveState();openHome()}}
+function getFurniture(id){const f=furniture.find(x=>x[0]===id);if(!f||state.room.items.some(x=>x.id===id))return;if(!state.room.owned.includes(id)){if(state.normalStars<f[2]){showToast('星星不足');return}state.normalStars-=f[2];state.room.owned.push(id)}roomSelected=id+'-'+Date.now();state.room.items.push({id,key:roomSelected,x:50,y:65});saveState();openHome()}
+
+const tasks=[['questions','完成10道題目','answered',10,3],['review','訂正3道錯題','corrected',3,3],['round','完成1次科目挑戰','rounds',1,2],['pet','和寵物互動1次','pet',1,1]];
+function openDaily(){
+ const d=dayRecord(),claims=state.taskClaims[today()]||{};
+ extra('📋 今日小任務','<p>'+today()+' · 自由選擇，沒有完成也不會扣點。</p>'+tasks.map(([id,name,key,goal,amount])=>'<div class="task-card"><div><b>'+name+'</b><small>'+Math.min(goal,val(d[key]))+' / '+goal+' · ⭐ '+amount+'</small><div class="progress-track"><i style="width:'+Math.min(100,val(d[key])/goal*100)+'%"></i></div></div><button class="game-btn '+(!claims[id]&&val(d[key])>=goal?'primary':'')+'" '+(claims[id]||val(d[key])<goal?'disabled':'')+' onclick="claimTask(\''+id+'\')">'+(claims[id]?'已領取':'領取星星')+'</button></div>').join(''))
+}
+function claimTask(id){const t=tasks.find(x=>x[0]===id),d=dayRecord();if(!t||val(d[t[2]])<t[3])return;const claims=state.taskClaims[today()]||={};if(claims[id])return;claims[id]=true;state.normalStars+=t[4];d.stars+=t[4];saveState();sfxCorrect();openDaily()}
+function openBadges(){awardBadges(state);saveState();extra('🏅 成就徽章 '+state.badges.length+' / '+badgeDefs.length,'<div class="badge-grid">'+badgeDefs.map(b=>'<div class="achievement '+(state.badges.includes(b[0])?'earned':'locked')+'"><span>'+b[1]+'</span><b>'+b[2]+'</b><small>'+b[3]+'</small><small>'+(state.badges.includes(b[0])?'✓ 已收藏':'尚未達成')+'</small></div>').join('')+'</div>')}
+let selectedDate=today(),calendarScope='day';
+function openCalendar(){
+ const y=calendarDate.getFullYear(),m=calendarDate.getMonth(),from=new Date(y,m,1),count=new Date(y,m+1,0).getDate(),date=selectedDate;
+ let html='<div class="calendar-header">'+btn('‹','shiftMonth(-1)')+'<b>'+y+' 年 '+(m+1)+' 月</b>'+btn('›','shiftMonth(1)')+'</div><div class="calendar-grid">'+['日','一','二','三','四','五','六'].map(x=>'<b>'+x+'</b>').join('')+Array.from({length:from.getDay()},()=>'<span></span>').join('');
+ for(let i=1;i<=count;i++){const key=y+'-'+String(m+1).padStart(2,'0')+'-'+String(i).padStart(2,'0'),d=state.days[key];html+='<button class="'+(key===date?'active ':'')+(d?.answered?'studied':'')+'" onclick="selectCal(\''+key+'\')">'+i+(d?.answered?'<small>'+d.answered+'題</small>':'')+'</button>'}
+ html+='</div><div class="new-toolbar">'+['day','week','month'].map((x,i)=>btn(['單日','本週','本月'][i],"calendarScope='"+x+"';openCalendar()",calendarScope===x?'primary':'')).join('')+'</div>';
+ let ds=Object.entries(state.days).filter(([k,d])=>{if(calendarScope==='day')return k===date;if(calendarScope==='month')return k.startsWith(y+'-'+String(m+1).padStart(2,'0'));const dt=new Date(date+'T00:00:00'),day=dt.getDay();dt.setDate(dt.getDate()-day);const end=new Date(dt);end.setDate(end.getDate()+7);const x=new Date(k+'T00:00:00');return x>=dt&&x<end});
+ let sum={answered:0,right:0,corrected:0,stars:0,rounds:0,subjects:{}};
+ for(const [,d]of ds){for(const k of ['answered','right','corrected','stars','rounds'])sum[k]+=val(d[k]);for(const [s,st] of Object.entries(d.subjects||{})){const x=sum.subjects[s]||={answered:0,right:0};x.answered+=st.answered;x.right+=st.right;}}
+ html+='<h3>'+esc(calendarScope==='day'?date:calendarScope==='month'?'本月成果':'所選日期當週成果')+'</h3><div class="score-row"><div><b>'+sum.answered+'</b>完成題數</div><div><b>'+(sum.answered?Math.round(100*sum.right/sum.answered):0)+'%</b>正確率</div><div><b>'+sum.corrected+'</b>訂正錯題</div></div><p>獲得 ⭐ '+sum.stars+' · 完成 '+sum.rounds+' 次挑戰</p>'+Object.entries(sum.subjects).map(([s,x])=>'<div class="review-card"><b>'+SUBJECT_NAMES[s]+'</b> '+x.right+'/'+x.answered+'<div class="progress-track"><i style="width:'+Math.round(100*x.right/x.answered)+'%"></i></div></div>').join('')+'<details><summary>考試紀錄（最近20次）</summary>'+state.examResults.slice(0,20).map(x=>'<p>'+esc(x.date)+' '+SUBJECT_NAMES[x.subject]+' '+x.right+'/'+x.count+'</p>').join('')+'</details>';extra('📅 學習成果日曆',html)
+}
+function shiftMonth(n){calendarDate=new Date(calendarDate.getFullYear(),calendarDate.getMonth()+n,1);selectedDate=calendarDate.getFullYear()+'-'+String(calendarDate.getMonth()+1).padStart(2,'0')+'-01';openCalendar()}
+function selectCal(k){selectedDate=k;calendarScope='day';openCalendar()}
+/* Preserve existing parent lock and allow authorized selection of a reward recipient. */
+const oldVerify=verifyParentPin,oldOpenParent=openParentModal;
+openParentModal=function(){parentTarget=state.avatar;oldOpenParent()};
+verifyParentPin=function(){oldVerify();if(parentUnlocked)renderParentProfiles()};
+function renderParentProfiles(){
+ if(!parentUnlocked)return;const s=parentTarget===state.avatar?state:loadState(parentTarget);
+ const totals=Object.values(s.topicStats).reduce((a,b)=>({total:a.total+val(b.total),right:a.right+val(b.right)}),{total:0,right:0});
+ $('parent-profiles').innerHTML='<div class="new-toolbar">'+Object.keys(PROFILES).map(av=>btn(PROFILES[av].name,"parentTarget='"+av+"';renderParentProfiles()",av===parentTarget?'primary':'')).join('')+'</div><div class="score-row"><div><b>'+s.normalStars+'</b>普通星</div><div><b>'+s.rainbowStars+'</b>彩虹星</div><div><b>'+totals.total+'</b>總答題</div></div><p>正確率 '+(totals.total?Math.round(totals.right/totals.total*100):0)+'% · 待複習 '+Object.values(s.wrongBySubject).flat().length+' 題 · 已畢業 '+Object.keys(s.graduated||{}).length+' 題</p><p>下方加碼星會發給 '+PROFILES[parentTarget].name+'。</p><div class="new-toolbar">'+btn('匯出三人備份','exportAllRpgBackup()')+'</div>'
+}
+grantStar=function(type,amount){if(!parentUnlocked||![1,5].includes(amount))return;const target=parentTarget===state.avatar?state:loadState(parentTarget);if(type==='rainbow')target.rainbowStars+=amount;else target.normalStars+=amount;try{if(target===state)saveState();else storeProfile(target);sfxWin();renderParentProfiles();showToast('已發給 '+PROFILES[parentTarget].name)}catch(e){showToast('存檔失敗')}};
+
+/* Table tennis animation plus smooth existing gym motion feedback. */
+function renderPetSpriteInline(id,outfit,dir,phase){
+ const svg=renderPetSvg(id,outfit,dir,phase);
+ return '<g transform="translate(-32 -44)">'+svg.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')+'</g>';
+}
+const originalSwimmer=renderSwimmerTopDown;
+renderSwimmerTopDown=function(role,style,stroke,phase,isPet=false,petId=null,petOutfit=''){
+ if(!isPet||!petId)return originalSwimmer(role,style,stroke,phase,isPet,petId,petOutfit);
+ const p=PETS.find(x=>x.id===petId);if(!p)return '';
+ const t=Math.sin(phase),z=Math.cos(phase),paired=stroke==='butterfly'||stroke==='breaststroke',a=paired?t:z,b=paired?t:-z;
+ const paddle=(x,y,dy)=>'<path d="M'+x+' '+y+' q-9 '+dy+' -13 0" stroke="'+p.paw+'" stroke-width="6.5" stroke-linecap="round" fill="none"/>';
+ return '<g><ellipse cx="-28" cy="0" rx="'+(20+Math.abs(t)*9)+'" ry="12" fill="none" stroke="#fff" stroke-width="2.5" opacity=".75"/>'+paddle(8,-8,-13*a)+paddle(8,8,13*b)+paddle(-13,-6,-10*b)+paddle(-13,6,10*a)+'<ellipse rx="20" ry="11" fill="'+p.body+'" stroke="'+p.paw+'" stroke-width="1.5"/><g transform="translate(15 0) scale(.42) translate(-32 -27)">'+renderPetHeadFront(petId)+(petOutfit?renderPetOutfit(petOutfit,'front'):'')+'</g><circle cx="-16" cy="'+(-16-a*3)+'" r="2" fill="#eaffff"/><circle cx="-20" cy="'+(16+b*3)+'" r="2.7" fill="#eaffff"/></g>';
+};
+let lastGymVisual={mode:'',progress:0,step:0,run:0};
+function smoothGymVisual(mode){
+ if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;
+ const stage=$('gym-stage'),svg=stage?.querySelector('svg');if(!svg)return;
+ const groups=[...svg.children].filter(x=>x.tagName.toLowerCase()==='g');
+ const same=lastGymVisual.mode===mode;
+ const anim=(g,values,dur)=>{
+   const tag=document.createElementNS('http://www.w3.org/2000/svg','animateTransform');tag.setAttribute('attributeName','transform');tag.setAttribute('type','translate');tag.setAttribute('additive','sum');tag.setAttribute('values',values);tag.setAttribute('dur',dur);tag.setAttribute('fill','remove');g.appendChild(tag);try{tag.beginElement()}catch{}
+ };
+ if(same&&mode==='swim'&&swimProgress>lastGymVisual.progress){
+   const dx=(lastGymVisual.progress-swimProgress)*5.1;
+   groups.forEach((g,i)=>anim(g,(dx/(i===0?1.42:1.38))+' 0;0 0','.32s'));
+ }
+ if(same&&mode==='dance'&&danceRounds!==lastGymVisual.step)groups.forEach((g,i)=>anim(g,'0 4;0 -8;0 0','.3s'));
+ if(same&&mode==='jump'){
+   if(jumpState==='air'){
+     const prev=90+(lastGymVisual.run/100)*430,now=90+(jumpRun/100)*590;
+     groups.forEach((g,i)=>{const scale=i===0?2.2:1.35;anim(g,((prev-now)/scale)+' '+(80/scale)+';'+((prev-now)/scale*.45)+' -6;0 '+(80/scale),'.55s')})
+   }else if(jumpState==='run'&&jumpRun>lastGymVisual.run){const delta=(lastGymVisual.run-jumpRun)*4.3;groups.forEach((g,i)=>anim(g,(delta/(i===0?2.2:1.35))+' 0;0 0','.22s'))}
+ }
+ lastGymVisual={mode,progress:swimProgress,step:danceRounds,run:jumpRun};
+}
+const baseGymMode=switchGymMode,baseGymStage=renderGymStage,baseGymClick=handleGymStageClick,baseJump=triggerLongJumpLaunch;
+function sportComplete(k){state.sports[k]=(state.sports[k]||0)+1;dayRecord().sport++;saveState()}
+switchGymMode=function(mode){baseGymMode(['swim','dance','jump'].includes(mode)?mode:'swim')};
+renderGymStage=function(){baseGymStage();smoothGymVisual(gymMode)};
+handleGymStageClick=function(){
+ const sw=swimProgress,dc=danceRounds;const mode=gymMode;baseGymClick();if(mode==='swim'&&swimProgress<sw)sportComplete('swim');if(mode==='dance'&&danceRounds>dc&&danceRounds%8===0)sportComplete('dance');$('gym-stage').classList.remove('sport-smooth');void $('gym-stage').offsetWidth;$('gym-stage').classList.add('sport-smooth')
+};
+triggerLongJumpLaunch=function(){if(jumpState!=='run')return;baseJump();sportComplete('jump');$('gym-stage').classList.add('sport-smooth')};
+function toggleFullscreen(){if(document.fullscreenElement){document.exitFullscreen?.();return}if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>showToast('此裝置不支援全螢幕模式'));else showToast('此裝置不支援全螢幕模式')}
+function bootV2(){setupUI();renderGrassDecor();renderGateBalloons();renderBuildings();renderStaticTrees();updateHud();requestAnimationFrame(animationTick);openLogin();window.addEventListener('pagehide',()=>{if(loggedIn)saveQuizDraft()});document.addEventListener('visibilitychange',()=>{if(loggedIn&&document.hidden)saveQuizDraft()})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bootV2);else bootV2();
+
+</script>
 </body>
 </html>
