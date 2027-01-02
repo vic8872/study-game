@@ -2565,7 +2565,25 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
       transform: translateX(-50%) translateY(0);
     }
   </style>
-</head>
+<style>
+.color-star{display:inline-block;color:#e9a0b9;background:linear-gradient(125deg,#f38eae 10%,#f4c45d 30%,#8dcf9e 47%,#76bce8 67%,#b49ae5 88%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-size:1.35em;line-height:1;text-shadow:none;font-weight:900}
+#color-star-award{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;pointer-events:none}.star-burst{font-size:36px;color:#f5cb72;text-align:center;filter:drop-shadow(0 3px 7px #fff);animation:starburst 1.6s both}.star-burst .color-star{font-size:125px}.star-burst small{display:block;font-size:23px;color:#785b99;background:#fff7dc;border:2px solid #ffd886;border-radius:24px;padding:7px 16px}@keyframes starburst{0%{opacity:0;transform:scale(.2)}25%{opacity:1;transform:scale(1.15) rotate(7deg)}55%{transform:scale(1) rotate(0)}100%{opacity:0;transform:translate(32vw,-38vh) scale(.15)}}
+.pet-follower-extra{position:absolute;width:clamp(38px,6%,66px);height:auto;transform:translate(-50%,-72%);z-index:15;cursor:pointer;touch-action:manipulation}.pet-follower-extra svg{width:100%;height:auto}.shop-grid,.petbook-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(126px,1fr));gap:10px}.shop-card,.petbook-card{display:flex;flex-direction:column;align-items:center;padding:10px;gap:6px;background:#fffdf7;border:2px solid #eddfc7;border-radius:16px;text-align:center}.shop-card>svg,.petbook-card>svg{height:76px;width:86px}.shop-card small,.petbook-card small{font-size:12px;color:#7e7165}.shop-card button{width:100%}.selected-tab{background:#f5c76b!important;color:#6b4a26!important}.dress-preview{width:140px;height:140px;margin:12px auto}.dress-preview svg{width:100%;height:100%}.rare-art{height:70px;font-size:44px}.care-yard{position:relative;background:linear-gradient(#e8f6ff,#e9f3db);border:2px solid #c0dfc0;border-radius:22px;padding:12px;text-align:center}.care-target{width:180px!important;height:150px!important;margin:6px auto;position:relative;touch-action:none;cursor:pointer}.care-target>svg{width:100%;height:100%}.care-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:6px;margin:10px 0}.care-tool{touch-action:none;min-height:65px;border:1px solid #e2cdb3;background:#fff9ec;border-radius:13px;font-weight:700;font-size:13px}.care-tool span{display:block;font-size:25px}.care-ghost{position:fixed;pointer-events:none;z-index:9998;font-size:40px;transform:translate(-50%,-50%)}#care-effect{position:absolute;inset:0;pointer-events:none}.care-action{position:absolute;left:45%;top:26%;font-size:40px;animation:caretool .85s both}.pat-action{top:0;left:44%;animation:pattool .8s ease-in-out both}.feed-action{top:46%;left:72%;animation:feedtool .8s both}.care-love{position:absolute;left:68%;top:4%;font-size:28px;animation:carelove 1.1s both}.care-react>svg{animation:carehop .5s ease-in-out}@keyframes caretool{0%{opacity:0;transform:translateY(-20px)}30%{opacity:1}100%{opacity:0;transform:translateY(5px)}}@keyframes pattool{0%{transform:translateY(-28px) rotate(-18deg)}35%,70%{transform:translateY(8px) rotate(12deg)}50%{transform:translateY(0) rotate(-8deg)}100%{opacity:0;transform:translateY(-10px)}}@keyframes feedtool{0%{transform:translateX(25px)}60%{transform:translateX(-25px) scale(.85)}100%{opacity:0;transform:translateX(-25px) scale(.1)}}@keyframes carelove{0%{opacity:0;transform:translateY(15px)}30%{opacity:1}100%{opacity:0;transform:translateY(-35px)}}@keyframes carehop{50%{transform:translateY(-7px)}}#quiz-pet-icon:has(svg:nth-child(2)){display:flex;gap:2px}#quiz-pet-icon svg{min-width:0}.quiz-pet-cheer{animation:carehop .45s}
+.room-v3{height:auto!important;aspect-ratio:2/1;min-height:220px;max-height:420px;background:linear-gradient(var(--wall) 0 55%,var(--floor) 55%)!important;isolation:isolate;overflow:hidden;position:relative}.room-wallpaper{position:absolute;inset:0 0 45%;background-size:22px 22px;pointer-events:none}.room-window-v3{position:absolute;left:38%;top:5%;width:24%;border:7px solid #fff5df;border-radius:8px;box-shadow:0 3px 0 #b99277;overflow:hidden}.room-window-v3 svg{display:block;width:100%}.room-planks{position:absolute;inset:55% 0 0;background:repeating-linear-gradient(0deg,transparent 0 34px,#734d2a18 35px 36px);pointer-events:none}.room-piece{position:absolute;background:transparent;border:0;padding:0;touch-action:none;user-select:none;cursor:grab;filter:drop-shadow(0 2px 1px #5d3e3925)}.room-piece svg{display:block;width:100%}.room-piece.on{outline:2px dashed #7bb9b5;outline-offset:2px;border-radius:6px}.room-avatar-v3{width:9%!important;bottom:12%!important;left:82%!important;pointer-events:none;z-index:75}.room-pet{position:absolute;width:8%;z-index:98;pointer-events:none}.room-pet svg{width:100%}.room-dim{position:absolute;inset:0;background:#28365e55;pointer-events:none;z-index:100}.room-options{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}.room-options label{display:flex;align-items:center;gap:5px;font-size:13px}.room-options select,#bat-level{border:1px solid #c9d9cf;background:white;border-radius:8px;padding:8px}.baseball-stage{height:clamp(200px,35vw,320px);width:100%;border-radius:18px;overflow:hidden;border:3px solid #97c28a;touch-action:manipulation;cursor:pointer;background:#b6db94}.bat-swing{animation:batswing .22s ease-out}@keyframes batswing{50%{rotate:12deg}}.sakura-petal{animation:petal-float 6s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes petal-float{0%{opacity:0;transform:translate(0,0)}20%{opacity:.9}85%{opacity:.8}100%{opacity:0;transform:translate(22px,70px) rotate(110deg)}}.sport-flag{opacity:.94}button{touch-action:manipulation}button.care-tool,.room-piece{touch-action:none}@media(max-width:700px){.room-v3{aspect-ratio:1.65;min-height:200px}.shop-grid,.petbook-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.care-target{width:145px!important;height:125px!important}.care-tools{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.sakura-petal,.sport-flag{animation:none}.star-burst,.care-action,.care-love,.care-react>svg{animation-duration:.25s!important}}
+
+</style>
+<style>.rare-wall-mini{width:80px;height:65px;border-radius:12px;background:#a99bdb;color:#fff0a6;display:grid;place-items:center;font-size:22px}.care-companion{position:absolute;width:58%;height:62%;left:97%;bottom:0;pointer-events:none}.care-companion svg{width:100%}.care-companion span{font-size:11px}.care-companion.friend-play{animation:carehop .65s 2}.care-glow{filter:drop-shadow(0 0 5px #ffe4a0)}.care-friendly:after{content:"♥";position:absolute;right:8%;top:8%;color:#ef91b3;font-size:18px;pointer-events:none}.low-motion .sakura-petal{animation:none}.low-motion .sport-flag{animation:none}.low-motion .pet-idle{animation:none}@media(max-width:600px){.care-companion{left:85%;width:43%}} </style><style>
+.quiz-feedback-v4{position:fixed;inset:0;z-index:1200;background:#26365088;display:grid;place-items:center;padding:16px;overscroll-behavior:contain}
+.quiz-feedback-v4.hidden{display:none!important}
+.quiz-feedback-card{width:min(100%,760px);max-width:100%;max-height:88vh;max-height:88dvh;overflow:auto;overscroll-behavior:contain;background:#fffefa;border:4px solid #a6d5b3;border-radius:26px;padding:clamp(16px,3vw,28px);box-shadow:0 15px 45px #24375055;display:grid;gap:16px;color:#344553;font-size:22px;line-height:1.75;overflow-wrap:anywhere;-webkit-overflow-scrolling:touch}
+.quiz-feedback-card.feedback-wrong{border-color:#efbc87}.quiz-feedback-card h2{font-size:clamp(22px,4vw,30px);font-weight:900;text-align:center;color:#37835a;margin:0}.feedback-wrong h2{color:#ad7037}
+#feedback-answer{background:#ebf7ec;border:2px solid #b8dfbe;border-radius:16px;padding:16px 18px;text-align:center;color:#255c39;font-size:32px;font-weight:900;line-height:1.4;overflow-wrap:anywhere}.feedback-wrong #feedback-answer{background:#ebf7ec;border-color:#b8dfbe}.feedback-answer-label{display:block;font-size:17px;font-weight:800;letter-spacing:.06em;color:#477b51;margin-bottom:7px}.feedback-answer-value{display:block;font-weight:900}#feedback-explanation{font-size:22px;line-height:1.75;color:#344553}.feedback-reading-label{display:block;font-size:21px;line-height:1.4;font-weight:900;color:#374f47;margin-bottom:7px}
+#feedback-explanation strong,#feedback-explanation b,#feedback-tip strong,#feedback-tip b{font-weight:900;color:#315c3d}#feedback-tip:empty{display:none}#feedback-tip{background:#fff4d3;border-radius:13px;padding:12px 16px;font-size:20px;line-height:1.7;color:#634f2d}#feedback-tip .feedback-reading-label{color:#86631f}
+#feedback-pets{display:flex;align-items:center;justify-content:center;gap:5px;color:#617566;font-size:15px}#feedback-pets svg{width:46px;height:46px;flex-shrink:0}.feedback-actions{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid #e5e9e3;padding-top:6px}#feedback-continue{margin-left:auto;border:1px solid #c4d0d8;border-radius:9px;background:#f1f4f6;color:#51677a;font-weight:700;padding:8px 12px;min-height:44px;font-size:14px;line-height:1.4;width:auto;touch-action:manipulation}#feedback-continue:focus-visible,.feedback-pause:focus-visible{outline:3px solid #739fc4;outline-offset:2px}.feedback-pause{color:#687b91;font-size:13px;min-height:44px;padding:6px 2px;line-height:1.4}
+.room-avatar-v4{position:absolute!important;width:9%!important;bottom:auto!important;transform:translate(-50%,-92%);pointer-events:none;z-index:75}.room-avatar-v4 svg{width:100%;display:block}.room-follow-v4{bottom:auto!important;width:8%;transform:translate(-50%,-80%);pointer-events:none}
+@media(max-width:600px){.quiz-feedback-card{font-size:20px;gap:12px;padding:16px}#feedback-answer{font-size:28px;padding:13px 10px}#feedback-explanation{font-size:20px}#feedback-tip{font-size:20px}.feedback-reading-label{font-size:19px}.quiz-feedback-v4{padding:10px}}
+</style></head>
 <body class="p-2 sm:p-4">
   <canvas id="confetti-canvas"></canvas>
   <div id="toast-box" role="status" aria-live="polite"></div>
@@ -2589,8 +2607,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
             <span>⭐</span>
             <span id="stat-normal-stars">0</span>
           </div>
-          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-pink-50 border-2 border-pink-300 text-pink-800 font-black text-sm shadow-sm" title="彩虹星（每張考卷連對 10 題送 1 顆）">
-            <span>🌈</span>
+          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-pink-50 border-2 border-pink-300 text-pink-800 font-black text-sm shadow-sm" title="彩色星星（每張考卷連對 10 題送 1 顆）">
+            <span class="color-star">★</span>
             <span id="stat-rainbow-stars">0</span>
           </div>
         </div>
@@ -2621,10 +2639,6 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 
         <button type="button" onclick="openShopModal('pets')" class="px-3 py-1.5 rounded-full bg-amber-400 hover:bg-amber-500 text-amber-950 text-xs sm:text-sm font-black transition shadow-sm">
           🎁 許願屋
-        </button>
-
-        <button type="button" onclick="openAvatarWardrobeModal()" class="px-3 py-1.5 rounded-full bg-fuchsia-100 hover:bg-fuchsia-200 border border-fuchsia-300 text-fuchsia-900 text-xs sm:text-sm font-black transition shadow-sm">
-          👗 角色衣櫃
         </button>
 
         <button type="button" onclick="openGymModal()" class="px-3 py-1.5 rounded-full bg-cyan-100 hover:bg-cyan-200 border border-cyan-300 text-cyan-900 text-xs sm:text-sm font-black transition shadow-sm">
@@ -2710,10 +2724,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
           </g>
 
           <!-- 建築層（有碰撞阻擋） -->
-          <g id="buildings-layer"></g>
-
-          <!-- 靜態樹木層（只建一次，不隨每幀重建） -->
           <g id="trees-base-layer"></g>
+          <g id="buildings-layer"></g>
 
           <!-- 動態前後排序層：同學＋主角 -->
           <g id="world-sort-layer"></g>
@@ -2810,6 +2822,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
         <div class="flex flex-wrap gap-2">
           <button id="gym-tab-swim" type="button" onclick="switchGymMode('swim')" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-black">🏊 游泳</button>
           <button id="gym-tab-dance" type="button" onclick="switchGymMode('dance')" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-black">💃 跳舞</button>
+          <button id="gym-tab-baseball" type="button" onclick="switchGymMode('baseball')" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-black">⚾ 棒球</button>
           <button id="gym-tab-jump" type="button" onclick="switchGymMode('jump')" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-black">🏃 跳遠</button>
         </div>
         <div id="gym-swim-controls" class="flex flex-wrap gap-1.5">
@@ -2830,6 +2843,15 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
     </div>
   </div>
 
+  <div id="quiz-feedback-v4" class="quiz-feedback-v4 hidden" role="dialog" aria-modal="true" aria-labelledby="feedback-heading">
+    <section id="quiz-feedback-card" class="quiz-feedback-card">
+      <h2 id="feedback-heading"></h2><div id="feedback-answer"></div>
+      <div id="feedback-explanation"></div><div id="feedback-tip"></div>
+      <div id="feedback-pets"></div>
+      <div class="feedback-actions"><button class="feedback-pause" onclick="closeModal('quiz-modal')">暫停挑戰・自動存檔</button>
+      <button id="feedback-continue" type="button" onclick="acceptExplanation()"></button></div>
+    </section>
+  </div>
   <!-- ================= QUIZ MODAL ================= -->
   <div id="quiz-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
     <div class="bg-white rounded-3xl w-full max-w-2xl max-h-[92vh] flex flex-col shadow-2xl border-4 border-sky-200 overflow-hidden">
@@ -2910,7 +2932,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
       <div class="px-4 py-3 bg-gradient-to-r from-amber-400 to-yellow-500 text-amber-950 flex items-center justify-between">
         <div>
           <h2 class="text-base sm:text-lg font-black">🎁 許願兌換屋</h2>
-          <p class="text-xs font-bold">目前擁有：⭐ <span id="shop-normal">0</span> | 🌈 <span id="shop-rainbow">0</span></p>
+          <p class="text-xs font-bold">目前擁有：⭐ <span id="shop-normal">0</span> | <span class="color-star">★</span> <span id="shop-rainbow">0</span></p>
         </div>
         <button type="button" onclick="closeModal('shop-modal')" class="w-9 h-9 rounded-full bg-white/40 hover:bg-white/60 text-amber-950 font-black text-lg flex items-center justify-center">✕</button>
       </div>
@@ -2919,7 +2941,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
         <button id="tab-pets" type="button" onclick="switchShopTab('pets')" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-black transition">🐾 寵物店</button>
         <button id="tab-wardrobe" type="button" onclick="switchShopTab('wardrobe')" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-black transition">👗 配件商店</button>
         <button id="tab-dressing" type="button" onclick="switchShopTab('dressing')" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-black transition">🪞 寵物更衣室</button>
-        <button id="tab-wishes" type="button" onclick="switchShopTab('wishes')" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-black transition">🌈 彩虹星許願盒</button>
+        <button id="tab-avatar" onclick="switchShopTab('avatar')" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-black transition">👗 角色衣櫃</button>
+        <button id="tab-furniture" onclick="switchShopTab('furniture')" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-black transition">🏡 家具</button>
+        <button id="tab-rare" onclick="switchShopTab('rare')" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-black transition">★ 夢幻星星</button>
+        <button id="tab-wishes" type="button" onclick="switchShopTab('wishes')" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-black transition">★ 彩色星星許願盒</button>
       </div>
 
       <div id="shop-content" class="p-4 overflow-y-auto soft-scroll flex-1"></div>
@@ -2968,7 +2993,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
               ＋5 ⭐ 努力獎
             </button>
             <button type="button" onclick="grantStar('rainbow', 1)" class="col-span-2 py-3 rounded-2xl bg-gradient-to-r from-pink-400 via-amber-300 to-sky-400 text-slate-900 font-black text-sm shadow-sm">
-              ＋1 🌈 彩虹星（滿分／特別表現認定）
+              ＋1 ★ 彩色星星（滿分／特別表現認定）
             </button>
           </div>
         </div>
@@ -3567,14 +3592,14 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 
     /* 樹木清單（固定畫在靜態層，不隨每幀重建；樹幹碰撞縮小到 4 * t.s） */
     const TREES = [
-      { x: 42, y: 118, s: 0.92 }, { x: 246, y: 54, s: 0.82 }, { x: 380, y: 48, s: 0.78 },
-      { x: 650, y: 50, s: 0.78 }, { x: 760, y: 56, s: 0.82 }, { x: 960, y: 120, s: 0.92 },
+      { x: 42, y: 118, s: 0.92 }, { x: 246, y: 78, s: 0.82 }, { x: 380, y: 74, s: 0.78 },
+      { x: 650, y: 76, s: 0.78 }, { x: 760, y: 80, s: 0.82 }, { x: 960, y: 120, s: 0.92 },
       { x: 36, y: 300, s: 0.92 }, { x: 175, y: 492, s: 0.95 }, { x: 320, y: 496, s: 0.9 },
       { x: 840, y: 496, s: 0.9 }
     ];
 
     function renderTreeSprite(t) {
-      const scale=t.s*1.30, baseY=t.y+26*t.s;
+      const scale=t.s*1.30*1.15, baseY=t.y+26*t.s;
       return `<g pointer-events="none" transform="translate(${t.x}, ${baseY-26*scale}) scale(${scale})">
         <ellipse cx="0" cy="24" rx="18" ry="5" fill="#14532d" opacity="0.18"/>
         <rect x="-6" y="0" width="12" height="26" rx="4" fill="#8d5524" stroke="#5c3317" stroke-width="1.4"/>
@@ -4172,7 +4197,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
       if (ok) {
         state.topicStats[t].right += 1; quizStreak += 1;
         let msg = '';
-        if (quizStreak % 10 === 0) { state.rainbowStars += 1; msg = '＋🌈 連對 10 題獎勵！'; launchConfetti(); }
+        if (quizStreak % 10 === 0) { state.rainbowStars += 1; msg = '＋★ 連對 10 題獎勵！'; launchConfetti(); }
         if (!state.masteredIds.includes(q.id)) { state.masteredIds.push(q.id); state.normalStars += 1; sfxCorrect(); showToast(`⭐ 首次答對 +1 ${msg}`); }
         else { sfxCorrect(); showToast(`✅ 答對了（此題已拿過 ⭐，連對 ${quizStreak}）${msg}`); }
         if (isRebirthMode) { state.wrongBySubject[sub] = (state.wrongBySubject[sub] || []).filter(id => id !== q.id); state.wrongByExam[exKey] = (state.wrongByExam[exKey] || []).filter(id => id !== q.id); }
@@ -4217,7 +4242,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
         const activePetId = state.equippedPet && state.ownedPets.includes(state.equippedPet) ? state.equippedPet : ownedPetList[0].id;
         box.innerHTML = `<div class="flex flex-col sm:flex-row gap-4 items-start"><div class="w-48 rounded-3xl bg-sky-50 border-2 border-emerald-200 p-3 text-center"><div class="w-28 h-28 mx-auto">${renderPetSvg(activePetId, getPetOutfit(activePetId), 'front', 0)}</div><div class="text-xs font-black text-rose-600 mt-1">❤️ 親密度 ${getPetAffection(activePetId)}</div></div><div class="flex-1 space-y-3"><div class="flex flex-wrap gap-1.5">${ownedPetList.map(p => `<button type="button" onclick="equipPet('${p.id}')" class="px-2.5 py-1 rounded-xl text-xs font-black ${activePetId === p.id ? 'bg-amber-500 text-white' : 'bg-slate-100'}">${p.name} (❤️${getPetAffection(p.id)})</button>`).join('')}</div><div class="flex flex-wrap gap-1.5"><button type="button" onclick="equipOutfitForPet('${activePetId}', '')" class="px-2.5 py-1 rounded-xl text-xs font-black bg-slate-100">無配件</button>${OUTFITS.filter(o => state.ownedOutfits.includes(o.id)).map(o => `<button type="button" onclick="equipOutfitForPet('${activePetId}', '${o.id}')" class="px-2.5 py-1 rounded-xl text-xs font-black ${getPetOutfit(activePetId) === o.id ? 'bg-emerald-500 text-white' : 'bg-slate-100'}">${o.name}</button>`).join('')}</div></div></div>`;
       } else {
-        box.innerHTML = `<div class="flex gap-2"><input id="wish-input" type="text" placeholder="輸入心願（50 🌈）" class="flex-1 px-3 py-2 rounded-xl border-2 text-sm font-bold"/><button type="button" onclick="submitWish()" class="px-4 py-2 rounded-xl bg-pink-500 text-white font-black text-sm">送出</button></div><div class="mt-3 space-y-1.5">${state.wishes.map(w => `<div class="p-2 rounded-xl bg-slate-50 border text-sm font-bold">🌈 ${esc(w.text)}</div>`).join('')}</div>`;
+        box.innerHTML = `<div class="flex gap-2"><input id="wish-input" type="text" placeholder="輸入心願（50 ★）" class="flex-1 px-3 py-2 rounded-xl border-2 text-sm font-bold"/><button type="button" onclick="submitWish()" class="px-4 py-2 rounded-xl bg-pink-500 text-white font-black text-sm">送出</button></div><div class="mt-3 space-y-1.5">${state.wishes.map(w => `<div class="p-2 rounded-xl bg-slate-50 border text-sm font-bold">★ ${esc(w.text)}</div>`).join('')}</div>`;
       }
     }
 
@@ -4225,7 +4250,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
     function equipPet(id) { state.equippedPet = id; state.equippedOutfit = getPetOutfit(id); sfxCorrect(); saveState(); renderShopContent(); syncGymHud(); }
     function buyOutfit(id, cost) { if (state.normalStars < cost) { sfxWrong(); showToast('⭐ 不夠喔！'); return; } state.normalStars -= cost; state.ownedOutfits.push(id); if (state.equippedPet) state.petOutfits[state.equippedPet] = id; sfxWin(); launchConfetti(); saveState(); renderShopContent(); }
     function equipOutfitForPet(petId, outfitId) { state.petOutfits[petId] = outfitId; if (state.equippedPet === petId) state.equippedOutfit = outfitId; sfxCorrect(); saveState(); renderShopContent(); }
-    function submitWish() { const txt = (document.getElementById('wish-input')?.value || '').trim(); if (!txt) return; if (state.rainbowStars < 50) { sfxWrong(); showToast('需要 50 🌈！'); return; } state.rainbowStars -= 50; state.wishes.unshift({ text: txt, date: new Date().toLocaleDateString('zh-TW') }); sfxWin(); launchConfetti(); saveState(); renderShopContent(); }
+    function submitWish() { const txt = (document.getElementById('wish-input')?.value || '').trim(); if (!txt) return; if (state.rainbowStars < 50) { sfxWrong(); showToast('需要 50 ★！'); return; } state.rainbowStars -= 50; state.wishes.unshift({ text: txt, date: new Date().toLocaleDateString('zh-TW') }); sfxWin(); launchConfetti(); saveState(); renderShopContent(); }
 
     function openAnalyticsModal() {
       const box = document.getElementById('analytics-content'), keys = Object.keys(state.topicStats);
@@ -4302,7 +4327,7 @@ function dayRecord(date=today()){
  return state.days[date] ||= {answered:0,right:0,corrected:0,rounds:0,pet:0,stars:0,subjects:{},sport:0};
 }
 const badgeDefs=[
- ['first','🌱','冒險新手','完成1次挑戰',s=>s.completedRounds>=1],['five','📘','勤學小隊長','完成5次挑戰',s=>s.completedRounds>=5],['twenty','🏆','挑戰達人','完成20次挑戰',s=>s.completedRounds>=20],['perfect','💯','滿分達人','首次滿分',s=>s.perfectRounds>=1],['perfect5','🌟','五次滿分','完成5次滿分',s=>s.perfectRounds>=5],['know10','✏️','知識小芽','累積答對10題',s=>s.masteredIds.length>=10],['know50','📚','知識探險家','累積答對50題',s=>s.masteredIds.length>=50],['know100','🎓','知識達人','累積答對100題',s=>s.masteredIds.length>=100],['know300','🏅','博學探險家','累積答對300題',s=>s.masteredIds.length>=300],['correct1','🌷','重新出發','成功畢業1題',s=>Object.keys(s.graduated).length>=1],['correct10','💡','觀念小老師','成功畢業10題',s=>Object.keys(s.graduated).length>=10],['correct50','🌈','錯題終結者','成功畢業50題',s=>Object.keys(s.graduated).length>=50],['pet','🐾','動物好朋友','首次領養寵物',s=>s.ownedPets.length>=1],['pet3','🐶','寵物之家','領養3隻寵物',s=>s.ownedPets.length>=3],['bond','💗','最佳拍檔','親密度達100',s=>Object.values(s.petAffection).some(n=>n>=100)],['fashion','🎀','穿搭達人','收藏20款配件',s=>s.ownedAvatarItems.filter(id=>!id.endsWith('_none')&&!id.endsWith('_default')).length+s.ownedOutfits.length>=20],['room','🏡','小小設計師','首次布置新家具',s=>s.room.owned.length>3],['exam','📝','考試勇者','完成1次考試',s=>s.examResults.length>=1],['sports','🏅','運動健將','完成3種運動',s=>['swim','dance','jump'].every(k=>s.sports[k]>0)],['calendar','📅','學習旅人','在3個不同日期學習',s=>Object.values(s.days).filter(d=>d.answered>0).length>=3],['all','🎖️','跨科冒險家','答過3科',s=>new Set(Object.values(s.days).flatMap(d=>Object.keys(d.subjects||{}))).size>=3]
+ ['first','🌱','冒險新手','完成1次挑戰',s=>s.completedRounds>=1],['five','📘','勤學小隊長','完成5次挑戰',s=>s.completedRounds>=5],['twenty','🏆','挑戰達人','完成20次挑戰',s=>s.completedRounds>=20],['perfect','💯','滿分達人','首次滿分',s=>s.perfectRounds>=1],['perfect5','🌟','五次滿分','完成5次滿分',s=>s.perfectRounds>=5],['know10','✏️','知識小芽','累積答對10題',s=>s.masteredIds.length>=10],['know50','📚','知識探險家','累積答對50題',s=>s.masteredIds.length>=50],['know100','🎓','知識達人','累積答對100題',s=>s.masteredIds.length>=100],['know300','🏅','博學探險家','累積答對300題',s=>s.masteredIds.length>=300],['correct1','🌷','重新出發','成功畢業1題',s=>Object.keys(s.graduated).length>=1],['correct10','💡','觀念小老師','成功畢業10題',s=>Object.keys(s.graduated).length>=10],['correct50','★','錯題終結者','成功畢業50題',s=>Object.keys(s.graduated).length>=50],['pet','🐾','動物好朋友','首次領養寵物',s=>s.ownedPets.length>=1],['pet3','🐶','寵物之家','領養3隻寵物',s=>s.ownedPets.length>=3],['bond','💗','最佳拍檔','親密度達100',s=>Object.values(s.petAffection).some(n=>n>=100)],['fashion','🎀','穿搭達人','收藏20款配件',s=>s.ownedAvatarItems.filter(id=>!id.endsWith('_none')&&!id.endsWith('_default')).length+s.ownedOutfits.length>=20],['room','🏡','小小設計師','首次布置新家具',s=>s.room.owned.length>3],['exam','📝','考試勇者','完成1次考試',s=>s.examResults.length>=1],['sports','🏅','運動健將','完成3種運動',s=>['swim','dance','jump'].every(k=>s.sports[k]>0)],['calendar','📅','學習旅人','在3個不同日期學習',s=>Object.values(s.days).filter(d=>d.answered>0).length>=3],['all','🎖️','跨科冒險家','答過3科',s=>new Set(Object.values(s.days).flatMap(d=>Object.keys(d.subjects||{}))).size>=3]
 ];
 function awardBadges(s){for(const b of badgeDefs){if(!s.badges.includes(b[0])&&b[4](s))s.badges.push(b[0]);}}
 function storeProfile(s,active=false){
@@ -4438,7 +4463,7 @@ function renderQuestionV2(){
  const pet=state.equippedPet;$('quiz-pet-icon').innerHTML=pet?renderPetSvg(pet,getPetOutfit(pet),'front',0):'⭐';
  $('q-options').innerHTML=q.options.map((opt,i)=>'<button class="answer-choice '+(examMode?(chosen===i?'chosen':''):chosen===null?'':i===q.answer?'correct':i===chosen?'incorrect':'muted')+'" '+(!examMode&&chosen!==null?'disabled':'')+' onclick="answerQuestion('+i+')"><b>'+String.fromCharCode(65+i)+'</b><span>'+esc(opt)+'</span></button>').join('');
  const exp=$('q-explain-box');exp.classList.toggle('hidden',examMode||chosen===null);
- if(!examMode&&chosen!==null){$('q-explain-title').textContent=chosen===q.answer?'🎉 答對了！':'💡 正確答案：'+q.options[q.answer];$('q-explain-text').innerHTML=esc(q.whyWrong||q.explanation||'').replace(/&lt;mark&gt;/g,'<mark>').replace(/&lt;\/mark&gt;/g,'</mark>');$('q-tip-box').textContent=q.tip||'';$('q-tip-box').classList.toggle('hidden',!q.tip);}
+ if(!examMode&&chosen!==null){$('q-explain-title').textContent=chosen===q.answer?'🎉 答對了！':'💡 正確答案：'+q.options[q.answer];$('q-explain-text').innerHTML=richExplanation(q.whyWrong||q.explanation||'');$('q-tip-box').textContent=q.tip||'';$('q-tip-box').classList.toggle('hidden',!q.tip);}
  $('btn-prev-q').disabled=currentIdx===0;$('btn-next-q').disabled=chosen===null;$('btn-next-q').textContent=currentIdx===activeQuestions.length-1?(examMode?'交卷':'完成挑戰'):'下一題';$('quiz-mode-badge').textContent=examMode?'考試模式':isRebirthMode?'錯題重練':'進度自動儲存';
 }
 renderQuestion=renderQuestionV2;
@@ -4484,7 +4509,7 @@ function finishRound(){
  const earned=Math.max(0,state.normalStars-roundStart.stars),rb=Math.max(0,state.rainbowStars-roundStart.rainbow),key=activeQuizKey;
  clearQuizDraft(key);activeQuizKey='';activeQuestions=[];origCloseModal('quiz-modal');saveState();sfxWin();launchConfetti();
  const wrong=questions.map((q,i)=>({q,a:answers[i]})).filter(x=>x.q.answer!==x.a);
- extra(wasExam?'📝 考試完成':'🏆 挑戰完成','<div class="score-row"><div><b>'+rights+'/'+questions.length+'</b>答對</div><div><b>'+pct+'%</b>正確率</div><div><b>+'+earned+' ⭐</b>星星 · 🌈 '+rb+'</div></div><p>每一道題都是一次學習機會！</p><div class="new-toolbar">'+btn('複習錯題',"closeModal('extra-modal');openWrongRebirth();switchWrongTab('"+sub+"')",'primary')+btn('回到校園',"closeModal('extra-modal')")+'</div><h3>本次待加強題目 ('+wrong.length+')</h3>'+wrong.map(({q,a})=>'<article class="review-card"><b>'+esc(q.question)+'</b><p>你的答案：'+esc(q.options[a])+'</p><p>正確答案：'+esc(q.options[q.answer])+'</p><p>'+esc(q.whyWrong||q.explanation)+'</p></article>').join(''));
+ extra(wasExam?'📝 考試完成':'🏆 挑戰完成','<div class="score-row"><div><b>'+rights+'/'+questions.length+'</b>答對</div><div><b>'+pct+'%</b>正確率</div><div><b>+'+earned+' ⭐</b>星星 · ★ '+rb+'</div></div><p>每一道題都是一次學習機會！</p><div class="new-toolbar">'+btn('複習錯題',"closeModal('extra-modal');openWrongRebirth();switchWrongTab('"+sub+"')",'primary')+btn('回到校園',"closeModal('extra-modal')")+'</div><h3>本次待加強題目 ('+wrong.length+')</h3>'+wrong.map(({q,a})=>'<article class="review-card"><b>'+esc(q.question)+'</b><p>你的答案：'+esc(q.options[a])+'</p><p>正確答案：'+esc(q.options[q.answer])+'</p><p>'+richExplanation(q.whyWrong||q.explanation)+'</p></article>').join(''));
 }
 renderWrongTabContent=function(){
  const sub=currentWrongTab,list=questionBank.filter(q=>q.subject===sub&&(state.wrongBySubject[sub]||[]).includes(q.id)),grad=questionBank.filter(q=>q.subject===sub&&state.graduated[q.id]);
@@ -4649,7 +4674,7 @@ verifyParentPin=function(){oldVerify();if(parentUnlocked)renderParentProfiles()}
 function renderParentProfiles(){
  if(!parentUnlocked)return;const s=parentTarget===state.avatar?state:loadState(parentTarget);
  const totals=Object.values(s.topicStats).reduce((a,b)=>({total:a.total+val(b.total),right:a.right+val(b.right)}),{total:0,right:0});
- $('parent-profiles').innerHTML='<div class="new-toolbar">'+Object.keys(PROFILES).map(av=>btn(PROFILES[av].name,"parentTarget='"+av+"';renderParentProfiles()",av===parentTarget?'primary':'')).join('')+'</div><div class="score-row"><div><b>'+s.normalStars+'</b>普通星</div><div><b>'+s.rainbowStars+'</b>彩虹星</div><div><b>'+totals.total+'</b>總答題</div></div><p>正確率 '+(totals.total?Math.round(totals.right/totals.total*100):0)+'% · 待複習 '+Object.values(s.wrongBySubject).flat().length+' 題 · 已畢業 '+Object.keys(s.graduated||{}).length+' 題</p><p>下方加碼星會發給 '+PROFILES[parentTarget].name+'。</p><div class="new-toolbar">'+btn('匯出三人備份','exportAllRpgBackup()')+'</div>'
+ $('parent-profiles').innerHTML='<div class="new-toolbar">'+Object.keys(PROFILES).map(av=>btn(PROFILES[av].name,"parentTarget='"+av+"';renderParentProfiles()",av===parentTarget?'primary':'')).join('')+'</div><div class="score-row"><div><b>'+s.normalStars+'</b>普通星</div><div><b>'+s.rainbowStars+'</b>彩色星星</div><div><b>'+totals.total+'</b>總答題</div></div><p>正確率 '+(totals.total?Math.round(totals.right/totals.total*100):0)+'% · 待複習 '+Object.values(s.wrongBySubject).flat().length+' 題 · 已畢業 '+Object.keys(s.graduated||{}).length+' 題</p><p>下方加碼星會發給 '+PROFILES[parentTarget].name+'。</p><div class="new-toolbar">'+btn('匯出三人備份','exportAllRpgBackup()')+'</div>'
 }
 grantStar=function(type,amount){if(!parentUnlocked||![1,5].includes(amount))return;const target=parentTarget===state.avatar?state:loadState(parentTarget);if(type==='rainbow')target.rainbowStars+=amount;else target.normalStars+=amount;try{if(target===state)saveState();else storeProfile(target);sfxWin();renderParentProfiles();showToast('已發給 '+PROFILES[parentTarget].name)}catch(e){showToast('存檔失敗')}};
 
@@ -4698,6 +4723,329 @@ handleGymStageClick=function(){
 triggerLongJumpLaunch=function(){if(jumpState!=='run')return;baseJump();sportComplete('jump');$('gym-stage').classList.add('sport-smooth')};
 function toggleFullscreen(){if(document.fullscreenElement){document.exitFullscreen?.();return}if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>showToast('此裝置不支援全螢幕模式'));else showToast('此裝置不支援全螢幕模式')}
 function bootV2(){setupUI();renderGrassDecor();renderGateBalloons();renderBuildings();renderStaticTrees();updateHud();requestAnimationFrame(animationTick);openLogin();window.addEventListener('pagehide',()=>{if(loggedIn)saveQuizDraft()});document.addEventListener('visibilitychange',()=>{if(loggedIn&&document.hidden)saveQuizDraft()})}
+/* Campus expansion: local save compatible, touch-first, no external assets. */
+const starMark='<span class="color-star" aria-label="彩色星星">★</span>';
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,Number(n)||0));
+const priorDefaults=defaults;
+defaults=function(s){
+ priorDefaults(s);
+ s.followPets=(Array.isArray(s.followPets)?s.followPets:[s.equippedPet]).filter((id,i,a)=>id&&s.ownedPets.includes(id)&&a.indexOf(id)===i).slice(0,2);
+ s.equippedPet=s.followPets[0]||null;
+ s.petBond ||= {};s.petDaily ||= {};s.petAdopted ||= {};s.petActivities ||= {};s.rareOwned ||= [];s.petSpecial ||= {};
+ for(const id of s.ownedPets){s.petAdopted[id] ||= '日期未記錄';s.petBond[id]=Math.max(0,val(s.petBond[id]));let n=val(s.petAffection[id]);if(n>100){s.petBond[id]+=n-100;s.petAffection[id]=100}}
+ s.room.wallpaper ||= 'plain';s.room.view ||= 'campus';s.room.light=s.room.light!==false;s.room.items.forEach(o=>{o.size=clamp(o.size||1,.65,1.4);o.angle=val(o.angle)});
+ s.baseball ||= {best:0,homers:0,games:0};return s;
+};
+badgeDefs.push(['doublebond','💞','雙寵最佳拍檔','兩隻寵物親密度達100',s=>Object.values(s.petAffection).filter(n=>n>=100).length>=2],['baseball','⚾','球場新星','完成一場棒球',s=>s.baseball?.games>0],['homer','🏆','全壘打高手','累積10支全壘打',s=>s.baseball?.homers>=10]);
+function followers(){return state.followPets||[]}
+function setFollowers(ids){state.followPets=[...new Set(ids)].filter(id=>state.ownedPets.includes(id)).slice(0,2);state.equippedPet=state.followPets[0]||null;state.equippedOutfit=getPetOutfit(state.equippedPet);saveState();syncGymHud()}
+function toggleFollow(id){if(!state.ownedPets.includes(id))return;let a=followers();if(a.includes(id))setFollowers(a.filter(x=>x!==id));else if(a.length<2)setFollowers([...a,id]);else {showToast('一次最多帶兩隻，請先讓一隻回家休息');return}renderShopContent()}
+function bondGain(id,n,care=false){
+ if(!state.ownedPets.includes(id))return 0;
+ const day=state.petDaily[today()]||={},d=day[id]||={care:0,learning:0};let key=care?'care':'learning',cap=care?12:30;
+ n=Math.max(0,Math.min(n,cap-val(d[key])));d[key]+=n;
+ const old=getPetAffection(id),gain=Math.min(100-old,n);state.petAffection[id]=old+gain;state.petBond[id]=val(state.petBond[id])+n-gain;return n;
+}
+addPetAffection=function(id,n){if(!id)return 0;bondGain(id,n,true);saveState();syncGymHud();return getPetAffection(id)};
+function bondAll(n,care=false){followers().forEach(id=>bondGain(id,n,care))}
+function petRank(n){return n>=100?'最佳拍檔':n>=80?'形影不離':n>=60?'默契夥伴':n>=40?'好朋友':n>=20?'漸漸熟悉':'初次見面'}
+function petName(id){return state.petNames[id]||PETS.find(p=>p.id===id)?.name||id}
+const normalPetBuy=buyPet;
+buyPet=function(id){const p=PETS.find(p=>p.id===id);if(!p||p.special)return;if(state.ownedPets.includes(id)){toggleFollow(id);return}if(state.normalStars<p.cost){showToast('星星不足');return}state.normalStars-=p.cost;state.ownedPets.push(id);state.petAdopted[id]=today();state.petAffection[id]=0;state.petOutfits[id]='';if(followers().length<2)setFollowers([...followers(),id]);else saveState();sfxWin();renderShopContent();showToast('新的寵物夥伴加入！')};
+let dressPet='';
+equipPet=function(id){if(state.ownedPets.includes(id)){dressPet=id;renderShopContent()}};
+const previousFollower=updatePetFollowerDom;
+let secondPos={x:480,y:450},lastSecondKey='';
+updatePetFollowerDom=function(dt){previousFollower(dt);const el=$('pet-follower-second');if(!el)return;let id=followers()[1];if(!id){el.style.display='none';return}let target=player.moving?petTrail[Math.max(0,petTrail.length-19)]:{x:player.x-48,y:player.y+12};target=target||player;let dx=target.x-secondPos.x,dy=target.y-secondPos.y;secondPos.x+=dx*Math.min(1,dt*6);secondPos.y+=dy*Math.min(1,dt*6);el.style.display='block';el.style.left=clamp(secondPos.x/10,5,95)+'%';el.style.top=clamp(secondPos.y/6.2,4,96)+'%';let dir=Math.abs(dx)>Math.abs(dy)?dx>0?'right':'left':dy>0?'front':'back';if(Math.hypot(dx,dy)<4)dir='front';let k= id+'|'+getPetOutfit(id)+'|'+dir+'|'+(player.moving?Math.floor(simPhase*2)%4:0);if(el.dataset.petKey!==k){el.dataset.petKey=k;el.innerHTML=renderPetSvg(id,getPetOutfit(id),dir,player.moving?simPhase:0)}};
+const careFoods=[['🍎','蘋果'],['🥕','胡蘿蔔'],['🍪','餅乾'],['🐟','魚乾']];
+let carePet='',careTool='pat',careDrag=null;
+function careStats(id){return '<b>'+esc(petName(id))+'</b> · '+petRank(getPetAffection(id))+'<p>❤️ '+getPetAffection(id)+' / 100　💗 '+val(state.petBond[id])+' 羈絆愛心</p><div class="progress-track"><i style="width:'+getPetAffection(id)+'%"></i></div>'}
+openPetCare=function(id){carePet=id&&state.ownedPets.includes(id)?id:state.ownedPets.includes(carePet)?carePet:followers()[0]||state.ownedPets[0];if(!carePet){extra('🐾 寵物互動','<p>先領養一隻寵物吧！</p>'+btn('前往許願屋',"closeModal('extra-modal');openShopModal('pets')"));return}let p=carePet;
+ extra('🐾 寵物陪伴', '<div class="care-tabs new-toolbar">'+state.ownedPets.map(id=>btn(esc(petName(id)),"openPetCare('"+id+"')",id===p?'primary':'')).join('')+'</div><div class="care-yard"><div id="care-stat">'+careStats(p)+'</div><div id="pet-care-sprite" class="care-target">'+renderPetSvg(p,getPetOutfit(p),'front',0)+'<div id="care-effect"></div></div><p id="pet-message">選擇工具，再拖到寵物身上。</p></div><div class="care-tools">'+[['pat','✋','摸頭'],['brush','🪮','梳毛'],['wash','🧽','洗澡'],['play','⚽','玩球'],['hug','💗','抱抱'],['sleep','🛏️','休息'],...careFoods.map((f,i)=>['food'+i,...f])].map(([k,e,n])=>'<button class="care-tool" data-tool="'+k+'"><span>'+e+'</span>'+n+'</button>').join('')+'</div><div class="new-toolbar">'+btn('改名','renamePet()')+btn('寵物圖鑑','openPetBook()')+btn('換裝',"closeModal('extra-modal');dressPet=carePet;openShopModal('dressing')")+btn('羈絆兌換','openBondShop()')+'</div>');
+ document.querySelectorAll('.care-tool').forEach(el=>el.addEventListener('pointerdown',startCareDrag));$('pet-care-sprite').addEventListener('pointerdown',e=>{e.preventDefault();doCare(careTool)});
+}
+switchCarePet=id=>openPetCare(id);
+renamePet=function(){let n=prompt('寵物的新名字',state.petNames[carePet]||'');if(n?.trim()){state.petNames[carePet]=n.trim().slice(0,16);saveState();openPetCare(carePet)}};
+function startCareDrag(e){e.preventDefault();let el=e.currentTarget;careTool=el.dataset.tool;let ghost=document.createElement('div');ghost.className='care-ghost';ghost.textContent=el.querySelector('span').textContent;document.body.appendChild(ghost);let start=[e.clientX,e.clientY];const move=ev=>{ghost.style.left=ev.clientX+'px';ghost.style.top=ev.clientY+'px'};move(e);el.setPointerCapture?.(e.pointerId);
+ const end=ev=>{el.removeEventListener('pointermove',move);el.removeEventListener('pointerup',end);el.removeEventListener('pointercancel',cancel);ghost.remove();let r=$('pet-care-sprite')?.getBoundingClientRect();if(ev.type==='pointerup'&&r&&ev.clientX>=r.left&&ev.clientX<=r.right&&ev.clientY>=r.top&&ev.clientY<=r.bottom)doCare(careTool);else if(Math.hypot(ev.clientX-start[0],ev.clientY-start[1])<10)$('pet-message').textContent='已選擇 '+el.textContent+'，再點寵物也可以。'};
+ const cancel=ev=>end(ev);el.addEventListener('pointermove',move);el.addEventListener('pointerup',end);el.addEventListener('pointercancel',cancel);
+}
+function doCare(k){let id=carePet;if(!id||!state.ownedPets.includes(id))return;let food=k.startsWith('food'),n=k==='pat'?1:food?3:k==='sleep'?0:2;let gain=bondGain(id,n,true);dayRecord().pet++;state.petActivities[id]=val(state.petActivities[id])+1;saveState();$('care-stat').innerHTML=careStats(id);
+ const effect=$('care-effect'),sprite=$('pet-care-sprite');let icon=food?careFoods[Number(k.slice(4))]?.[0]||'🍪':({pat:'✋',brush:'🪮',wash:'🫧',play:'⚽',hug:'💗',sleep:'💤'})[k]||'✋';
+ effect.innerHTML='<span class="care-action '+(food?'feed-action':k==='pat'||k==='brush'?'pat-action':'')+'">'+icon+'</span><span class="care-love">'+(k==='sleep'?'💤':'💕')+'</span>';sprite.classList.remove('care-react');void sprite.offsetWidth;sprite.classList.add('care-react');$('pet-message').textContent=(food?'好好吃！':k==='sleep'?'晚安，休息一下。':'好開心！')+(gain?' 親密／羈絆 +'+gain:n?' 今天互動獎勵已到上限':'');sfxCorrect();
+ setTimeout(()=>{if(effect.isConnected)effect.innerHTML=''},1200);
+}
+petInteract=action=>doCare(action==='feed'?'food2':action);
+function openPetBook(){extra('📖 寵物圖鑑','<div class="petbook-grid">'+PETS.filter(p=>!p.special||state.ownedPets.includes(p.id)).map(p=>'<div class="petbook-card">'+renderPetSvg(p.id,state.ownedPets.includes(p.id)?getPetOutfit(p.id):'','front',0)+'<b>'+esc(p.name)+'</b>'+(state.ownedPets.includes(p.id)?'<p>'+esc(petName(p.id))+' · '+petRank(getPetAffection(p.id))+'</p><small>領養 '+esc(state.petAdopted[p.id])+'<br>互動 '+val(state.petActivities[p.id])+' 次</small>'+btn('互動',"openPetCare('"+p.id+"')"):'<small>尚未領養</small>')+'</div>').join('')+'</div>'+btn('返回寵物','openPetCare()'))}
+function openBondShop(){extra('💗 羈絆商店','<p>'+esc(petName(carePet))+' · '+val(state.petBond[carePet])+' 顆羈絆愛心</p>'+[['bond_bow','羈絆蝴蝶結'],['flower','花圈'],['crown','小皇冠'],['space','星空裝']].map(([o,n])=>btn(n+' · 10 ♥',"redeemBond('"+o+"')")).join('')+btn('返回','openPetCare()'))}
+function redeemBond(o){if(!['bond_bow','flower','crown','space'].includes(o)||!carePet)return;let key=carePet+'|'+o;if(state.petSpecial[key]){state.petOutfits[carePet]=o;saveState();openPetCare();return}if(val(state.petBond[carePet])<10){showToast('羈絆愛心不足');return}state.petBond[carePet]-=10;state.petSpecial[key]=true;state.petOutfits[carePet]=o;saveState();openPetCare()}
+const prevRecord=recordScore;
+recordScore=function(q,idx,rebirth){const old=state.rainbowStars,gr=!!state.graduated[q.id];let ok=prevRecord(q,idx,rebirth);if(!gr&&state.graduated[q.id])bondAll(2);if(state.rainbowStars>old)starReward(state.rainbowStars-old);return ok};
+const priorFinish=finishRound;
+finishRound=function(){if(!activeQuizKey)return;bondAll(5);if(examMode&&activeQuestions.every((q,i)=>q.answer===userAnswers[i]))bondAll(10);priorFinish()};
+const priorClaim=claimTask;
+claimTask=function(id){const prior=state.normalStars;priorClaim(id);if(state.normalStars>prior){bondAll(3);saveState()}};
+const priorRenderQuestion=renderQuestion;
+renderQuestion=function(){priorRenderQuestion();let ids=followers();if(ids.length){$('quiz-pet-icon').innerHTML=ids.map(id=>renderPetSvg(id,getPetOutfit(id),'front',0)).join('');let q=activeQuestions[currentIdx],a=userAnswers[currentIdx];if(!examMode&&q&&a!==null){$('quiz-pet-icon').title=a===q.answer?'太棒了！':'慢慢來，我陪你！';$('quiz-pet-icon').classList.toggle('quiz-pet-cheer',a===q.answer)}}};
+function starReward(n){if(!loggedIn)return;let el=$('color-star-award');if(!el){el=document.createElement('div');el.id='color-star-award';document.body.appendChild(el)}el.innerHTML='<div class="star-burst">✦ '+starMark+' ✦<small>彩色星星 +'+n+'</small></div>';el.classList.remove('star-award-run');void el.offsetWidth;el.classList.add('star-award-run');sfxWin();clearTimeout(starReward.timer);starReward.timer=setTimeout(()=>{el.innerHTML='';el.classList.remove('star-award-run')},1600)}
+const oldGrant=grantStar;grantStar=function(t,n){let prev=state.rainbowStars;oldGrant(t,n);if(t==='rainbow'&&state.rainbowStars>prev)starReward(state.rainbowStars-prev)};
+/* Shop tabs, character wardrobe and collection. */
+const oldShopRender=renderShopContent;
+function shopCard(title,art,action,label,detail=''){return '<div class="shop-card">'+art+'<b>'+esc(title)+'</b><small>'+detail+'</small>'+btn(label,action,'primary')+'</div>'}
+function openWardrobeFromShop(){closeModal('shop-modal');openAvatarWardrobeModal()}
+const rareItems=[['rare_hair','星光髮夾',3,'hat_star','avatar'],['rare_outfit','星空寵物裝',3,'space','petwear'],['rare_halo','星光手杖',5,'extra_wand','avatar'],['rare_dress','夢幻水手服',5,'top_sailor','avatar'],['rare_view','櫻花窗景',5,'sakura','view'],['rare_wall','星空壁紙',5,'stars','wall'],['rare_furniture','星光小床',8,'starbed','furniture'],['rare_pet','夢幻雪兔',10,'dream_bunny','pet'],['rare_theme','夢幻小屋套裝',15,'dream','theme']];
+PETS.push({id:'dream_bunny',name:'夢幻雪兔',cost:10,rare:true,special:true,body:'#f6e5ff',paw:'#a890d1',cheer:'一起閃閃發光！'});
+const origHead=renderPetHeadFront;renderPetHeadFront=function(id){if(id==='dream_bunny')return origHead('bunny')+'<path d="M32 5 l3 6 7 1 -5 5 1 7 -6 -3 -6 3 1 -7 -5 -5 7 -1Z" fill="#ffd875" stroke="#c499e0" stroke-width=".7"/>';return origHead(id)};
+function redeemRare(key){let r=rareItems.find(x=>x[0]===key);if(!r||state.rareOwned.includes(key))return;if(state.rainbowStars<r[2]){showToast('彩色星星不足');return}state.rainbowStars-=r[2];state.rareOwned.push(key);let id=r[3];switch(r[4]){case'avatar':if(!state.ownedAvatarItems.includes(id))state.ownedAvatarItems.push(id);break;case'petwear':if(!state.ownedOutfits.includes(id))state.ownedOutfits.push(id);break;case'view':state.room.view=id;break;case'wall':state.room.wallpaper=id;break;case'furniture':if(!state.room.owned.includes(id))state.room.owned.push(id);break;case'pet':if(!state.ownedPets.includes(id)){state.ownedPets.push(id);state.petAdopted[id]=today();state.petAffection[id]=0;}break;case'theme':state.room.wall='#e8dafa';state.room.floor='#d4b9e6';state.room.wallpaper='hearts';state.room.view='sakura';for(let f of ['starbed','chandelier','cushion'])if(!state.room.owned.includes(f))state.room.owned.push(f);break}saveState();sfxWin();renderShopContent();showToast('兌換成功！')}
+renderShopContent=function(){
+ const box=$('shop-content');$('shop-normal').textContent=state.normalStars;$('shop-rainbow').textContent=state.rainbowStars;
+ if(currentShopTab==='pets'){box.innerHTML='<p>同行 '+followers().length+' / 2（點選已領養寵物可切換跟隨）</p><div class="shop-grid">'+PETS.filter(p=>!p.special||state.ownedPets.includes(p.id)).map(p=>{let own=state.ownedPets.includes(p.id),eq=followers().includes(p.id);return shopCard(p.name,renderPetSvg(p.id,own?getPetOutfit(p.id):'','front',0),own?"toggleFollow('"+p.id+"')":"buyPet('"+p.id+"')",own?eq?'✓ 同行 · 回家':'帶出門':'⭐ '+p.cost,own?'❤️ '+getPetAffection(p.id):'')}).join('')+'</div>'+btn('寵物圖鑑',"closeModal('shop-modal');openPetBook()");return}
+ if(currentShopTab==='dressing'){dressPet=state.ownedPets.includes(dressPet)?dressPet:followers()[0]||state.ownedPets[0];if(!dressPet){box.innerHTML='<p>先領養寵物。</p>';return}box.innerHTML='<div class="new-toolbar">'+state.ownedPets.map(id=>btn(esc(petName(id)),"equipPet('"+id+"')",id===dressPet?'primary':'')).join('')+'</div><div class="dress-preview">'+renderPetSvg(dressPet,getPetOutfit(dressPet),'front',0)+'</div><div class="new-toolbar">'+btn('無配件',"equipOutfitForPet('"+dressPet+"','')")+OUTFITS.filter(o=>state.ownedOutfits.includes(o.id)||state.petSpecial[dressPet+'|'+o.id]).map(o=>btn(o.name,"equipOutfitForPet('"+dressPet+"','"+o.id+"')")).join('')+'</div>';return}
+ if(currentShopTab==='avatar'){box.innerHTML='<div class="dress-preview"><svg viewBox="-27 -43 54 66">'+renderChibiSprite(getProtagonistRole(),'front',0,state.avatarStyle)+'</svg></div>'+btn('試穿與角色衣櫃','openWardrobeFromShop()','primary');return}
+ if(currentShopTab==='furniture'){box.innerHTML='<div class="shop-grid">'+furniture.map(f=>shopCard(f[1],furnitureSVG(f[0],f[3]),"buyRoomStock('"+f[0]+"')",state.room.owned.includes(f[0])?'已收藏':'⭐ '+f[2])).join('')+'</div>'+btn('前往小屋',"closeModal('shop-modal');openHome()");return}
+ if(currentShopTab==='rare'){box.innerHTML='<h3>彩色星星夢幻專區</h3><div class="shop-grid">'+rareItems.map(r=>shopCard(r[1],'<div class="rare-art">'+starMark+'</div>',"redeemRare('"+r[0]+"')",state.rareOwned.includes(r[0])?'已兌換':'彩色星星 '+r[2])).join('')+'</div>';return}
+ oldShopRender();
+};
+const oldSwitchShop=switchShopTab;switchShopTab=function(t){oldSwitchShop(t);['avatar','furniture','rare'].forEach(id=>{let e=$('tab-'+id);if(e)e.classList.toggle('selected-tab',id===t)})};
+equipOutfitForPet=function(id,o){if(!state.ownedPets.includes(id)||o&&!state.ownedOutfits.includes(o)&&!state.petSpecial[id+'|'+o])return;state.petOutfits[id]=o;if(id===state.equippedPet)state.equippedOutfit=o;saveState();renderShopContent()};
+buyOutfit=function(id){let o=OUTFITS.find(o=>o.id===id);if(!o)return;if(!state.ownedOutfits.includes(id)){if(state.normalStars<o.cost){showToast('星星不足');return}state.normalStars-=o.cost;state.ownedOutfits.push(id)}let p=dressPet||followers()[0];if(p&&state.ownedPets.includes(p))state.petOutfits[p]=id;saveState();renderShopContent()};
+/* Room: smaller furnishings, physical drag, persistent design. */
+furniture.push(['wardrobe','雙門衣櫃',10,'#d6a9b0'],['clock','掛鐘',5,'#eec77f'],['frame','相框',5,'#e5b69a'],['vase','小花瓶',5,'#f2a7bf'],['books','桌面書本',5,'#a7c8dd'],['chandelier','吊燈',10,'#f8dc8e'],['floorlamp','落地燈',5,'#e9b5c7'],['bowl','寵物食盆',5,'#a6d8d9'],['tent','寵物帳篷',10,'#d9bbef'],['trophy','獎盃展示',5,'#f6cd67'],['cushion','星星抱枕',5,'#f4cd80'],['starbed','星光小床',8,'#c8abea']);
+const originalFurnitureSVG=furnitureSVG;
+furnitureSVG=function(id,c){
+ const st='stroke="#8d7269" stroke-width="2" stroke-linejoin="round"',path=(d,fill)=>'<path d="'+d+'" fill="'+fill+'" '+st+'/>',rect=(x,y,w,h,fill,r=3)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'" '+st+'/>';
+ let art={
+ wardrobe:rect(15,7,70,76,c,6)+rect(20,13,29,62,'#f3d7d8')+rect(51,13,29,62,'#f3d7d8')+'<circle cx="43" cy="46" r="2.7" fill="#b48b6a"/><circle cx="57" cy="46" r="2.7" fill="#b48b6a"/>',
+ clock:'<circle cx="50" cy="43" r="27" fill="'+c+'" '+st+'/><circle cx="50" cy="43" r="21" fill="#fff8e8"/><path d="M50 29 V44 L62 50" fill="none" stroke="#756061" stroke-width="3" stroke-linecap="round"/>',
+ frame:rect(16,15,68,52,c,4)+rect(23,22,54,38,'#d9f1fc')+path('M24 58 L42 32 58 50 70 37 76 58Z','#90c89e')+'<circle cx="65" cy="30" r="6" fill="#ffdf89"/>',
+ vase:path('M39 40 H61 Q58 49 70 67 Q75 81 50 83 Q25 81 30 67 Q42 49 39 40Z',c)+'<path d="M50 44 V14 M50 36 L31 22 M50 34 L69 19" stroke="#6caa70" stroke-width="3"/>'+[ [30,20],[50,12],[70,18] ].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="9" fill="#f5a9c4" stroke="#db7ca5"/><circle cx="'+x+'" cy="'+y+'" r="3" fill="#ffe8a8"/>').join(''),
+ books:rect(18,58,62,13,'#9ec9e5')+rect(23,44,54,13,'#f0afc4')+rect(15,30,62,13,'#d6c1ed')+'<path d="M25 35 H66 M29 49 H68 M25 63 H72" stroke="white" stroke-width="3"/>',
+ chandelier:'<path d="M50 0 V25 M20 42 Q50 65 80 42" stroke="#bc9568" stroke-width="4" fill="none"/>'+[24,50,76].map(x=>path('M'+(x-11)+' 35 H'+(x+11)+' L'+(x+16)+' 53 H'+(x-16)+'Z',c)).join(''),
+ floorlamp:'<path d="M50 23 V80" stroke="#a67d60" stroke-width="5"/><ellipse cx="50" cy="81" rx="18" ry="5" fill="#b78f73"/>'+path('M33 12 H67 L79 40 H21Z',c),
+ bowl:'<ellipse cx="50" cy="53" rx="34" ry="13" fill="#fce3be" '+st+'/>'+path('M16 53 Q19 76 50 76 Q81 76 84 53 Q50 68 16 53Z',c)+'<ellipse cx="50" cy="52" rx="22" ry="8" fill="#b8d5de"/>',
+ tent:path('M8 81 L49 8 91 81Z',c)+path('M32 81 L49 34 69 81Z','#f9ecd8')+'<path d="M49 8 L42 0 M49 8 L59 0" stroke="#a98060" stroke-width="3"/>',
+ trophy:path('M28 14 H72 L66 45 Q50 63 34 45Z',c)+'<path d="M28 21 H15 Q14 45 35 44 M72 21 H85 Q86 45 65 44" fill="none" stroke="#b29055" stroke-width="5"/>'+rect(44,53,12,19,c)+rect(28,71,44,10,'#b28f73'),
+ cushion:path('M50 12 L62 37 90 40 70 60 75 84 50 71 25 84 30 60 10 40 38 37Z',c)
+ }[id];
+ if(id==='starbed')return originalFurnitureSVG('bed',c).replace('</svg>','<path d="M58 46 l4 8 9 1 -7 6 2 8 -8 -4 -8 4 2 -8 -7 -6 9 -1Z" fill="#f9df89"/></svg>');
+ return art?'<svg viewBox="0 0 100 90">'+art+'</svg>':originalFurnitureSVG(id,c);
+};
+function buyRoomStock(id){const f=furniture.find(x=>x[0]===id);if(!f||state.room.owned.includes(id))return;if(id==='starbed'){showToast('請到夢幻星星專區兌換');return}if(state.normalStars<f[2]){showToast('星星不足');return}state.normalStars-=f[2];state.room.owned.push(id);saveState();renderShopContent()}
+const wallPatterns={plain:'',dots:'radial-gradient(#fff9 2px,transparent 3px)',stripes:'repeating-linear-gradient(90deg,#fff3 0 12px,transparent 12px 25px)',hearts:'radial-gradient(#f5b5d5 2px,transparent 4px)',stars:'radial-gradient(#fff5a0 1.5px,transparent 3px)'};
+function windowSVG(view){let sky=view==='night'?'#7787b9':'#bce9ff',hills=view==='sea'?'#69c9e6':view==='sakura'?'#edaac7':'#94cd99';return '<svg viewBox="0 0 160 100"><rect width="160" height="100" fill="'+sky+'"/><circle cx="122" cy="23" r="12" fill="#fff0a8"/><path d="M0 70 Q33 30 65 68 Q103 30 160 62 V100 H0Z" fill="'+hills+'"/>'+(view==='sakura'?'<circle cx="28" cy="38" r="25" fill="#f9b0d2"/><circle cx="50" cy="49" r="20" fill="#f5a0bf"/><rect x="30" y="58" width="7" height="42" fill="#9c775e"/>':view==='campus'?'<rect x="20" y="54" width="45" height="35" fill="#fff1ca"/><path d="M12 54 L42 30 74 54Z" fill="#e58d79"/><rect x="34" y="65" width="12" height="24" fill="#91c4da"/>':'')+'<path d="M80 0 V100 M0 50 H160" stroke="#fff4e2" stroke-width="6"/></svg>'}
+function roomWidth(id){return ['bed','starbed','sofa','shelf','wardrobe','desk','rug'].includes(id)?18:['toy','books','vase','bowl','clock','frame','cushion','picture','lamp'].includes(id)?8:12}
+let roomDrag=null;
+openHome=function(){
+ const r=state.room;roomSelected=r.items.some(x=>x.key===roomSelected)?roomSelected:'';let selected=r.items.find(x=>x.key===roomSelected);
+ let html='<div id="room-scene" class="room-scene room-v3" style="--wall:'+esc(r.wall)+';--floor:'+esc(r.floor)+'"><div class="room-wallpaper" style="background-image:'+(wallPatterns[r.wallpaper]||'none')+'"></div><div class="room-window-v3">'+windowSVG(r.view)+'</div><div class="room-baseboard" style="top:53%"></div><div class="room-planks"></div>';
+ html+=r.items.map((item,i)=>{let f=furniture.find(x=>x[0]===item.id);return f?'<button data-room-index="'+i+'" aria-label="'+f[1]+'" class="room-piece '+(item.key===roomSelected?'on':'')+'" style="left:'+clamp(item.x,4,96)+'%;top:'+clamp(item.y,8,94)+'%;width:'+roomWidth(item.id)*item.size+'%;transform:translate(-50%,-75%);z-index:'+(item.id==='rug'?1:Math.round(item.y)+2)+'">'+furnitureFacing(item,f)+'</button>':''}).join('');
+ html+='<div id="room-walker" class="room-avatar room-avatar-v4" style="left:'+clamp(r.walker?.x||82,7,93)+'%;top:'+clamp(r.walker?.y||87,62,94)+'%;z-index:'+Math.round((r.walker?.y||87)+2)+'"><svg viewBox="-28 -43 56 66">'+renderChibiSprite(getProtagonistRole(),'front',0,state.avatarStyle)+'</svg></div>'+followers().map((id,i)=>'<div id="room-follow-'+i+'" class="room-pet room-follow-v4" style="left:'+clamp((r.walker?.x||82)+(i===0?-10:10),5,95)+'%;top:'+clamp((r.walker?.y||87)+4,58,96)+'%">'+renderPetSvg(id,getPetOutfit(id),'front',0)+'</div>').join('')+state.ownedPets.filter(id=>!followers().includes(id)).slice(0,5).map((id,i)=>'<div class="room-pet" style="left:'+(8+i*10)+'%;bottom:1%">'+renderPetSvg(id,getPetOutfit(id),'front',0)+'</div>').join('')+(!r.light?'<div class="room-dim"></div>':'')+'</div><p>點地板讓人物走動；拖曳家具布置，選取後可更換方向、縮放或收納。</p><div class="new-toolbar">'+(selected?btn('正面',"setRoomFace('front')",selected.face==='front'?'primary':'')+btn('右側',"setRoomFace('right')",selected.face==='right'?'primary':'')+btn('背面',"setRoomFace('back')",selected.face==='back'?'primary':'')+btn('左側',"setRoomFace('left')",selected.face==='left'?'primary':'')+btn('縮小','adjustRoom(-.1,0)')+btn('放大','adjustRoom(.1,0)')+btn('收納','removeRoomItem()'):'')+btn(r.light?'關燈':'開燈','roomSetting(\'light\','+!r.light+')')+'</div><div class="room-options"><label>牆色 <input type="color" value="'+esc(r.wall)+'" onchange="setRoomColor(\'wall\',this.value)"></label><label>地板 <input type="color" value="'+esc(r.floor)+'" onchange="setRoomColor(\'floor\',this.value)"></label><label>壁紙 <select onchange="roomSetting(\'wallpaper\',this.value)">'+[['plain','素色'],['dots','點點'],['stripes','條紋'],['hearts','愛心'],['stars','星空']].filter(([k])=>k!=='stars'||state.rareOwned.includes('rare_wall')).map(([k,n])=>'<option value="'+k+'" '+(r.wallpaper===k?'selected':'')+'>'+n+'</option>').join('')+'</select></label><label>窗景 <select onchange="roomSetting(\'view\',this.value)">'+[['campus','校園'],['forest','森林'],['sea','海景'],['sakura','櫻花'],['night','星空']].filter(([k])=>k!=='sakura'||state.rareOwned.includes('rare_view')||state.rareOwned.includes('rare_theme')).map(([k,n])=>'<option value="'+k+'" '+(r.view===k?'selected':'')+'>'+n+'</option>').join('')+'</select></label></div><h3>我的家具與商店</h3><div class="furniture-grid">'+furniture.filter(f=>f[0]!=='starbed'||r.owned.includes(f[0])).map(f=>{let placed=r.items.some(x=>x.id===f[0]);return '<button class="furniture-card" '+(placed?'disabled':'')+' onclick="getFurniture(\''+f[0]+'\')">'+furnitureSVG(f[0],f[3])+'<b>'+f[1]+'</b><small>'+(placed?'已擺放':r.owned.includes(f[0])?'擺放':'⭐ '+f[2])+'</small></button>'}).join('')+'</div>';
+ extra('🏡 '+PROFILES[state.avatar].name+' 的專屬小屋',html);$('room-scene').addEventListener('click',roomWalkClick);document.querySelectorAll('.room-piece').forEach(el=>{el.addEventListener('pointerdown',roomPointer);el.addEventListener('click',e=>e.stopPropagation())});
+};
+function roomSetting(k,v){if(k==='light'||k==='wallpaper'&&Object.hasOwn(wallPatterns,v)||k==='view'&&['campus','forest','sea','sakura','night'].includes(v)){state.room[k]=v;saveState();openHome()}}
+function adjustRoom(size,angle){let item=state.room.items.find(i=>i.key===roomSelected);if(!item)return;item.size=clamp(item.size+size,.65,1.4);item.angle=(item.angle+angle)%360;saveState();openHome()}
+function roomPointer(e){stopRoomWalk();roomNoWalkUntil=performance.now()+300;e.preventDefault();e.stopPropagation();let el=e.currentTarget,item=state.room.items[Number(el.dataset.roomIndex)],r=$('room-scene').getBoundingClientRect();if(!item)return;roomSelected=item.key;let sx=e.clientX,sy=e.clientY,ox=item.x,oy=item.y;el.setPointerCapture?.(e.pointerId);el.classList.add('on');
+ const move=ev=>{item.x=clamp(ox+(ev.clientX-sx)/r.width*100,5,95);item.y=clamp(oy+(ev.clientY-sy)/r.height*100,10,94);el.style.left=item.x+'%';el.style.top=item.y+'%';el.style.zIndex=item.id==='rug'?1:Math.round(item.y)+2};
+ const end=()=>{roomNoWalkUntil=performance.now()+300;el.removeEventListener('pointermove',move);el.removeEventListener('pointerup',end);el.removeEventListener('pointercancel',end);saveState();openHome()};el.addEventListener('pointermove',move);el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+}
+getFurniture=function(id){let f=furniture.find(x=>x[0]===id),r=state.room;if(!f||r.items.some(x=>x.id===id))return;if(!r.owned.includes(id)){if(id==='starbed'||state.normalStars<f[2]){showToast('星星不足或限定家具');return}state.normalStars-=f[2];r.owned.push(id)}roomSelected=id+'-'+Date.now();r.items.push({id,key:roomSelected,x:50,y:['clock','picture','frame','chandelier'].includes(id)?25:70,size:1,angle:0});saveState();openHome()};
+/* Campus ornament layer: static vector illustrations and six light petals. */
+const originalTrees=renderStaticTrees;
+renderStaticTrees=function(){originalTrees();let layer=$('trees-base-layer');if(!layer)return;let pink=[0,2,5,7].map(i=>renderTreeSprite(TREES[i]).replace('#2f9e44','#d77da8').replace('#37b24d','#ef9cbb').replace('#40c057','#f5b4cd').replace('#69db7c','#ffe3ed'));layer.innerHTML=TREES.map((t,i)=>[0,2,5,7].includes(i)?pink[[0,2,5,7].indexOf(i)]:renderTreeSprite(t)).join('');
+ layer.insertAdjacentHTML('beforeend','<g pointer-events="none"><g transform="translate(408 300)"><path d="M-30 37 V0 M30 37 V0" stroke="#9c795f" stroke-width="4"/><path d="M-42 2 L0 -25 42 2Z" fill="#f5a5a9" stroke="#b78075" stroke-width="2"/><path d="M-22 2 L0 -25 22 2Z" fill="#fff5d6"/><rect x="-42" y="2" width="84" height="9" rx="3" fill="#e98e99"/><rect x="-18" y="24" width="36" height="10" rx="3" fill="#eed0a7"/></g><g transform="translate(649 300)"><path d="M-30 37 V0 M30 37 V0" stroke="#9c795f" stroke-width="4"/><path d="M-42 2 L0 -25 42 2Z" fill="#91c4ea" stroke="#789cb9" stroke-width="2"/><path d="M-22 2 L0 -25 22 2Z" fill="#fff5d6"/><rect x="-42" y="2" width="84" height="9" rx="3" fill="#81b7e3"/></g><g transform="translate(528 255)"><rect x="-57" y="-5" width="114" height="22" rx="7" fill="#fff3c9" stroke="#d49c71"/><text x="0" y="10" text-anchor="middle" fill="#aa6757" font-size="12" font-weight="900">校園運動會</text></g><g transform="translate(528 332)"><rect x="-32" y="0" width="22" height="15" rx="2" fill="#a6c9e6"/><rect x="-10" y="-12" width="24" height="27" rx="2" fill="#f4c969"/><rect x="14" y="4" width="22" height="11" rx="2" fill="#d8a3a2"/><text x="2" y="7" text-anchor="middle" font-size="10" fill="#765c40">1</text></g><g transform="translate(198 510)"><rect x="-28" y="-12" width="56" height="9" rx="3" fill="#c8956d"/><rect x="-28" y="2" width="56" height="9" rx="3" fill="#d9a77f"/><path d="M-20 11 V20 M20 11 V20" stroke="#926647" stroke-width="4"/></g>'+Array.from({length:6},(_,i)=>'<ellipse class="sakura-petal" style="animation-delay:'+(-i*1.1)+'s" cx="'+[40,67,370,400,943,185][i]+'" cy="'+[65,82,32,38,70,441][i]+'" rx="3.7" ry="2.1" fill="#ffd3e4"/>').join('')+'</g>');
+};
+/* Baseball: time-based flight and hit window, no repeat reward from sports. */
+let baseball={running:false,pitches:0,score:0,homers:0,start:0,duration:1700,token:0,raf:0,timer:0,waiting:false};let batDifficulty=0;
+function stopBaseball(){baseball.running=false;baseball.waiting=false;baseball.token++;cancelAnimationFrame(baseball.raf);clearTimeout(baseball.timer)}
+const prevCloseModal=closeModal;closeModal=function(id){if(id==='gym-modal')stopBaseball();prevCloseModal(id)};
+const prevCloseAll=closeAllGameModals;closeAllGameModals=function(){stopBaseball();prevCloseAll()};
+const prevGymMode=switchGymMode,prevGymStage=renderGymStage,prevGymClick=handleGymStageClick;
+switchGymMode=function(mode){stopBaseball();if(mode!=='baseball'){prevGymMode(mode);$('gym-tab-baseball')?.classList.remove('selected-tab');return}stopDanceLoop();gymMode=mode;['swim','dance','jump'].forEach(id=>$('gym-tab-'+id).className='px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-black bg-white text-cyan-900 border border-cyan-200');$('gym-tab-baseball').classList.add('selected-tab');$('gym-swim-controls').classList.add('hidden');syncGymHud();renderBaseball()};
+function renderBaseball(){
+ $('gym-stage').className='baseball-stage';$('gym-stage').innerHTML='<svg viewBox="0 0 800 320" class="w-full h-full"><rect width="800" height="320" fill="#b6db94"/><path d="M400 17 L720 166 400 315 80 166Z" fill="#d9b18b"/><path d="M400 48 L648 166 400 274 152 166Z" fill="#91cd88"/><path d="M400 22 L720 166 400 314 80 166Z" fill="none" stroke="#fff7dd" stroke-width="4"/><ellipse cx="400" cy="117" rx="40" ry="15" fill="#d1a07c"/><g transform="translate(400 106) scale(1.4)">'+renderChibiSprite({top:'#90c4e7',bottom:'#57779b',hair:'#553526',sleeve:'#fff5dd'},'front',0)+'</g><ellipse cx="400" cy="276" rx="38" ry="13" fill="#e1b78e"/><path d="M383 260 H417 L420 273 400 285 380 273Z" fill="#fff"/><g id="bat-player" transform="translate(350 243) scale(2)">'+renderChibiSprite(getProtagonistRole(),'right',0,state.avatarStyle)+'<path id="bat-stick" d="M10 0 L38 -25" stroke="#a7744b" stroke-width="4" stroke-linecap="round"/></g><g id="baseball-ball" visibility="hidden"><circle r="8" fill="#fffdf6" stroke="#c08176" stroke-width="2"/><path d="M-3 -5 Q3 0 -3 5 M3 -5 Q-3 0 3 5" stroke="#e38786" fill="none"/></g>'+followers().map((id,i)=>'<g transform="translate('+(235+i*330)+' 280) scale(.9)">'+renderPetSpriteInline(id,getPetOutfit(id),'front',0)+'</g>').join('')+'<circle cx="400" cy="243" r="18" fill="none" stroke="white" stroke-dasharray="4 4" stroke-width="2"/><text x="20" y="26" font-size="16" font-weight="700" fill="#365c42">球數 <tspan id="bat-count">0</tspan> / 10　得分 <tspan id="bat-score">0</tspan></text></svg>';
+ $('gym-status-text').textContent='球飛到白色擊球圈時點擊揮棒！';$('gym-extra-actions').innerHTML='<select id="bat-level" onchange="batDifficulty=Number(this.value)"><option value="0">練習</option><option value="1">進階</option><option value="2">高手</option></select>'+btn('開始 10 球','startBaseball()','primary')+btn('揮棒','swingBaseball()','primary');
+}
+function startBaseball(){stopBaseball();baseball.pitches=0;baseball.score=0;baseball.homers=0;baseball.running=true;$('bat-count').textContent=0;$('bat-score').textContent=0;nextPitch()}
+function nextPitch(){if(!baseball.running||gymMode!=='baseball')return;if(baseball.pitches>=10){baseball.running=false;state.baseball.games++;state.baseball.homers+=baseball.homers;state.baseball.best=Math.max(state.baseball.best,baseball.score);sportComplete('baseball');bondAll(3,true);saveState();$('gym-status-text').textContent='完成！得分 '+baseball.score+' · 全壘打 '+baseball.homers+' · 最高 '+state.baseball.best;return}
+ baseball.pitches++;$('bat-count').textContent=baseball.pitches;baseball.waiting=true;baseball.start=performance.now();baseball.duration=[1800,1300,900][batDifficulty]||1800;let token=baseball.token;let ball=$('baseball-ball');ball.setAttribute('visibility','visible');
+ function frame(ts){if(!baseball.running||!baseball.waiting||token!==baseball.token)return;let p=(ts-baseball.start)/baseball.duration;let y=110+133*p;ball.setAttribute('transform','translate('+(400+Math.sin(p*Math.PI)*16)+' '+y+') scale('+(0.55+0.5*p)+')');if(p>1.18){finishPitch('揮棒落空',0);return}baseball.raf=requestAnimationFrame(frame)}baseball.raf=requestAnimationFrame(frame);$('gym-status-text').textContent='球來了！';
+}
+function swingBaseball(){if(!baseball.running||!baseball.waiting)return;let d=Math.abs((performance.now()-baseball.start)/baseball.duration-1);let bat=$('bat-player');bat.classList.remove('bat-swing');void bat.getBoundingClientRect();bat.classList.add('bat-swing');if(d<.075){baseball.homers++;finishPitch('全壘打！',300);launchConfetti();sfxWin()}else if(d<.14){finishPitch('二壘安打！',180);sfxCorrect()}else if(d<.23){finishPitch('安打！',100);sfxCorrect()}else{finishPitch('揮棒落空',0);sfxWrong()}}
+function finishPitch(msg,score){if(!baseball.waiting)return;baseball.waiting=false;cancelAnimationFrame(baseball.raf);$('baseball-ball').setAttribute('visibility','hidden');baseball.score+=score;$('bat-score').textContent=baseball.score;$('gym-status-text').textContent=msg+(score?' +'+score:'');let token=baseball.token;baseball.timer=setTimeout(()=>{if(token===baseball.token)nextPitch()},850)}
+renderGymStage=function(){if(gymMode==='baseball')return;prevGymStage();let id=followers()[1],svg=$('gym-stage')?.querySelector('svg');if(id&&svg){let g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('transform',gymMode==='swim'?'translate('+ (100+swimProgress*5.1)+' 274) scale(.9)':'translate(655 245) scale(1.05)');g.innerHTML=gymMode==='swim'?renderSwimmerTopDown(getProtagonistRole(),state.avatarStyle,swimStroke,swimPhase,true,id,getPetOutfit(id)):renderPetSpriteInline(id,getPetOutfit(id),'front',danceRounds);svg.appendChild(g)}};
+handleGymStageClick=function(){if(gymMode==='baseball'){swingBaseball();return}prevGymClick()};
+const prevSportComplete=sportComplete;sportComplete=function(k){prevSportComplete(k);if(k!=='baseball'&&followers()[1]){bondGain(followers()[1],3,true);saveState()}};
+const oldGymHud=syncGymHud;syncGymHud=function(){oldGymHud();if(followers().length>1)$('gym-pet-name').textContent=followers().map(petName).join('、')};
+const oldSetup=setupUI;
+setupUI=function(){oldSetup();let p=$('pet-follower'),el=document.createElement('div');el.id='pet-follower-second';el.className='pet-follower-extra';el.style.display='none';p.parentElement.appendChild(el);el.addEventListener('click',e=>{e.stopPropagation();openPetCare(followers()[1])});p.addEventListener('click',e=>{e.stopPropagation();openPetCare(followers()[0])});};
+const oldAnimationTick=animationTick;animationTick=function(ts){if(document.hidden||document.querySelector('.new-overlay:not(.hidden),#login-overlay:not(.hidden),#gym-modal:not(.hidden),#quiz-modal:not(.hidden),#shop-modal:not(.hidden),#avatar-wardrobe-modal:not(.hidden)')){lastTs=ts;requestAnimationFrame(animationTick);return}oldAnimationTick(ts)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&baseball.running){stopBaseball();if(gymMode==='baseball')$('gym-status-text').textContent='已暫停，按開始重新挑戰。'}});
+
+/* Finishing details: distinct unlock-only items and quiet low-power effects. */
+const originalHatV3=renderAvatarHatOverlay;
+renderAvatarHatOverlay=function(id,c,d){if(id==='hat_dreamstar')return '<g transform="translate(8 -27)"><path d="M0 -6 2 -2 7 -1 4 2 5 6 0 4 -5 6 -4 2 -7 -1 -2 -2Z" fill="#e9bbf0" stroke="#fff7cd" stroke-width="1.1"/><circle cx="5" cy="-6" r="1.4" fill="#ffe194"/></g>';return originalHatV3(id,c,d)};
+const originalExtraV3=renderExtraWear;
+renderExtraWear=function(st,d){let out=originalExtraV3(st,d);if(st?.extra==='extra_dreamhalo')out+='<ellipse cx="0" cy="-34" rx="13" ry="4" fill="none" stroke="#f6cf78" stroke-width="2"/><circle cx="12" cy="-34" r="1.5" fill="#f6b5de"/>';if(st?.top==='top_dream')out+='<path d="M-7 -4 Q0 1 7 -4 M-7 4 H7" stroke="#fff0bc" fill="none" stroke-width="1.5"/><path d="M0 -2 L2 2 5 2 2 4 3 7 0 5 -3 7 -2 4 -5 2 -2 2Z" fill="#ffe6a2"/>';return out};
+const originalOutfitV3=renderPetOutfit;
+renderPetOutfit=function(id,dir){if(id==='dream_cape')return '<path d="M16 40 Q32 51 48 40 L44 55 Q32 60 20 55Z" fill="#b69bde" stroke="#fff0cd" stroke-width="1.2"/><path d="M32 43 l2 4 5 1 -4 3 1 5 -4 -2 -4 2 1 -5 -4 -3 5 -1Z" fill="#ffe898"/>';if(id==='bond_bow')return '<path d="M32 42 Q18 29 19 43 Q20 53 32 44 Q44 53 45 43 Q46 29 32 42Z" fill="#f3a8c1" stroke="#fff" stroke-width="1"/><circle cx="32" cy="43" r="4" fill="#f9d988"/>';return originalOutfitV3(id,dir)};
+const rareAvatarDefs=[['hat','hat_dreamstar','夢幻星光髮夾'],['extra','extra_dreamhalo','星光光環'],['top','top_dream','夢幻星星上衣']];
+for(const [c,id,name] of rareAvatarDefs)AVATAR_CATALOG[c].push({id,name,cost:0,rareOnly:true});
+OUTFITS.push({id:'dream_cape',name:'星光夢幻披風',cost:0,rareOnly:true},{id:'bond_bow',name:'羈絆蝴蝶結',cost:0,rareOnly:true});
+rareItems.find(r=>r[0]==='rare_hair')[3]='hat_dreamstar';rareItems.find(r=>r[0]==='rare_halo')[3]='extra_dreamhalo';rareItems.find(r=>r[0]==='rare_dress')[3]='top_dream';rareItems.find(r=>r[0]==='rare_dress')[1]='夢幻星星上衣';rareItems.find(r=>r[0]==='rare_outfit')[3]='dream_cape';rareItems.find(r=>r[0]==='rare_outfit')[1]='星光夢幻披風';rareItems.find(r=>r[0]==='rare_halo')[1]='星光光環';
+const prevWardrobeRender=renderAvatarWardrobe;
+renderAvatarWardrobe=function(){let saved=AVATAR_CATALOG[wardrobeCat];if(saved)AVATAR_CATALOG[wardrobeCat]=saved.filter(it=>!it.rareOnly||state.ownedAvatarItems.includes(it.id));try{prevWardrobeRender()}finally{if(saved)AVATAR_CATALOG[wardrobeCat]=saved}};
+const prevWardrobeClick=handleWardrobeItemClick;
+handleWardrobeItemClick=function(id){let it=(AVATAR_CATALOG[wardrobeCat]||[]).find(x=>x.id===id);if(it?.rareOnly&&!state.ownedAvatarItems.includes(id)){showToast('請先在夢幻星星專區兌換');return}prevWardrobeClick(id)};
+const prevShopV3=renderShopContent;
+renderShopContent=function(){if(currentShopTab==='wardrobe'){let hidden=OUTFITS.map((o,i)=>[o,i]).filter(([o])=>o.rareOnly&&!state.ownedOutfits.includes(o.id));for(let i=hidden.length-1;i>=0;i--)OUTFITS.splice(hidden[i][1],1);try{prevShopV3()}finally{for(const [o,i] of hidden)OUTFITS.splice(i,0,o)}return}if(currentShopTab==='rare'){const box=$('shop-content');$('shop-normal').textContent=state.normalStars;$('shop-rainbow').textContent=state.rainbowStars;box.innerHTML='<h3>彩色星星夢幻專區</h3><div class="shop-grid">'+rareItems.map(r=>{let a=r[4]==='pet'?renderPetSvg(r[3],'','front',0):r[4]==='petwear'?renderPetSvg('bunny',r[3],'front',0):r[4]==='avatar'?'<svg viewBox="-27 -43 54 66">'+renderChibiSprite(getProtagonistRole(),'front',0,{...state.avatarStyle,[r[3].split('_')[0]]:r[3]})+'</svg>':r[4]==='furniture'?furnitureSVG('starbed','#c8abea'):r[4]==='view'?windowSVG('sakura'):r[4]==='wall'?'<div class="rare-wall-mini">✦ ✧ ✦</div>':'<div class="rare-art">🏡</div>';return shopCard(r[1],a,"redeemRare('"+r[0]+"')",state.rareOwned.includes(r[0])?'已兌換':'彩色星星 '+r[2])}).join('')+'</div>';return}prevShopV3()};
+const prevBuyOutfitV3=buyOutfit;buyOutfit=function(id){let it=OUTFITS.find(x=>x.id===id);if(it?.rareOnly&&!state.ownedOutfits.includes(id)){showToast('限定商品，請先解鎖');return}prevBuyOutfitV3(id)};
+const prevBondGain=bondGain;bondGain=function(id,n,care=false){let gain=prevBondGain(id,n,care);if(getPetAffection(id)>=60)state.petSpecial[id+'|bond_bow']=true;return gain};
+const prevCare= openPetCare;openPetCare=function(id){prevCare(id);if(!carePet||!state.ownedPets.includes(carePet))return;let target=$('pet-care-sprite');if(getPetAffection(carePet)>=20)target.classList.add('care-friendly');if(getPetAffection(carePet)>=80)target.classList.add('care-glow');if(followers().length===2&&followers().includes(carePet)){let other=followers().find(x=>x!==carePet);let html='<div class="care-companion">'+renderPetSvg(other,getPetOutfit(other),'front',0)+'<span>一起玩</span></div>';target.insertAdjacentHTML('beforeend',html)}};
+const prevDoCare=doCare;doCare=function(k){prevDoCare(k);if(k==='play'||k==='sleep'){let e=document.querySelector('.care-companion');if(e){e.classList.remove('friend-play');void e.offsetWidth;e.classList.add('friend-play')}}};
+const previousPetSvg=renderPetSvg;renderPetSvg=function(id,outfit,dir='front',phase=0){let s=previousPetSvg(id,outfit,dir,phase);if(id&&s&&state?.petAffection&&getPetAffection(id)>=80&&state.ownedPets.includes(id))s=s.replace('</svg>','<g fill="#ffe9a0" opacity=".9"><path d="M5 15 l2 4 4 2 -4 2 -2 4 -2 -4 -3 -2 3 -2Z"/><path d="M55 5 l2 4 4 2 -4 2 -2 4 -2 -4 -4 -2 4 -2Z"/></g></svg>');return s};
+const beforeHomeV3=openHome;openHome=function(){stopRoomWalk();beforeHomeV3();const el=$('extra-body');el.insertAdjacentHTML('beforeend','<div class="new-toolbar"><b>快速佈置</b>'+btn('溫馨粉色',"applyRoomTheme('pink')")+btn('清新森林',"applyRoomTheme('forest')")+btn('海洋藍',"applyRoomTheme('sea')")+'</div>')};
+function applyRoomTheme(k){let t={pink:['#fae5f0','#e2b38b','dots','campus'],forest:['#d5ebd5','#cdb28d','stripes','forest'],sea:['#dceffc','#d8cbb7','plain','sea']}[k];if(!t)return;[state.room.wall,state.room.floor,state.room.wallpaper,state.room.view]=t;saveState();openHome()}
+const priorFinishPitch=finishPitch;finishPitch=function(msg,score){priorFinishPitch(msg,score);if(score){let ball=$('baseball-ball');ball.setAttribute('visibility','visible');ball.setAttribute('transform','translate(400 243)');const anim=document.createElementNS?.('http://www.w3.org/2000/svg','animateTransform');if(anim){anim.setAttribute('attributeName','transform');anim.setAttribute('type','translate');anim.setAttribute('values','400 243;'+(score===300?'610 5':'540 70'));anim.setAttribute('dur','.48s');anim.setAttribute('fill','freeze');ball.appendChild(anim);anim.beginElement?.();setTimeout(()=>{anim.remove();if(!baseball.waiting)ball.setAttribute('visibility','hidden')},510)}}};
+let frameLast=0,slowFrames=0,quietMode=false;
+const frameBaseV3=animationTick;animationTick=function(ts){let delta=ts-frameLast;frameLast=ts;if(!document.hidden&&delta>0&&delta<150){slowFrames=delta>28?Math.min(100,slowFrames+1):Math.max(0,slowFrames-1);if(!quietMode&&slowFrames>38){quietMode=true;document.documentElement.classList.add('low-motion')}}frameBaseV3(ts)};
+
+/* Targeted refinement, keeping the previous save namespace and catalog. */
+function richExplanation(v){
+ let s=esc(String(v??'').replace(/\\(?=<\/?(?:strong|b|em|i|mark|br)\b)/gi,''));
+ // Only restore a small, attribute-free formatting whitelist. Everything else remains escaped.
+ s=s.replace(/&amp;lt;(\/?)(strong|b|em|i|mark|u|p|ul|ol|li)&amp;gt;/gi,'&lt;$1$2&gt;').replace(/&lt;(\/?)(strong|b|em|i|mark|u|p|ul|ol|li)&gt;/gi,(_,slash,tag)=>'<'+slash+tag.toLowerCase()+'>')
+ .replace(/&lt;br\s*\/?&gt;/gi,'<br>').replace(/\*\*([^*\n]+)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>');
+ return s;
+}
+let explanationOpen=false;
+function closeExplanation(){explanationOpen=false;const el=$('quiz-feedback-v4');if(el)el.classList.add('hidden')}
+function showExplanation(){
+ if(examMode||!activeQuestions[currentIdx]||!Number.isInteger(userAnswers[currentIdx]))return;
+ const q=activeQuestions[currentIdx],ok=userAnswers[currentIdx]===q.answer,el=$('quiz-feedback-v4');if(!el)return;
+ explanationOpen=true;el.classList.remove('hidden');
+ $('quiz-feedback-card').className='quiz-feedback-card '+(ok?'feedback-right':'feedback-wrong');
+ $('feedback-heading').textContent=ok?'🎉 答對了！太棒了！':'💡 沒關係，再學一次！';
+ $('feedback-answer').innerHTML='<span class="feedback-answer-label">正確答案</span><span class="feedback-answer-value">'+richExplanation(q.options[q.answer])+'</span>';
+ $('feedback-explanation').innerHTML='<span class="feedback-reading-label">📖 答案解析</span>'+richExplanation(q.whyWrong||q.explanation||'這題已記錄，記得複習正確答案喔！');
+ $('feedback-tip').innerHTML=q.tip?'<span class="feedback-reading-label">💡 小提醒</span>'+richExplanation(q.tip):'';
+ $('feedback-pets').innerHTML=followers().map(id=>renderPetSvg(id,getPetOutfit(id),'front',0)).join('')+'<span>'+(ok?'繼續加油！':'慢慢來，我陪你！')+'</span>';
+ $('feedback-continue').textContent=currentIdx===activeQuestions.length-1?'我了解了，完成挑戰':'我了解了 →';
+}
+const priorRenderQuizV4=renderQuestion;
+renderQuestion=function(){priorRenderQuizV4();if(!activeQuestions[currentIdx])return;$('q-explain-box').classList.add('hidden');if(!examMode&&Number.isInteger(userAnswers[currentIdx])){$('btn-next-q').textContent='查看解析／下一題';$('btn-next-q').disabled=false}};
+const priorAnswerV4=answerQuestion;
+answerQuestion=function(i){let was=userAnswers[currentIdx];priorAnswerV4(i);if(!examMode&&was===null&&Number.isInteger(userAnswers[currentIdx]))showExplanation()};
+const priorNextV4=nextQuestion;
+nextQuestion=function(){if(!examMode&&Number.isInteger(userAnswers[currentIdx])){showExplanation();return}priorNextV4()};
+function acceptExplanation(){if(!explanationOpen)return;closeExplanation();priorNextV4()}
+const priorQuizStartV4=startQuiz;
+startQuiz=function(...args){closeExplanation();priorQuizStartV4(...args);if(!examMode&&Number.isInteger(userAnswers[currentIdx]))showExplanation()};
+const prevCloseV4=closeModal;
+closeModal=function(id){if(id==='quiz-modal')closeExplanation();if(id==='extra-modal')stopRoomWalk();if(id==='gym-modal')cancelJumpV4();prevCloseV4(id)};
+const prevAllV4=closeAllGameModals;
+closeAllGameModals=function(){closeExplanation();stopRoomWalk();cancelJumpV4();prevAllV4()};
+/* Wardrobe tab is now a direct route, and the X returns to the store. */
+let wardrobeFromShop=false;
+const previousShopSwitchV4=switchShopTab;
+switchShopTab=function(tab){if(tab==='avatar'){wardrobeFromShop=true;closeModal('shop-modal');openAvatarWardrobeModal();return}previousShopSwitchV4(tab)};
+const previousWardrobeCloseV4=cancelAndCloseWardrobe;
+cancelAndCloseWardrobe=function(){previousWardrobeCloseV4();if(wardrobeFromShop){wardrobeFromShop=false;openShopModal('pets')}};
+/* Directional furniture: real orthographic views drawn with distinct silhouettes. */
+const faceNames=['front','right','back','left'];
+function furnitureFacing(item,f){
+ const [id,name,cost,color]=f,face=faceNames.includes(item.face)?item.face:'front';
+ if(face==='front')return furnitureSVG(id,color);
+ const st='stroke="#8d7269" stroke-width="2" stroke-linejoin="round"',rect=(x,y,w,h,fill,r=3)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'" '+st+'/>',line=(d,stroke='#a78369',w=3)=>'<path d="'+d+'" fill="none" stroke="'+stroke+'" stroke-width="'+w+'" stroke-linecap="round"/>',ellipse=(x,y,rx,ry,fill)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+fill+'" '+st+'/>';
+ let a='',back=face==='back',side=face==='right'||face==='left';
+ if(id==='bed'||id==='starbed'){
+  if(back)a=rect(15,27,70,49,'#bd9071',6)+rect(20,32,60,34,'#d6b096',4)+line('M22 76 V84 M78 76 V84');
+  else a=rect(21,18,12,61,'#b48163')+rect(23,48,62,24,color,6)+rect(28,41,20,12,'#fff8e8',4)+rect(49,43,36,18,id==='starbed'?'#d7c6f4':'#ffdce9',3)+line('M30 73 V83 M80 73 V83');
+ }else if(id==='desk'){
+  a=back?rect(14,35,72,13,color)+rect(18,48,64,19,'#c49b7c')+line('M20 67 V82 M80 67 V82'):rect(31,32,42,13,color)+rect(35,45,30,27,'#c9a484')+line('M37 72 V82 M66 72 V82')+rect(43,20,23,12,'#e9f5fa');
+ }else if(id==='shelf'||id==='wardrobe'){
+  a=rect(side?30:17,12,side?40:66,70,'#c9a48a',4)+rect(side?35:23,17,side?30:54,60,color,3)+line(side?'M38 19 V75':'M50 20 V73','#bb9378',1.6);
+  if(side&&id==='wardrobe')a+='<circle cx="63" cy="50" r="2.5" fill="#a98761"/>';
+ }else if(id==='sofa'||id==='chair'){
+  if(back)a=rect(id==='sofa'?13:29,23,id==='sofa'?74:42,48,color,10)+rect(id==='sofa'?18:34,29,id==='sofa'?64:32,29,color,6)+line(id==='sofa'?'M23 72 V81 M77 72 V81':'M35 72 V81 M65 72 V81');
+  else a=rect(24,23,19,44,color,8)+rect(26,50,48,20,color,5)+rect(51,44,26,15,'#e3d5e9',4)+line('M31 70 V82 M70 70 V82');
+ }else if(['picture','frame','clock','curtain'].includes(id)){
+  a=side?rect(44,12,12,62,color,2):id==='clock'?ellipse(50,43,27,27,'#cbb4a4')+rect(44,39,12,10,'#9c8574'):rect(18,15,64,55,'#c6a98b',4)+line('M22 19 L78 66 M78 19 L22 66','#ac8f77',1.6);
+ }else if(id==='toy'){
+  a=back?ellipse(50,62,19,22,color)+ellipse(50,39,25,24,color)+ellipse(31,23,10,10,color)+ellipse(69,23,10,10,color):ellipse(48,64,18,22,color)+ellipse(47,40,22,23,color)+ellipse(37,22,10,10,color)+ellipse(62,45,11,8,'#fbe5c9')+'<circle cx="61" cy="38" r="2" fill="#634e4b"/>';
+ }else if(id==='tent'){
+  a=side?'<path d="M15 81 L44 10 88 81Z" fill="'+color+'" '+st+'/>'+line('M44 10 L61 81'): '<path d="M10 81 L50 9 90 81Z" fill="'+color+'" '+st+'/>'+line('M50 10 V81');
+ }else if(id==='books'){
+  a=rect(side?36:17,57,side?32:66,13,'#9ec9e5')+rect(side?39:23,43,side?30:59,13,'#f0afc4')+rect(side?32:15,29,side?31:62,13,'#d6c1ed')+line(side?'M40 35 H57 M43 48 H62 M42 63 H61':'M24 34 H70 M29 48 H75 M25 62 H77','#fff',2);
+ }else if(id==='rug'||id==='petbed'){
+  a=ellipse(50,61,side?27:43,side?25:20,color)+ellipse(50,61,side?20:33,side?17:13,'#fff3dd');
+ }else if(id==='cushion'){
+  a=side?ellipse(50,48,13,32,color):'<path d="M50 12 L62 37 90 40 70 60 75 84 50 71 25 84 30 60 10 40 38 37Z" fill="'+color+'" '+st+'/>';
+ }else if(id==='lamp'||id==='floorlamp'||id==='chandelier'||id==='plant'||id==='vase'||id==='bowl'||id==='trophy'){
+  // Circular/symmetrical objects use the same silhouette; shift their directional highlight.
+  let base=furnitureSVG(id,color);return base.replace('</svg>', '<path d="M'+(side?59:35)+' 36 q4 2 0 8" stroke="#fff" stroke-width="1.4" opacity=".7" fill="none"/></svg>');
+ }else return furnitureSVG(id,color);
+ return '<svg viewBox="0 0 100 90" aria-label="'+({right:'右側',left:'左側',back:'背面'}[face])+'"><g '+(face==='left'?'transform="translate(100 0) scale(-1 1)"':'')+'>'+a+'</g></svg>';
+}
+const prevDefaultsV4=defaults;
+defaults=function(s){prevDefaultsV4(s);for(const item of s.room.items){if(!faceNames.includes(item.face))item.face=faceNames[((Math.round(val(item.angle)/90)%4)+4)%4];item.angle=0}if(!s.room.walker)s.room.walker={x:82,y:87};return s};
+function setRoomFace(face){let item=state.room.items.find(i=>i.key===roomSelected);if(!item||!faceNames.includes(face))return;item.face=face;item.angle=0;saveState();openHome()}
+let roomWalkRaf=0,roomWalkToken=0,roomNoWalkUntil=0;
+function stopRoomWalk(){roomWalkToken++;cancelAnimationFrame(roomWalkRaf)}
+function roomWalkClick(e){
+ if(performance.now()<roomNoWalkUntil||e.target.closest?.('.room-piece')||e.target.closest?.('.room-pet'))return;
+ const scene=$('room-scene'),r=scene.getBoundingClientRect(),x=clamp((e.clientX-r.left)/r.width*100,7,93),rawY=(e.clientY-r.top)/r.height*100;
+ if(rawY<55)return;let y=clamp(rawY,62,94);
+ let pos=state.room.walker||={x:82,y:87},sx=pos.x,sy=pos.y,dx=x-sx,dy=y-sy,d=Math.hypot(dx,dy);if(d<1)return;
+ stopRoomWalk();let token=roomWalkToken,avatar=state.avatar,dir=Math.abs(dx)>Math.abs(dy)?dx>0?'right':'left':dy>0?'front':'back',start=performance.now(),duration=clamp(d*15,180,1150),last=0;
+ const el=$('room-walker');if(!el)return;
+ function tick(ts){if(token!==roomWalkToken||state.avatar!==avatar||!el.isConnected)return;let p=clamp((ts-start)/duration,0,1);pos.x=sx+dx*p;pos.y=sy+dy*p;el.style.left=pos.x+'%';el.style.top=pos.y+'%';el.style.zIndex=Math.round(pos.y)+2;
+ if(ts-last>95||p===1){last=ts;el.querySelector('svg').innerHTML=renderChibiSprite(getProtagonistRole(),dir,p===1?0:p*18,state.avatarStyle)}
+ followers().forEach((id,i)=>{let pet=$('room-follow-'+i);if(pet){pet.style.left=clamp(pos.x+(i===0?-10:10),5,95)+'%';pet.style.top=clamp(pos.y+4,58,96)+'%';pet.style.zIndex=Math.round(pos.y)+1;if(ts-last<1||p===1)pet.innerHTML=renderPetSvg(id,getPetOutfit(id),dir,p===1?0:p*13)}});
+ if(p<1)roomWalkRaf=requestAnimationFrame(tick);else saveState()
+ }roomWalkRaf=requestAnimationFrame(tick);
+}
+/* Random pitch schedules guarantee variation without changing scoring or saved records. */
+const pitchNames=['快速球','慢速球','曲球','變速球'];
+let pitchBag=[],pitchType=0;
+const startBaseballV4=startBaseball;
+startBaseball=function(){pitchBag=[];startBaseballV4()};
+function pickPitch(){if(!pitchBag.length)pitchBag=shuffled([0,1,2,3]);return pitchBag.pop()}
+function pitchProgress(t,type){return type===3?t<.55?t*.60:(.33+(t-.55)*(.67/.45)):t}
+function pitchPose(t,type){let p=pitchProgress(t,type),x=400+(type===2?72*Math.sin(Math.PI*p)*(1-.17*p):0);return {x,y:110+133*p,scale:Math.max(.5,.55+.5*p)}}
+const formerNextPitchV4=nextPitch;
+nextPitch=function(){
+ if(!baseball.running||gymMode!=='baseball'||baseball.pitches>=10){formerNextPitchV4();return}
+ pitchType=pickPitch();baseball.pitches++;$('bat-count').textContent=baseball.pitches;baseball.waiting=true;baseball.start=performance.now();baseball.duration=Math.round(([1800,1300,900][batDifficulty]||1800)*[.68,1.4,1.05,1.16][pitchType]);
+ let token=baseball.token,ball=$('baseball-ball');ball.setAttribute('visibility','visible');
+ function frame(ts){if(!baseball.running||!baseball.waiting||token!==baseball.token)return;let t=(ts-baseball.start)/baseball.duration,p=pitchPose(t,pitchType);ball.setAttribute('transform','translate('+p.x+' '+p.y+') scale('+p.scale+')');if(pitchProgress(t,pitchType)>1.18){finishPitch('揮棒落空 · '+pitchNames[pitchType],0);return}baseball.raf=requestAnimationFrame(frame)}
+ baseball.raf=requestAnimationFrame(frame);$('gym-status-text').textContent='球來了！看準白色擊球圈。';
+};
+swingBaseball=function(){if(!baseball.running||!baseball.waiting)return;let t=(performance.now()-baseball.start)/baseball.duration,d=Math.abs(pitchProgress(t,pitchType)-1),bat=$('bat-player');bat.classList.remove('bat-swing');void bat.getBoundingClientRect();bat.classList.add('bat-swing');let label=' · '+pitchNames[pitchType];if(d<.075){baseball.homers++;finishPitch('全壘打！'+label,300);launchConfetti();sfxWin()}else if(d<.14){finishPitch('二壘安打！'+label,180);sfxCorrect()}else if(d<.23){finishPitch('安打！'+label,100);sfxCorrect()}else{finishPitch('揮棒落空'+label,0);sfxWrong()}};
+/* Long jump uses timed takeoff and landing. No forced random failure. */
+let jumpV4={token:0,timer:0,raf:0,phase:'ready',start:0,runTiming:0,flight:0,distance:0,result:'',x:90,y:215,fell:false};
+function cancelJumpV4(){jumpV4.token++;clearTimeout(jumpV4.timer);cancelAnimationFrame(jumpV4.raf);jumpV4.phase='ready'}
+function resetJumpV4(){cancelJumpV4();Object.assign(jumpV4,{phase:'ready',x:90,y:215,runTiming:0,flight:0,distance:0,result:'',fell:false});renderJumpV4()}
+function jumpSceneSprite(){let j=jumpV4;return '<g id="jump-v4-actor" transform="translate('+j.x+' '+j.y+') scale(2)">'+(j.fell?'<g transform="translate(0 10) rotate(-65)">'+renderChibiSprite(getProtagonistRole(),'right',0,state.avatarStyle)+'</g><path d="M-10 -26 l3 -6 3 6 6 2 -6 2 -3 6 -3 -6 -6 -2Z" fill="#f9d66b"/>':renderChibiSprite(getProtagonistRole(),'right',j.phase==='running'?j.x/12:0,state.avatarStyle))+'</g>'}
+function renderJumpV4(){
+ let j=jumpV4,stage=$('gym-stage');stage.className='relative w-full h-72 sm:h-80 rounded-3xl overflow-hidden border-4 border-amber-300 cursor-pointer select-none';
+ stage.innerHTML='<svg viewBox="0 0 800 320" class="w-full h-full"><rect width="800" height="245" fill="#c9ecdc"/><rect y="245" width="800" height="75" fill="#d78957"/><rect x="520" y="238" width="246" height="77" rx="8" fill="#f5d48a" stroke="#d7ab63" stroke-width="3"/><path d="M468 245 V315" stroke="white" stroke-width="5"/><rect x="432" y="247" width="36" height="65" fill="#f3f6b0" opacity=".65"/><text x="450" y="305" text-anchor="middle" font-size="12" fill="#8b7748">起跳</text><path d="M530 281 H750" stroke="#e0b772" stroke-dasharray="5 8" stroke-width="3"/>'+followers().map((id,i)=>'<g transform="translate('+(125+i*65)+' 270) scale(.95)">'+renderPetSpriteInline(id,getPetOutfit(id),'front',0)+'</g>').join('')+jumpSceneSprite()+'</svg>';
+ $('gym-status-text').textContent=j.phase==='ready'?'按開始助跑，跑到白線前按起跳！':j.phase==='running'?'到淡黃色區域時按起跳！':j.phase==='flight'?'接近沙坑時按落地！':j.result;
+ $('gym-extra-actions').innerHTML=btn(j.phase==='ready'?'開始助跑':j.phase==='running'?'起跳！':j.phase==='flight'?'落地！':'再玩一次','jumpActionV4()','primary');
+}
+function jumpActionV4(){let j=jumpV4;if(j.phase==='ready'){j.phase='running';j.start=performance.now();renderJumpV4();let token=j.token;
+ function run(ts){if(j.token!==token||j.phase!=='running'||gymMode!=='jump')return;let p=(ts-j.start)/2100;j.x=90+p*430;let el=$('jump-v4-actor');if(el)el.setAttribute('transform','translate('+j.x+' 215) scale(2)');if(p>=1){completeJumpV4('踩過起跳線，犯規！',0,false);return}j.raf=requestAnimationFrame(run)}j.raf=requestAnimationFrame(run);return}
+ if(j.phase==='done'){resetJumpV4();return}
+ if(j.phase==='running'){let p=(performance.now()-j.start)/2100;if(p>.89){completeJumpV4('踩過起跳線，犯規！',0,false);return}cancelAnimationFrame(j.raf);j.runTiming=p;j.phase='flight';j.x=90+p*430;j.y=215;j.distance=Math.round(130+330*Math.min(1,p/.82));j.flight=1100+Math.round(180*p);j.start=performance.now();let x0=j.x,target=550+Math.round((j.distance/460)*172),token=j.token;renderJumpV4();
+ function fly(ts){if(j.token!==token||j.phase!=='flight'||gymMode!=='jump')return;let t=(ts-j.start)/j.flight;j.x=x0+(target-x0)*Math.min(1,t);j.y=215-85*Math.sin(Math.PI*Math.min(1,t));let el=$('jump-v4-actor');if(el)el.setAttribute('transform','translate('+j.x+' '+j.y+') scale(2)');if(t>1.2){completeJumpV4('落地太晚，跌坐在沙坑！',Math.round(j.distance*.65),true);return}j.raf=requestAnimationFrame(fly)}j.raf=requestAnimationFrame(fly);return}
+ if(j.phase==='flight'){let t=(performance.now()-j.start)/j.flight,ok=t>=.78&&t<=1.15;completeJumpV4(ok?(j.distance>=410?'完美起跳！':'成功落地！'):'落地時機不佳，跌坐在沙坑！',ok?j.distance:Math.round(j.distance*.65),!ok)}
+}
+function completeJumpV4(msg,distance,fell){let j=jumpV4;if(j.phase==='done')return;cancelAnimationFrame(j.raf);j.phase='done';j.distance=distance;j.fell=fell;j.x=distance?clamp(550+distance/460*172,550,730):468;j.y=215;j.result=msg+(distance?' · '+distance+' 公分':'');if(distance){sportComplete('jump');if(followers()[0])addPetAffection(followers()[0],3);if(!fell)sfxWin();else sfxStep()}else sfxWrong();renderJumpV4()}
+const prevGymSwitchV4=switchGymMode;switchGymMode=function(mode){cancelJumpV4();prevGymSwitchV4(mode);if(mode==='jump')resetJumpV4()};
+const prevGymStageV4=renderGymStage;renderGymStage=function(){if(gymMode==='jump'){renderJumpV4();return}prevGymStageV4()};
+const prevGymClickV4=handleGymStageClick;handleGymStageClick=function(){if(gymMode==='jump'){jumpActionV4();return}prevGymClickV4()};
+triggerLongJumpLaunch=jumpActionV4;
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stopRoomWalk();if(gymMode==='jump'&&['running','flight'].includes(jumpV4.phase)){resetJumpV4();$('gym-status-text').textContent='已暫停，請重新開始助跑。'}}});
+
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bootV2);else bootV2();
 
 </script>
