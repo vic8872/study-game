@@ -2583,7 +2583,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 #feedback-pets{display:flex;align-items:center;justify-content:center;gap:5px;color:#617566;font-size:15px}#feedback-pets svg{width:46px;height:46px;flex-shrink:0}.feedback-actions{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid #e5e9e3;padding-top:6px}#feedback-continue{margin-left:auto;border:1px solid #c4d0d8;border-radius:9px;background:#f1f4f6;color:#51677a;font-weight:700;padding:8px 12px;min-height:44px;font-size:14px;line-height:1.4;width:auto;touch-action:manipulation}#feedback-continue:focus-visible,.feedback-pause:focus-visible{outline:3px solid #739fc4;outline-offset:2px}.feedback-pause{color:#687b91;font-size:13px;min-height:44px;padding:6px 2px;line-height:1.4}
 .room-avatar-v4{position:absolute!important;width:9%!important;bottom:auto!important;transform:translate(-50%,-92%);pointer-events:none;z-index:75}.room-avatar-v4 svg{width:100%;display:block}.room-follow-v4{bottom:auto!important;width:8%;transform:translate(-50%,-80%);pointer-events:none}
 @media(max-width:600px){.quiz-feedback-card{font-size:20px;gap:12px;padding:16px}#feedback-answer{font-size:28px;padding:13px 10px}#feedback-explanation{font-size:20px}#feedback-tip{font-size:20px}.feedback-reading-label{font-size:19px}.quiz-feedback-v4{padding:10px}}
-</style></head>
+</style><style>.bank-summary{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}.bank-summary strong{font-size:13px;color:#317d6d;background:#e4f5ee;border-radius:12px;padding:4px 9px}.bank-progress{height:7px;border-radius:99px;background:#e4ecee;overflow:hidden}.bank-progress i{display:block;height:100%;background:#4a9d84;border-radius:99px}.subject-unit.unit-complete{background:#e8f5e9;border-color:#b5d8bd;color:#38674b}.subject-unit.unit-complete small{color:#437755}.subject-unit.final-review-unit{display:grid;width:100%;background:#fff4d7;border-color:#ebd38f;color:#826126}.subject-unit.final-review-unit small{color:#876d38}.subject-unit.final-review-unit.empty{background:#f4f4f5;border-color:#dedfe0;color:#99a5aa}.subject-unit.final-review-unit.empty small{color:#99a5aa}</style></head>
 <body class="p-2 sm:p-4">
   <canvas id="confetti-canvas"></canvas>
   <div id="toast-box" role="status" aria-live="polite"></div>
@@ -3033,6 +3033,11 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
     let questionBank = [];
     let loadedFileSummary = [];
 
+    function normalizeBankUnit(q, subject) {
+      const u=String(q.unit||'').trim(), key=u.toLowerCase().replace(/[ -]/g,'_');
+      if(['final','final_review','final_exam','final_comprehensive','期末','期末綜合','期末綜合題庫'].includes(key)||(!u&&q.examPart==='final'))return 'final_review';
+      return u;
+    }
     function extractArrayFromScope(defaultSubject) {
       const candidates = [];
       if (typeof window.QUESTION_BANK !== 'undefined' && Array.isArray(window.QUESTION_BANK)) candidates.push(...window.QUESTION_BANK);
@@ -3048,7 +3053,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
         id: q.id || (defaultSubject + '-ext-' + i),
         grade: q.grade || 'g6a',
         subject: q.subject || defaultSubject || 'social',
-        unit: q.unit || '',
+        unit: normalizeBankUnit(q, q.subject || defaultSubject),
+        examPart: ['mid','final'].includes(q.examPart) ? q.examPart : '',
         unitName: q.unitName || q.topic || q.category || '綜合單元',
         topic: q.unitName || q.topic || q.category || '綜合科',
         type: q.type || 'choice',
@@ -4090,7 +4096,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
       science: { prefix: 'u', count: 4, midMax: 2, label: (n) => `單元 ${n}`, midLabel: '期中（單元1～2）', finalLabel: '期末（單元3～4）' }
     };
 
-    function getExamPart(subjectId, unitCode) { const cfg = SUBJECT_UNITS[subjectId] || SUBJECT_UNITS.social, num = parseInt(String(unitCode || '').replace(/\D+/g, ''), 10); return (!num || Number.isNaN(num)) ? 'mid' : (num <= cfg.midMax ? 'mid' : 'final'); }
+    function getExamPart(subjectId, unitCode, explicitPart) { if(unitCode==='final_review')return 'final'; if(explicitPart==='mid'||explicitPart==='final')return explicitPart; const cfg = SUBJECT_UNITS[subjectId] || SUBJECT_UNITS.social, num = parseInt(String(unitCode || '').replace(/\D+/g, ''), 10); return (!num || Number.isNaN(num)) ? 'mid' : (num <= cfg.midMax ? 'mid' : 'final'); }
     function getWrongExamKey(subjectId, gradeId, examPart) { return `${state.avatar}_${subjectId}_${gradeId}_${examPart}`; }
     function getSubjectQuestions(subjectId, gradeId) { const targetGrade = gradeId || state.selectedGrade || 'g6a'; return questionBank.filter(q => (q.subject || 'social') === subjectId && (!q.grade || q.grade === targetGrade)); }
 
@@ -4385,77 +4391,135 @@ function val(v){return Number(v)||0}
 function filteredQs(subject,grade,filter,rebirth){
  let qs=rebirth&&filter==='wrong'?questionBank.filter(q=>q.subject===subject):getSubjectQuestions(subject,grade);
  if(rebirth){
- const ids=filter==='wrong'?state.wrongBySubject[subject]||[]:state.wrongByExam[getWrongExamKey(subject,grade,filter==='final'?'final':'mid')]||[];
- qs=qs.filter(q=>ids.includes(q.id));
- } else if(filter==='mid'||filter==='final') qs=qs.filter(q=>getExamPart(subject,q.unit)===filter);
+  const ids=filter==='wrong'?state.wrongBySubject[subject]||[]:state.wrongByExam[getWrongExamKey(subject,grade,filter==='final'?'final':'mid')]||[];
+  qs=qs.filter(q=>ids.includes(q.id));
+ } else if(filter==='mid'||filter==='final') qs=qs.filter(q=>getExamPart(subject,q.unit,q.examPart)===filter);
  else if(filter!=='all')qs=qs.filter(q=>q.unit===filter);
  return qs;
 }
-function draftKey(sub,grade,filter,rebirth,exam=0){return getQuizDraftKey(grade,sub,filter,rebirth)+(exam?'_exam_'+exam:'')}
+function draftKey(sub,grade,filter,rebirth,exam=0,review=false){return getQuizDraftKey(grade,sub,filter,rebirth)+(exam?'_exam_'+exam:review?'_review':'')}
 function readDraft(key){
  const own=state.drafts[key];if(own?.ids?.length)return own;
  try{return JSON.parse(localStorage.getItem(key)||'null')}catch{return null}
 }
-function roundDraft(){return {ids:activeQuestions.map(q=>q.id),orders:activeQuizOrders,currentIdx,userAnswers:[...userAnswers],quizStreak,updatedAt:Date.now(),subject:activeSubject,grade:activeGrade,filter:activeFilter,rebirth:isRebirthMode,exam:examMode,roundId:activeRoundId,roundStart,examCount:currentExamCount}}
-let currentExamCount=0;
+function roundDraft(){return {ids:activeQuestions.map(q=>q.id),orders:activeQuizOrders,currentIdx,userAnswers:[...userAnswers],quizStreak,updatedAt:Date.now(),subject:activeSubject,grade:activeGrade,filter:activeFilter,rebirth:isRebirthMode,exam:examMode,review:practiceReview,roundId:activeRoundId,roundStart,examCount:currentExamCount}}
+let currentExamCount=0,practiceReview=false;
 saveQuizDraft=function(){
  if(!loggedIn||!activeQuizKey||!activeQuestions.length)return;
  state.drafts[activeQuizKey]=roundDraft();
  try{localStorage.setItem(activeQuizKey,JSON.stringify(state.drafts[activeQuizKey]));}catch(e){}
  saveState();
 };
-clearQuizDraft=function(key){delete state.drafts[key]; try{localStorage.removeItem(key)}catch{}};
-function uniqueQs(qs){const seen=new Set();return qs.filter(q=>{const key=q.question.trim().replace(/\s+/g,'')+'|'+[...q.options].sort().join('|');if(seen.has(key))return false;seen.add(key);return true})}
+clearQuizDraft=function(key){delete state.drafts[key];try{localStorage.removeItem(key)}catch{}};
+function questionFingerprint(q){return String(q.grade||'')+'|'+String(q.subject||'')+'|'+String(q.question||'').trim().replace(/\s+/g,'')+'|'+JSON.stringify(q.options.slice().sort())}
+function uniqueQs(qs){const seen=new Set();return qs.filter(q=>{const key=questionFingerprint(q);if(seen.has(key))return false;seen.add(key);return true})}
+function learnedLookup(){
+ const ids=new Set(state.seenIds||[]),keys=new Set();
+ for(const q of questionBank)if(ids.has(q.id))keys.add(questionFingerprint(q));
+ return {ids,keys,has(q){return ids.has(q.id)||keys.has(questionFingerprint(q))}};
+}
+function progressOf(qs,learned=learnedLookup()){const list=uniqueQs(qs),done=list.filter(q=>learned.has(q)).length;return {list,total:list.length,done,left:list.length-done}}
 function reshuffleQuestion(q,order){return {...q,options:order.map(i=>q.options[i]),answer:order.indexOf(q.answer)}}
 function safeOrder(q,o){return Array.isArray(o)&&o.length===q.options.length&&new Set(o).size===o.length&&o.every(i=>Number.isInteger(i)&&i>=0&&i<q.options.length)?o:q.options.map((_,i)=>i)}
-function startQuizV2(rebirth,subjectId,unitFilter='all',examCount=0){
- if(!loggedIn)return;closeModal('extra-modal');const sub=subjectId||'social',grade=state.selectedGrade||PROFILES[state.avatar].grade;
- const key=draftKey(sub,grade,unitFilter,rebirth,examCount);
- let original=filteredQs(sub,grade,unitFilter,rebirth);
- let d=readDraft(key);const all=new Map((rebirth&&unitFilter==='wrong'?questionBank.filter(q=>q.subject===sub):getSubjectQuestions(sub,grade)).map(q=>[q.id,q]));
- // Rebirth drafts may contain a just-graduated question, so recover from the full current bank.
- if(d?.ids?.length&&d.ids.every(id=>all.has(id))){
-  original=d.ids.map(id=>all.get(id));activeQuizOrders=original.map((q,i)=>safeOrder(q,d.orders?.[i]));
-  currentIdx=Math.min(original.length-1,Math.max(0,val(d.currentIdx)));
-  userAnswers=original.map((q,i)=>Number.isInteger(d.userAnswers?.[i])&&d.userAnswers[i]>=0&&d.userAnswers[i]<q.options.length?d.userAnswers[i]:null);
-  quizStreak=Math.max(0,val(d.quizStreak));roundStart=d.roundStart||{stars:state.normalStars,rainbow:state.rainbowStars};activeRoundId=d.roundId||'legacy-'+key+'-'+d.updatedAt;
- }else{
-  original=uniqueQs(original);if(!original.length){showToast('此範圍尚無題目或待複習錯題。');return;}
-  if(!rebirth){let unseen=shuffled(original.filter(q=>!state.seenIds.includes(q.id))),seen=shuffled(original.filter(q=>state.seenIds.includes(q.id)));original=[...unseen,...seen];}
-  else original=shuffled(original);
-  if(examCount&&original.length<examCount){showToast('這個範圍只有 '+original.length+' 道不重複題目，請選較短的考卷。');return}
-  if(examCount)original=original.slice(0,examCount);
-  activeQuizOrders=original.map(q=>shuffled(q.options.map((_,i)=>i)));currentIdx=0;userAnswers=original.map(()=>null);quizStreak=0;
-  roundStart={stars:state.normalStars,rainbow:state.rainbowStars};activeRoundId=Date.now()+'-'+Math.random().toString(36).slice(2);
+function newQuestionRow(q){return {q,order:shuffled(q.options.map((_,i)=>i)),answer:null,oldIndex:-1}}
+function savedAnswer(q,d,i){let a=d?.userAnswers?.[i];return Number.isInteger(a)&&a>=0&&a<q.options.length?a:null}
+function normalPlan(scope,d,learned=learnedLookup(),appendNew=true){
+ const byId=new Map(scope.map(q=>[q.id,q])),rows=[],fingerprints=new Set(),savedIndex=Math.max(0,val(d?.currentIdx));
+ if(Array.isArray(d?.ids)){
+  for(let i=0;i<d.ids.length;i++){
+   let q=byId.get(d.ids[i]);if(!q)continue;let a=savedAnswer(q,d,i),fp=questionFingerprint(q);
+   // Keep answers within this round, plus the same untouched questions and choice order.
+   if(a===null&&(learned.has(q)||fingerprints.has(fp)))continue;
+   rows.push({q,order:safeOrder(q,d.orders?.[i]),answer:a,oldIndex:i});fingerprints.add(fp);
+  }
  }
- activeQuestions=original.map((q,i)=>reshuffleQuestion(q,activeQuizOrders[i]));activeQuizKey=key;activeSubject=sub;activeFilter=unitFilter;activeGrade=grade;isRebirthMode=!!rebirth;examMode=!!examCount;currentExamCount=examCount;
- $('quiz-title').textContent=(SUBJECT_NAMES[sub]||sub)+'｜'+(examMode?'考試模式':rebirth?'錯題複習':rangeLabel(sub,unitFilter));
- closeModal('subject-menu-modal');closeModal('wrong-modal');openModal('quiz-modal');renderQuestion();saveQuizDraft();
+ if(appendNew)for(const q of shuffled(uniqueQs(scope).filter(q=>!learned.has(q)&&!fingerprints.has(questionFingerprint(q)))))rows.push(newQuestionRow(q));
+ let idx=rows.findIndex(r=>r.oldIndex===savedIndex);
+ if(idx<0)idx=rows.findIndex(r=>r.answer===null);
+ if(idx<0&&rows.length)idx=rows.length-1;
+ return {rows,idx:Math.max(0,idx)};
+}
+function startQuizV2(rebirth,subjectId,unitFilter='all',examCount=0,review=false){
+ if(!loggedIn)return false;const sub=subjectId||'social',grade=state.selectedGrade||PROFILES[state.avatar].grade;
+ review=!!review&&!rebirth&&!examCount;
+ const key=draftKey(sub,grade,unitFilter,rebirth,examCount,review),scope=filteredQs(sub,grade,unitFilter,rebirth);
+ let d=readDraft(key),original=[],orders=[],answers=[],idx=0,restored=false;
+ const regular=!rebirth&&!examCount&&!review;
+ if(regular){
+  const plan=normalPlan(scope,d);if(!plan.rows.length){
+   if(d)clearQuizDraft(key);
+   if(scope.length){showToast('本範圍已全部完成，可自行選擇重新複習。');openSubjectMenu(sub)}else showToast('此範圍尚無題目。');
+   return false;
+  }
+  original=plan.rows.map(r=>r.q);orders=plan.rows.map(r=>r.order);answers=plan.rows.map(r=>r.answer);idx=plan.idx;restored=plan.rows.some(r=>r.oldIndex>=0);
+ }else{
+  const all=new Map((rebirth&&unitFilter==='wrong'?questionBank.filter(q=>q.subject===sub):getSubjectQuestions(sub,grade)).map(q=>[q.id,q]));
+  if(d?.ids?.length&&d.ids.every(id=>all.has(id))){
+   original=d.ids.map(id=>all.get(id));orders=original.map((q,i)=>safeOrder(q,d.orders?.[i]));answers=original.map((q,i)=>savedAnswer(q,d,i));idx=Math.min(original.length-1,Math.max(0,val(d.currentIdx)));restored=true;
+  }else{
+   original=uniqueQs(scope);
+   if(review){const learned=learnedLookup();original=original.filter(q=>learned.has(q));}
+   if(!original.length){showToast('此範圍尚無題目或待複習錯題。');return false}
+   // Exams and explicit review can include previous questions; only normal practice excludes them.
+   original=shuffled(original);
+   if(examCount&&original.length<examCount){showToast('這個範圍只有 '+original.length+' 道不重複題目，請選較短的考卷。');return false}
+   if(examCount)original=original.slice(0,examCount);
+   orders=original.map(q=>shuffled(q.options.map((_,i)=>i)));answers=original.map(()=>null);
+  }
+ }
+ closeModal('extra-modal');
+ activeQuizOrders=orders;userAnswers=answers;currentIdx=idx;
+ quizStreak=restored?Math.max(0,val(d.quizStreak)):0;
+ roundStart=restored&&d.roundStart?d.roundStart:{stars:state.normalStars,rainbow:state.rainbowStars};
+ activeRoundId=restored?(d.roundId||'legacy-'+key+'-'+d.updatedAt):Date.now()+'-'+Math.random().toString(36).slice(2);
+ activeQuestions=original.map((q,i)=>reshuffleQuestion(q,orders[i]));activeQuizKey=key;activeSubject=sub;activeFilter=unitFilter;activeGrade=grade;isRebirthMode=!!rebirth;examMode=!!examCount;currentExamCount=examCount;practiceReview=review;
+ $('quiz-title').textContent=(SUBJECT_NAMES[sub]||sub)+'｜'+(examMode?'考試模式':rebirth?'錯題複習':(review?'自主複習・':'')+rangeLabel(sub,unitFilter));
+ closeModal('subject-menu-modal');closeModal('wrong-modal');openModal('quiz-modal');renderQuestion();saveQuizDraft();return true;
 }
 startQuiz=startQuizV2;
-function rangeLabel(sub,f){const cfg=SUBJECT_UNITS[sub];return f==='all'?'全部單元':f==='mid'?'期中':f==='final'?'期末':f==='wrong'?'錯題本':cfg?.label(parseInt(f.replace(/\D/g,''),10))||f}
+function rangeLabel(sub,f){const cfg=SUBJECT_UNITS[sub];return f==='all'?'全部單元':f==='mid'?'期中':f==='final'?'期末':f==='final_review'?'期末綜合題庫':f==='wrong'?'錯題本':cfg?.label(parseInt(f.replace(/\D/g,''),10))||f}
 function resumeLatest(){
  let entries=Object.entries(state.drafts);
  for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(key?.startsWith('dongmen_rpg_v6_draft_'+state.avatar+'_')&&!state.drafts[key]){const d=readDraft(key);if(d)entries.push([key,d])}}
  entries=entries.filter(([key,d])=>d?.ids?.length&&/_draft_[a-z]+_g[456][ab]_(social|science|chinese|math)_/.test(key)).sort((a,b)=>b[1].updatedAt-a[1].updatedAt);
  if(!entries.length){showToast('目前沒有未完成挑戰，選擇學科開始吧！');return;}
- const [key,d]=entries[0];const m=key.match(/_draft_[a-z]+_(g[456][ab])_(social|science|chinese|math)_(rebirth|normal)_(.+?)(?:_exam_(\d+))?$/);
- if(!m){showToast('找不到草稿對應的題庫');return;}
- state.selectedGrade=d.grade||m[1];startQuiz(d.rebirth??m[3]==='rebirth',d.subject||m[2],d.filter||m[4],d.examCount||Number(m[5])||0)
+ for(const [key,d] of entries){
+  const m=key.match(/_draft_[a-z]+_(g[456][ab])_(social|science|chinese|math)_(rebirth|normal)_(.+?)(?:_exam_(\d+)|(_review))?$/);
+  if(!m)continue;
+  state.selectedGrade=d.grade||m[1];
+  if(startQuiz(d.rebirth??m[3]==='rebirth',d.subject||m[2],d.filter||m[4],d.examCount||Number(m[5])||0,d.review??!!m[6]))return;
+ }
 }
-function progressLabel(qs){if(!qs.length)return '待提供題庫';const seen=qs.filter(q=>state.seenIds.includes(q.id)).length;return (seen===qs.length?'✓ 已練完':seen?'練習中':'尚未練習')+' · '+seen+'/'+qs.length}
+function progressLabel(qs,learned=learnedLookup()){let p=progressOf(qs,learned);if(!p.total)return '待提供題庫';return (p.left?(p.done?'練習中':'尚未練習'):'✓ 已練完')+' · '+p.done+'/'+p.total}
+function availableUnits(sub,grade){
+ const cfg=SUBJECT_UNITS[sub]||SUBJECT_UNITS.social;
+ const base=Array.from({length:cfg.count},(_,i)=>i+1);
+ const nums=getSubjectQuestions(sub,grade).map(q=>q.unit).filter(u=>new RegExp('^'+cfg.prefix+'[1-9][0-9]*$').test(u)).map(u=>Number(u.slice(1))).filter(n=>n<=200);
+ return [...new Set([...base,...nums])].sort((a,b)=>a-b).map(n=>[cfg.prefix+n,cfg.label(n)]);
+}
+function subjectCard(sub,grade,filter,label,learned,extraClass=''){
+ let qs=filteredQs(sub,grade,filter,false),p=progressOf(qs,learned),key=draftKey(sub,grade,filter,false),d=readDraft(key),r=readDraft(draftKey(sub,grade,filter,false,0,true));
+ let pending=d?normalPlan(qs,d,learned,false):null,hasDraft=pending?.rows?.some(x=>x.answer!==null||x.oldIndex>=0)&&pending.rows.length>0;
+ const complete=p.total>0&&p.left===0&&!hasDraft;
+ let action=complete?"startQuiz(false,'"+sub+"','"+filter+"',0,true)":"startQuiz(false,'"+sub+"','"+filter+"')";
+ let msg=progressLabel(qs,learned);
+ if(hasDraft)msg+=' · 接續第 '+(pending.idx+1)+' 題';else if(complete)msg+=' · '+(r?'接續複習':'重新複習');
+ else if(p.total)msg+=' · 剩餘 '+p.left+' 題';
+ return '<button type="button" class="subject-unit '+extraClass+(!p.total?' empty':complete?' unit-complete':'')+'" '+(!p.total?'disabled':'')+' onclick="'+action+'"><b>'+esc(label)+'</b><small>'+esc(msg)+'</small></button>';
+}
 openSubjectMenu=function(subjectId){
- if(!loggedIn)return;activeSubject=subjectId||'social';const grade=state.selectedGrade,cfg=SUBJECT_UNITS[activeSubject]||SUBJECT_UNITS.social,qs=getSubjectQuestions(activeSubject,grade);
+ if(!loggedIn)return;activeSubject=subjectId||'social';const grade=state.selectedGrade,cfg=SUBJECT_UNITS[activeSubject]||SUBJECT_UNITS.social,qs=getSubjectQuestions(activeSubject,grade),learned=learnedLookup(),prog=progressOf(qs,learned);
  $('subject-menu-title').textContent=SUBJECT_NAMES[activeSubject]+' · '+PROFILES[state.avatar].name+' · '+(GRADE_LIST.find(g=>g.id===grade)?.label||grade);
- const unit=(f,label)=>{const list=filteredQs(activeSubject,grade,f,false),d=readDraft(draftKey(activeSubject,grade,f,false));return '<button class="subject-unit '+(!list.length?'empty':'')+'" '+(!list.length?'disabled':'')+' onclick="startQuiz(false,\''+activeSubject+'\',\''+f+'\')"><b>'+label+'</b><small>'+progressLabel(list)+(d?' · 接續第 '+(val(d.currentIdx)+1)+' 題':'')+'</small></button>'}
- let html='<div class="subject-full new-toolbar">'+GRADE_LIST.map(g=>btn(g.label,'selectGradeAndRefresh(\''+g.id+'\')',g.id===grade?'primary':'')).join('')+'</div><div class="subject-full">已練習 '+qs.filter(q=>state.seenIds.includes(q.id)).length+' / '+qs.length+' 題</div>';
- html+='<div class="subject-full subject-grid">'+Array.from({length:cfg.count},(_,i)=>unit(cfg.prefix+(i+1),cfg.label(i+1))).join('')+'</div>';
- html+='<div class="subject-full subject-grid">'+unit('mid','📝 '+cfg.midLabel)+unit('final','🏁 '+cfg.finalLabel)+unit('all','📚 全部單元')+'</div>';
+ const unit=(f,label,extraClass='')=>subjectCard(activeSubject,grade,f,label,learned,extraClass);
+ let html='<div class="subject-full new-toolbar">'+GRADE_LIST.map(g=>btn(g.label,"selectGradeAndRefresh('"+g.id+"')",g.id===grade?'primary':'')).join('')+'</div><div class="subject-full bank-summary"><span>已練習 '+prog.done+' / '+prog.total+' 題</span><strong>剩餘 '+prog.left+' 題</strong></div><div class="subject-full bank-progress"><i style="width:'+(prog.total?prog.done/prog.total*100:0)+'%"></i></div>';
+ html+='<div class="subject-full subject-grid">'+availableUnits(activeSubject,grade).map(([f,label])=>unit(f,label)).join('')+'</div>';
+ html+='<div class="subject-full">'+unit('final_review','📝 期末綜合題庫','final-review-unit')+'</div>';
+ html+='<div class="subject-full subject-grid">'+unit('mid','📝 '+cfg.midLabel)+unit('final','🏁 期末範圍（含綜合題）')+unit('all','📚 全部單元')+'</div>';
  html+='<div class="subject-full new-toolbar">'+btn('期中錯題 '+(state.wrongByExam[getWrongExamKey(activeSubject,grade,'mid')]||[]).length,"startQuiz(true,'"+activeSubject+"','mid')")+btn('期末錯題 '+(state.wrongByExam[getWrongExamKey(activeSubject,grade,'final')]||[]).length,"startQuiz(true,'"+activeSubject+"','final')")+btn('📝 考試模式',"openExamMenu('"+activeSubject+"')",'primary')+'</div>';
  if(!qs.length)html+='<p class="subject-full">這個科目或年級尚未提供題庫，沒有混用其他人的題目。</p>';
  $('subject-menu-options').innerHTML=html;openModal('subject-menu-modal')
 };
-function openExamMenu(sub){closeModal('subject-menu-modal');extra('📝 考試模式','<p>全部答完才顯示得分與答案。中途離開可以接續。</p><label>範圍 <select id="exam-range"><option value="all">全部單元</option><option value="mid">期中</option><option value="final">期末</option>'+Array.from({length:SUBJECT_UNITS[sub].count},(_,i)=>'<option value="'+SUBJECT_UNITS[sub].prefix+(i+1)+'">'+SUBJECT_UNITS[sub].label(i+1)+'</option>').join('')+'</select></label><div class="new-toolbar">'+[10,20,50].map(n=>btn(n+' 題',"startQuiz(false,'"+sub+"',document.getElementById('exam-range').value,"+n+")",'primary')).join('')+'</div><p>若題庫不足所選題數，請選較少的題數。</p>')}
+function openExamMenu(sub){closeModal('subject-menu-modal');extra('📝 考試模式','<p>全部答完才顯示得分與答案。中途離開可以接續。</p><label>範圍 <select id="exam-range"><option value="all">全部單元</option><option value="mid">期中</option><option value="final">期末（含綜合題）</option><option value="final_review">期末綜合題庫</option>'+availableUnits(sub,state.selectedGrade).map(([f,label])=>'<option value="'+f+'">'+esc(label)+'</option>').join('')+'</select></label><div class="new-toolbar">'+[10,20,50].map(n=>btn(n+' 題',"startQuiz(false,'"+sub+"',document.getElementById('exam-range').value,"+n+")",'primary')).join('')+'</div><p>若題庫不足所選題數，請選較少的題數。</p>')}
 function renderQuestionV2(){
  const q=activeQuestions[currentIdx];if(!q)return;const chosen=userAnswers[currentIdx];
  $('q-index').textContent=currentIdx+1;$('q-total').textContent=activeQuestions.length;$('q-topic').textContent=q.unitName||q.topic;$('q-streak').textContent=examMode?'—':quizStreak;$('q-text').textContent=q.question;
@@ -4464,11 +4528,12 @@ function renderQuestionV2(){
  $('q-options').innerHTML=q.options.map((opt,i)=>'<button class="answer-choice '+(examMode?(chosen===i?'chosen':''):chosen===null?'':i===q.answer?'correct':i===chosen?'incorrect':'muted')+'" '+(!examMode&&chosen!==null?'disabled':'')+' onclick="answerQuestion('+i+')"><b>'+String.fromCharCode(65+i)+'</b><span>'+esc(opt)+'</span></button>').join('');
  const exp=$('q-explain-box');exp.classList.toggle('hidden',examMode||chosen===null);
  if(!examMode&&chosen!==null){$('q-explain-title').textContent=chosen===q.answer?'🎉 答對了！':'💡 正確答案：'+q.options[q.answer];$('q-explain-text').innerHTML=richExplanation(q.whyWrong||q.explanation||'');$('q-tip-box').textContent=q.tip||'';$('q-tip-box').classList.toggle('hidden',!q.tip);}
+ if(!examMode&&!isRebirthMode&&!practiceReview){const p=progressOf(filteredQs(activeSubject,activeGrade,activeFilter,false));$('q-meta-badges').textContent+=' · 本範圍已練習 '+p.done+'/'+p.total;}
  $('btn-prev-q').disabled=currentIdx===0;$('btn-next-q').disabled=chosen===null;$('btn-next-q').textContent=currentIdx===activeQuestions.length-1?(examMode?'交卷':'完成挑戰'):'下一題';$('quiz-mode-badge').textContent=examMode?'考試模式':isRebirthMode?'錯題重練':'進度自動儲存';
 }
 renderQuestion=renderQuestionV2;
 function recordScore(q,idx,rebirth){
- const sub=q.subject||activeSubject,t=q.unitName||SUBJECT_NAMES[sub],exKey=getWrongExamKey(sub,q.grade||activeGrade,getExamPart(sub,q.unit)),ok=idx===q.answer;
+ const sub=q.subject||activeSubject,t=q.unitName||SUBJECT_NAMES[sub],exKey=getWrongExamKey(sub,q.grade||activeGrade,getExamPart(sub,q.unit,q.examPart)),ok=idx===q.answer;
  const d=dayRecord(),ds=d.subjects[sub]||={answered:0,right:0};d.answered++;ds.answered++;state.seenIds=Array.from(new Set([...state.seenIds,q.id]));
  state.topicStats[t] ||= {right:0,total:0};state.topicStats[t].total++;
  state.wrongBySubject[sub] ||= [];state.wrongByExam[exKey] ||= [];
@@ -4939,7 +5004,7 @@ const priorNextV4=nextQuestion;
 nextQuestion=function(){if(!examMode&&Number.isInteger(userAnswers[currentIdx])){showExplanation();return}priorNextV4()};
 function acceptExplanation(){if(!explanationOpen)return;closeExplanation();priorNextV4()}
 const priorQuizStartV4=startQuiz;
-startQuiz=function(...args){closeExplanation();priorQuizStartV4(...args);if(!examMode&&Number.isInteger(userAnswers[currentIdx]))showExplanation()};
+startQuiz=function(...args){closeExplanation();const started=priorQuizStartV4(...args);if(started&&!examMode&&Number.isInteger(userAnswers[currentIdx]))showExplanation();return started};
 const prevCloseV4=closeModal;
 closeModal=function(id){if(id==='quiz-modal')closeExplanation();if(id==='extra-modal')stopRoomWalk();if(id==='gym-modal')cancelJumpV4();prevCloseV4(id)};
 const prevAllV4=closeAllGameModals;
